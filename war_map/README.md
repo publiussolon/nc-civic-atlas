@@ -1,15 +1,26 @@
 # North Carolina War Map
 
-An interactive map of North Carolina 2024 presidential results by precinct, county population, and current legislative and congressional districts. Open `index.html` from the repository root via a local static server, or the GitHub Pages `/nc-civic-atlas/war_map/` path. All asset and data fetches are relative.
+An interactive map of North Carolina on the geography used for the November 3, 2026 general election, with 2024 presidential results kept as a historical layer. Open `index.html` through a local static server from the repository root, or at the GitHub Pages path `/nc-civic-atlas/war_map/`. All asset and data fetches are relative.
 
-## What is included
+`manifest.json` tells the page which data layers ship in this build.
 
-- 2,655 precinct polygons and 2024 presidential vote totals, from the New York Times 2024 precinct dataset (official North Carolina boundaries). Redistributed under the [NYT C-UDA](data/NYT-LICENSE.txt).
-- Official NCSBE November 5, 2024 US President precinct returns for comparison ([data/state-reported-2024.csv](data/state-reported-2024.csv)).
-- County outlines from the Census 2024 cartographic county file.
-- N.C. House (120), N.C. Senate (50), and U.S. House (14) districts from Census 2024 cartographic boundary files, with seated 2025–2026 officeholders from `../nc-legislators.json`.
-- Address search through Esri’s public geocoder, biased to North Carolina (`RegionAbbr = NC` and an NC search extent).
-- County population from the atlas’s Vintage 2025 estimates.
+## Layers
+
+| Tab | Geography | Data |
+|---|---|---|
+| 2026 results | 2026 precincts ([data2026/](data2026/)) and districts | November 3, 2026 results (see `results2026/` when present) |
+| NC House / NC Senate / U.S. House | Plans in effect for 2026 ([districts/](districts/)) | 2026 winners and sitting members |
+| 2024 President | 2024 precincts (NYT, [data/](data/)) | 2024 presidential results, historical |
+| Population | Counties | Census Vintage 2025 estimates (`../map-data.json`) |
+| County government, Empty chairs | Counties | TODO placeholders (see below) |
+
+## Sources
+
+- Precincts: NCSBE `SBE_PRECINCTS_20260824` shapefile ([data2026/README.md](data2026/README.md)).
+- Districts: NCGA enacted plans S.L. 2025-95 (Congress), S.L. 2023-146 (Senate), and S.L. 2023-149 (House), with the court status checked for 2026 ([districts/README.md](districts/README.md)).
+- 2024 layer: The New York Times 2024 precinct results, [NYT C-UDA](data/NYT-LICENSE.txt), plus official NCSBE 2024 president returns for comparison ([data/state-reported-2024.csv](data/state-reported-2024.csv)).
+- County outlines: Census 2024 cartographic county file.
+- Address search: Esri's public geocoder, biased to North Carolina.
 
 ## TODO
 
@@ -19,10 +30,8 @@ An interactive map of North Carolina 2024 presidential results by precinct, coun
 
 ## Rebuild
 
-From the repository root, with `pyshp` and `shapely` installed:
-
 ```
-python3 tools/build-war-map.py
+/workspace/nc-home-data/venv/bin/python -W ignore tools/build-war-map-2026.py geo
 ```
 
-The script reads official and NYT source files from `/workspace/nc-home-data/phase3` on the build machine. It does not download new data unless those files are already present. Rebuild inputs are not stored in the git repository.
+The script reads raw source files from `/workspace/nc-home-data/phase5` on the build machine (outside git). `tools/build-war-map.py` is the 2024 builder. It also writes `districts/`, so don't run it without restoring the 2026 plans afterward.

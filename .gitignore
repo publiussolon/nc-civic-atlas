@@ -2,3 +2,12 @@
 *.pyc
 __pycache__/
 .venv/
+
+# Raw voter and election source files: never commit (aggregates only are published)
+ncvoter*
+ncvhis*
+*.zip
+voter_stats_*.txt
+history_stats_*.txt
+results_pct_*.txt
+/data-raw/

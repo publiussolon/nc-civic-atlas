@@ -159,3 +159,18 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
   .sources { max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* 2026 layers */
+.pick { display: block; margin: 4px 0 12px; }
+.pick select { width: 100%; background: var(--raise); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 600 .88rem var(--sans); }
+.sub-h { margin: 12px 0 4px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mini { list-style: none; margin: 0; padding: 0; }
+.mini li { display: grid; grid-template-columns: 112px 1fr auto; gap: 8px; align-items: center; font-size: .78rem; padding: 2px 0; }
+.mini-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-bar { height: 7px; background: #24344d; border-radius: 99px; overflow: hidden; }
+.mini-bar i { display: block; height: 100%; border-radius: 99px; }
+.mini-num { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.section h3.gap { margin-top: 18px; }
+.demo h3 small { display: block; margin: 2px 0 0; }
+.note.warn { color: #f2c46d; }
+.legend b { font-weight: 700; color: var(--text); }
