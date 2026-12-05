@@ -62,9 +62,11 @@ Rebuild with `/workspace/nc-home-data/venv/bin/python -W ignore tools/build-war-
 Rebuild compact research tables with `tools/build-phase4.py`.
 
 
-## Project Initiatives
+## Initiatives
 
-The "Project Initiatives" nav item opens [initiatives.html](initiatives.html), which lists the group's campaigns from [initiatives.json](initiatives.json). The live list is the `campaigns` array. It ships empty until a real campaign is added; `_example` in that file is documentation only and is never shown on the page. Do not invent campaigns.
+The "Initiatives" nav item opens [initiatives.html](initiatives.html) ("Young Patriots Initiatives"), with two sections: [Get Involved](initiatives.html#get-involved) and [Active Campaigns](initiatives.html#active-campaigns). Both are rendered from [initiatives.json](initiatives.json). `_example` in that file is documentation only and is never shown on the page. Do not invent campaigns or organization URLs.
+
+To add a Get Involved card, append an object to `get_involved` with `title`, optional `summary`, and optional `link` and `link_label`. Cards without a `link` are listed without a button.
 
 To add a campaign, append an object to `campaigns`:
 
@@ -97,6 +99,8 @@ To add a campaign, append an object to `campaigns`:
 | `volunteer` or `contact` | no | Volunteer signup or a `mailto:` address. |
 | `counties` | no | County names as used on the atlas (for example `"Wake"`). Each links to that county on the homepage. |
 | `districts` | no | `{ "kind": "house", "senate", or "congress"; "id": 11 }`. Each links to that district on the War Map. |
+
+A campaign whose `end` date is already in the past (America/New_York calendar date) is shown as completed even if `status` is still `active`. Optional `cta` is a call-to-action sentence; `actions` is a list of `{ "label", "href" }` buttons.
 
 The former Project RFP pages (`rfp.html`, `rfp-battery.html`) redirect to `initiatives.html`.
 

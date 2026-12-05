@@ -144,7 +144,7 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 .maplibregl-popup-content span { color: var(--muted); }
 .marker { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 0 0 4px #c8323b55; }
 
-/* Project Initiatives dropdown in the compact War Map header */
+/* Initiatives dropdown in the compact War Map header */
 .toplinks { align-items: center; }
 .toplinks .nav-initiatives { position: relative; }
 .toplinks .nav-initiatives summary {
@@ -162,7 +162,6 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 }
 .toplinks .nav-initiatives summary::-webkit-details-marker,
 .toplinks .nav-initiatives summary::marker { display: none; content: none; }
-.toplinks .nav-short { display: none; }
 .toplinks .nav-initiatives > div {
   position: absolute;
   right: 0;
@@ -196,8 +195,7 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
   .toplinks a { padding: 8px 10px; font-size: .68rem; }
   .toplinks .nav-initiatives { display: block; }
   .toplinks .nav-initiatives summary { padding: 8px 10px; font-size: .68rem; }
-  .toplinks .nav-full { display: none; }
-  .toplinks .nav-short { display: inline; }
+
   .toplinks .nav-initiatives a { display: block; }
   .stage { height: auto; overflow: visible; display: flex; flex-direction: column; }
   .tabs { position: static; order: 1; width: auto; max-width: none; margin: 10px 12px 0; border-radius: 999px; }

@@ -1,15 +1,61 @@
 {
-  "campaigns": [],
-  "_comment": "Add real campaigns to the campaigns array. _example is documentation only and is never shown on the site. See README.md (Project Initiatives).",
+  "get_involved": [
+    {
+      "title": "Join your local GOP",
+      "summary": "Find your county Republican Party in the official North Carolina Republican Party county directory.",
+      "link": "https://www.nc.gop/county_parties",
+      "link_label": "N.C. GOP county party directory"
+    },
+    {
+      "title": "Join Young Republicans",
+      "summary": "The North Carolina Federation of Young Republicans is the official chartered state organization of the Young Republican National Federation, for registered Republicans ages 18 to 40.",
+      "link": "https://www.ncyoungrepublicans.com/",
+      "link_label": "NCFYR website"
+    },
+    {
+      "title": "Join College Republicans",
+      "summary": "The North Carolina Federation of College Republicans is the state's official collegiate Republican organization."
+    }
+  ],
+  "campaigns": [
+    {
+      "title": "Veto Override: SB 50 (Freedom to Carry NC)",
+      "status": "active",
+      "end": "2026-12-18",
+      "summary": "Senate Bill 50, Freedom to Carry NC, would let a U.S. citizen who is at least 18 years old carry a concealed handgun in North Carolina without a permit, unless that person is otherwise disqualified by law. Concealed-handgun permits would remain available. Governor Josh Stein vetoed the bill on June 20, 2025. The Senate overrode the veto on July 29, 2025, by a vote of 30–19. The House has not taken a veto override vote. The official bill history last records the House placing the bill on the calendar for April 21, 2026, after a series of calendar placements and withdrawals, and no later House override vote appears in the roll-call record. The 2025 Regular Session is scheduled to adjourn sine die on December 18, 2026, before members-elect take office on January 1, 2027.",
+      "cta": "Contact your N.C. House member and urge a vote to override the veto.",
+      "link": "https://www.ncleg.gov/BillLookUp/2025/S50",
+      "link_label": "Official bill page",
+      "actions": [
+        {
+          "label": "Find your N.C. House member",
+          "href": "war_map/?layer=house&focus=search"
+        },
+        {
+          "label": "N.C. House member directory",
+          "href": "https://www.ncleg.gov/Members/MemberList/H"
+        }
+      ],
+      "sources": [
+        "https://www.ncleg.gov/BillLookUp/2025/S50",
+        "https://www.ncleg.gov/Legislation/Votes/RollCallVoteTranscript/2025/S/432",
+        "https://www.ncleg.gov/EnactedLegislation/Resolutions/HTML/2025-2026/Res2026-6.html"
+      ]
+    }
+  ],
+  "_comment": "get_involved and campaigns are shown on initiatives.html. Entries in get_involved without a link are listed without a button. Campaigns with an end date that has already passed are shown as completed even if status is still active. See README.md (Initiatives).",
   "_example": {
     "title": "Campaign title",
     "status": "active",
     "summary": "One or two sentences describing the campaign.",
     "start": "2026-01-15",
     "end": "2026-11-03",
+    "cta": "Optional call to action.",
     "link": "https://example.org/campaign",
+    "link_label": "Learn more",
     "volunteer": "https://example.org/volunteer",
     "contact": "mailto:contact@example.org",
+    "actions": [{ "label": "Another link", "href": "https://example.org" }],
     "counties": ["Wake"],
     "districts": [
       { "kind": "house", "id": 11 },

@@ -1041,6 +1041,7 @@ async function start() {
   if (q.has('precinct') && state.county) state.precinct = q.get('precinct');
   if (q.has('district')) state.district = q.get('district');
   await refresh(true);
+  if (q.get('focus') === 'search') searchInput?.focus();
 }
 start().catch(e => {
   console.warn(e);

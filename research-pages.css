@@ -35,3 +35,11 @@
 .campaign-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0 0}
 .campaign-actions .btn{color:#183552}
 @media(max-width:800px){.empty-state{padding:1.5rem 1rem}}
+
+.involved-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem}
+.involved-grid .involved{margin:0;height:100%}
+.involved-grid h3{margin:.1rem 0 .45rem;font-size:1.25rem}
+.campaign-cta{font-weight:700;margin:.75rem 0 .4rem}
+.campaign-group-title{font-size:1.15rem;margin:1.2rem 0 .4rem;color:#526372;letter-spacing:.04em;text-transform:uppercase}
+#get-involved,#active-campaigns{scroll-margin-top:1rem}
+@media(max-width:800px){.involved-grid{grid-template-columns:minmax(0,1fr)}}
