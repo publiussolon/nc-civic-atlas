@@ -1,7 +1,16 @@
 {
-  "geography": "2026",
-  "precincts_2026": {"source": "NCSBE SBE_PRECINCTS_20260824", "polygons": 2625},
-  "precinct_compare": {"precincts_2024": 2655, "precincts_2026": 2625, "same_code": 2512, "only_in_2024": 143, "only_in_2026": 113},
-  "results2026": false,
-  "demographics": false
+ "geography": "2026",
+ "precincts_2026": {
+  "source": "NCSBE SBE_PRECINCTS_20260824",
+  "polygons": 2625
+ },
+ "precinct_compare": {
+  "precincts_2024": 2655,
+  "precincts_2026": 2625,
+  "same_code": 2512,
+  "only_in_2024": 143,
+  "only_in_2026": 113
+ },
+ "results2026": true,
+ "demographics": false
 }

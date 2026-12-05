@@ -225,6 +225,10 @@ function precinctVotes(f, ck) {
   entries.sort((a, b) => sum(f._r[b]) - sum(f._r[a]));
   return [entries[0], f._r[entries[0]], entries.length > 1 ? entries : null];
 }
+const MAJOR = ['Republican', 'Democratic'];
+const isFlip = c => MAJOR.includes(c.sitting_party) && c.winner_party && c.sitting_party !== c.winner_party;
+const surname = n => (n || '').replace(/[,.]/g, ' ').split(/\s+/).filter(w => w && !/^(jr|sr|ii|iii|iv|md)$/i.test(w)).pop()?.toLowerCase() || '';
+const sameMember = (a, b) => surname(a) === surname(b);
 const sum = a => (a || []).reduce((x, y) => x + y, 0);
 
 /* ---------- Demographics ---------- */
@@ -336,7 +340,8 @@ function addLayers() {
   }}, before);
   map.addLayer({id: 'precinct-picked', type: 'line', source: 'precincts', filter: ['==', ['get', 'key'], ''], paint: {'line-color': '#ffd166', 'line-width': 3}}, before);
   map.addLayer({id: 'precincts-hover', type: 'line', source: 'precincts', paint: {'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': hover(.95, 0)}}, before);
-  map.addLayer({id: 'districts-fill', type: 'fill', source: 'districts', paint: {'fill-color': ['coalesce', ['get', 'fill'], NONE], 'fill-opacity': hover(.8, ['coalesce', ['get', 'op'], .58])}}, before);
+  map.addLayer({id: 'districts-fill', type: 'fill', source: 'districts', paint: {'fill-color': ['coalesce', ['get', 'fill'], NONE],
+    'fill-opacity': ['interpolate', ['linear'], ['zoom'], PRECINCT_ZOOM - .6, hover(.85, ['coalesce', ['get', 'op'], .58]), PRECINCT_ZOOM + .2, hover(.5, ['coalesce', ['get', 'op2'], .58])]}}, before);
   map.addLayer({id: 'districts-line', type: 'line', source: 'districts', paint: {'line-color': ['coalesce', ['get', 'line'], '#0a1424'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, .7, 11, 2]}}, before);
   map.addLayer({id: 'counties-line', type: 'line', source: 'counties', paint: {
     'line-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#ffffff', '#c8d3e3'],
@@ -426,14 +431,12 @@ async function paintDistricts() {
     const p = f.properties;
     if (asResults) {
       const l = c ? leanOf(kind + ':' + d, c.candidates.map(x => x.votes)) : null;
-      p.fill = 'rgba(0,0,0,0)'; p.op = 0; p.line = '#ffffff';
-      p.label = String(d);
-      p._lean = l;
+      p.fill = leanColor(l); p.op = .72; p.op2 = 0; p.line = '#ffffff';
     } else {
       p.fill = PARTY_FILL[c?.winner_party] || '#59687a';
-      p.op = c?.pending ? .35 : .58; p.line = '#0a1424';
-      p.label = String(d);
+      p.op = c?.pending ? .35 : .58; p.op2 = p.op; p.line = '#0a1424';
     }
+    p.label = String(d);
   }
   map.getSource('districts').setData(g);
   map.getSource('district-labels').setData({type: 'FeatureCollection', features: g.features.map(f => ({type: 'Feature', properties: {label: f.properties.label}, geometry: {type: 'Point', coordinates: f.labelPoint}}))});
@@ -480,7 +483,7 @@ function hoverText(f) {
     if (!full) return [p.county + ' · ' + p.name, ''];
     if (state.layer === 'demographics') return [p.county + ' · ' + p.name, MEASURES[state.measure].label + ': ' + measureText(measureValue(full._d, state.measure), state.measure)];
     const [ck, votes] = precinctVotes(full, state.contest), l = ck ? leanOf(ck, votes) : null;
-    return [p.county + ' · ' + p.name, l ? l.label + ' · ' + fmt(l.total) + ' votes on precinct rows' : 'No precinct-row votes in this contest'];
+    return [p.county + ' · ' + p.name + (ck && ck.includes(':') ? ' · ' + contestLabel(ck) : ''), l ? l.label + ' · ' + fmt(l.total) + ' votes on precinct rows' : 'No precinct-row votes in this contest'];
   }
   if (src === 'districts-fill') {
     const kind = layerMode().districts, c = contests?.districts?.[kind]?.[p.district];
@@ -535,6 +538,7 @@ function voteTable(ck, votes, opts = {}) {
 }
 function contestLabel(ck) {
   if (ck.includes(':')) { const [kind, d] = ck.split(':'); return CHAMBERS[kind].label + ' District ' + d; }
+  if (isDistrictContest(ck)) return CHAMBERS[ck].label + ' (all ' + CHAMBERS[ck].seats + ' districts)';
   return statewideOf(ck)?.label || ck;
 }
 function select(id, options, value, onchange, label) {
@@ -749,9 +753,9 @@ async function renderChamberHome(kind, asResults = false) {
   const ch = CHAMBERS[kind], seats = contests?.seats?.[kind] || {};
   const rows = Object.entries(contests?.districts?.[kind] || {}).map(([d, c]) => {
     const l = leanOf(kind + ':' + d, c.candidates.map(x => x.votes));
-    const flip = c.sitting_party && c.winner_party && c.sitting_party !== c.winner_party;
+    const flip = isFlip(c);
     return {title: ch.noun + ' ' + d, d: +d, num: c.uncontested ? 'Unopposed' : l?.label || '', cls: leanClass(l), m: c.uncontested ? 2 * Math.sign(l?.m || 0) : (l?.m || 0),
-      sub: c.winner + ' (' + (PARTY_SHORT[c.winner_party] || c.winner_party || '?') + ')' + (c.pending ? ' · ' + 'pending' : '') + (flip ? ' · seat changes party' : '') + (c.sitting_member && c.sitting_member !== c.winner ? ' · now: ' + c.sitting_member : ''),
+      sub: c.winner + ' (' + (PARTY_SHORT[c.winner_party] || c.winner_party || '?') + ')' + (c.pending ? ' · ' + 'pending' : '') + (flip ? ' · seat changes party' : '') + (c.sitting_member && !sameMember(c.sitting_member, c.winner) ? ' · now: ' + c.sitting_member : ''),
       onclick: () => selectDistrict(kind, d)};
   });
   const plan = (await districtGeo(kind)).plan;
@@ -763,7 +767,8 @@ async function renderChamberHome(kind, asResults = false) {
       h('div', {class: 'section'}, ...controls([['num', 'District number', (a, b) => a.d - b.d]], g.features.map(f => ({title: ch.noun + ' ' + f.properties.district, d: f.properties.district, num: '', onclick: () => selectDistrict(kind, f.properties.district)})))));
     return;
   }
-  const seatText = Object.entries(seats).sort((a, b) => b[1] - a[1]).map(([p, n]) => n + ' ' + p).join(', ');
+  const pend = rows.filter((r, i) => Object.values(contests.districts[kind])[i]?.pending).length;
+  const seatText = Object.entries(seats).sort((a, b) => b[1] - a[1]).map(([p, n]) => n + ' ' + p).join(', ') + (pend ? ' (includes ' + pend + ' pending)' : '');
   setPanel(
     ...head({eyebrow: (asResults ? '2026 results · ' : '') + ch.label + ' · ' + ch.seats + ' seats', title: 'Members-elect: ' + seatText,
       lede: 'Winners of the November 3, 2026 general election, who take office in January 2027' + (kind === 'congress' ? ' (January 3)' : ' (January 1)') + '. District lines: ' + plan + '.'}),
@@ -883,10 +888,11 @@ async function selectDistrict(kind, d, {fly = true} = {}) {
   const c = contests?.districts?.[kind]?.[d];
   const ch = CHAMBERS[kind];
   const back = () => { state.district = null; syncUrl(); renderHome(); };
-  const flip = c && c.sitting_party && c.sitting_party !== c.winner_party;
+  const flip = c && isFlip(c);
   setPanel(
     ...head({eyebrow: ch.label + ' · ' + g.plan.split(' (')[0], title: ch.noun + ' ' + d, back,
-      lede: c ? (c.winner + ' (' + c.winner_party + ') ' + (c.uncontested ? 'was unopposed' : 'won by ' + fmt(c.margin) + ' votes') + ' on November 3, 2026 and takes office in January 2027.' + (flip ? ' The seat changes party.' : '')) : contests ? 'No 2026 contest found.' : 'District lines in effect for 2026: ' + g.plan + '.'}),
+      lede: c ? (c.pending ? c.winner + ' (' + c.winner_party + ') leads by ' + fmt(c.margin) + ' votes after the recount. Certification is pending, so the winner is not final on this map.' + (flip ? ' If certified, the seat changes party.' : '')
+        : c.winner + ' (' + c.winner_party + ') ' + (c.uncontested ? 'was unopposed' : 'won by ' + fmt(c.margin) + ' votes') + ' on November 3, 2026 and takes office in January 2027.' + (flip ? ' The seat changes party.' : '')) : contests ? 'No 2026 contest found.' : 'District lines in effect for 2026: ' + g.plan + '.'}),
     c ? h('p', {class: 'note ' + (c.pending ? 'warn' : ''), text: c.status}) : null,
     c ? voteTable(kind + ':' + d, c.candidates.map(x => x.votes), {title: 'Candidate (all ballots)'}) : null,
     !contests ? h('p', {class: 'note', text: 'TODO: 2026 results for this district are added in the next build step.'}) : null,

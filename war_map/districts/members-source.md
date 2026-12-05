@@ -15,3 +15,7 @@ Seated 2025-2026 North Carolina General Assembly roster as shown on the official
 Sitting officeholders can differ from November 2026 election winners. The map uses this dated roster alongside the November 5, 2024 presidential election.
 
 The official House member table lists party as “U” for Districts 99 (Nasif Majeed) and 106 (Carla D. Cunningham). That code is stored as published; it is not expanded here.
+
+## Members-elect (added December 4, 2026)
+
+The district tabs color each district by the winner of the November 3, 2026 general election, from `../results2026/contests.json` (NCSBE results file checked against the State Certificate of Winner, November 24, 2026). Winners take office January 1, 2027 (General Assembly) and January 3, 2027 (U.S. House). This roster (`members.json`) still lists the members serving through the end of 2026. District panels show both. N.C. House District 62 stays flagged as pending until the State Board's supplemental canvass is confirmed.
