@@ -11,7 +11,7 @@
   document.querySelectorAll('[data-site-disclaimer]').forEach((el) => { el.textContent = site.disclaimer; });
   document.querySelectorAll('img[data-site-badge]').forEach((el) => {
     el.src = badge;
-    el.alt = site.name + ' badge';
+    el.alt = 'NC Young Patriots badge';
   });
   const brandLabel = document.querySelector('[data-site-brand-label]');
   if (brandLabel) brandLabel.innerHTML = site.nameHtml;

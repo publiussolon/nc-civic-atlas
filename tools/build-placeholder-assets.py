@@ -98,22 +98,30 @@ def write_badge():
     bbox = d.textbbox((0, 0), text, font=f)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     d.text(((size - tw) / 2 - bbox[0], 300), text, font=f, fill=CREAM)
-    f2 = font(72, bold=True)
-    label = "CIVIC ATLAS"
+    # "YOUNG PATRIOTS" is longer than the original "CIVIC ATLAS" label, so
+    # use a slightly smaller size that still sits cleanly inside the inner ring.
+    label = "YOUNG PATRIOTS"
+    max_width = 660
+    size_pt = 72
+    f2 = font(size_pt, bold=True)
     bbox = d.textbbox((0, 0), label, font=f2)
+    while (bbox[2] - bbox[0]) > max_width and size_pt > 40:
+        size_pt -= 1
+        f2 = font(size_pt, bold=True)
+        bbox = d.textbbox((0, 0), label, font=f2)
     tw = bbox[2] - bbox[0]
-    d.text(((size - tw) / 2 - bbox[0], 670), label, font=f2, fill=GOLD)
+    d.text(((size - tw) / 2 - bbox[0], 678), label, font=f2, fill=GOLD)
     out = ASSETS / "nc-badge.png"
     img.save(out, "PNG")
     # also a simple SVG sibling for crisp favicons
     (ASSETS / "nc-badge.svg").write_text(
-        """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="North Carolina Civic Atlas placeholder badge">
+        """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="NC Young Patriots placeholder badge">
 <circle cx="128" cy="128" r="124" fill="#102a43"/>
 <circle cx="128" cy="128" r="112" fill="none" stroke="#d7a64f" stroke-width="8"/>
 <circle cx="128" cy="128" r="102" fill="none" stroke="#e5c88b" stroke-width="1.5"/>
 <rect x="78" y="64" width="100" height="3" fill="#d7a64f"/>
 <text x="128" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="86" font-weight="700" fill="#f7f2e8">NC</text>
-<text x="128" y="186" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" letter-spacing="2" fill="#d7a64f">CIVIC ATLAS</text>
+<text x="128" y="186" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="0.8" fill="#d7a64f">YOUNG PATRIOTS</text>
 <rect x="78" y="198" width="100" height="3" fill="#d7a64f"/>
 </svg>
 """,
