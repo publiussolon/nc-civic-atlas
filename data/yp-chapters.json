@@ -1,16 +1,264 @@
 {
-  "_comment": "Young Patriots chapters shown on the home page map. See data/README.md for how to add or update entries.",
+  "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
+  "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
+  "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
   "_verified_through": "2026-12-05",
+  "national": {
+    "name": "Young Patriots of America",
+    "x_handle": "YPsOfAmerica",
+    "url": "https://x.com/YPsOfAmerica",
+    "status": "active",
+    "verified": "2026-12-05"
+  },
+  "regional": [
+    {
+      "name": "Dixie",
+      "x_handle": "YPsOfDixie",
+      "url": "https://x.com/YPsOfDixie",
+      "states": [],
+      "status": "active",
+      "verified": "2026-12-05"
+    },
+    {
+      "name": "The South",
+      "x_handle": "YPsofTheSouth",
+      "url": "https://x.com/YPsofTheSouth",
+      "states": [],
+      "status": "active",
+      "verified": "2026-12-05"
+    },
+    {
+      "name": "Pacific Northwest",
+      "x_handle": "YPsofPNW",
+      "url": "https://x.com/YPsofPNW",
+      "states": [],
+      "status": "active",
+      "verified": "2026-12-05"
+    },
+    {
+      "name": "The Pacific",
+      "x_handle": "YPsofthePacific",
+      "url": "https://x.com/YPsofthePacific",
+      "states": [],
+      "status": "active",
+      "verified": "2026-12-05"
+    },
+    {
+      "name": "Western Kansas",
+      "x_handle": "YPsofWesternKS",
+      "url": "https://x.com/YPsofWesternKS",
+      "states": [],
+      "status": "active",
+      "verified": "2026-12-05"
+    },
+    {
+      "name": "Northeast Ohio",
+      "x_handle": "YPsOfNEOhio",
+      "url": "https://x.com/YPsOfNEOhio",
+      "states": [],
+      "status": "active",
+      "verified": "2026-12-05"
+    }
+  ],
+  "regions": [
+    {
+      "id": "Northeast",
+      "name": "Northeast",
+      "color": "#7d92b0",
+      "states": [
+        "CT",
+        "DE",
+        "ME",
+        "MD",
+        "MA",
+        "NH",
+        "NJ",
+        "NY",
+        "PA",
+        "RI",
+        "VT"
+      ]
+    },
+    {
+      "id": "North",
+      "name": "North",
+      "color": "#5e9a96",
+      "states": [
+        "IL",
+        "IN",
+        "MI",
+        "MN",
+        "MT",
+        "ND",
+        "OH",
+        "SD"
+      ]
+    },
+    {
+      "id": "South",
+      "name": "South",
+      "color": "#d4a05a",
+      "states": [
+        "AL",
+        "AR",
+        "FL",
+        "GA",
+        "LA",
+        "MS",
+        "NC",
+        "SC",
+        "TN",
+        "VA"
+      ]
+    },
+    {
+      "id": "Midwest",
+      "name": "Midwest",
+      "color": "#8ba56b",
+      "states": [
+        "IA",
+        "KS",
+        "KY",
+        "MO",
+        "NE",
+        "WV",
+        "WI"
+      ]
+    },
+    {
+      "id": "Southwest",
+      "name": "Southwest",
+      "color": "#c4845a",
+      "states": [
+        "AZ",
+        "NV",
+        "NM",
+        "OK",
+        "TX",
+        "UT"
+      ]
+    },
+    {
+      "id": "West",
+      "name": "West",
+      "color": "#5d7d8a",
+      "states": [
+        "AK",
+        "CA",
+        "CO",
+        "HI",
+        "ID",
+        "OR",
+        "WA",
+        "WY"
+      ]
+    }
+  ],
   "chapters": [
+    {
+      "state": "IL",
+      "name": "Young Patriots of Illinois",
+      "scope": "state",
+      "region": "North",
+      "x_handle": "YPsofIllinois",
+      "url": "https://x.com/YPsofIllinois",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "MI",
+      "name": "Young Patriots of Michigan",
+      "scope": "state",
+      "region": "North",
+      "x_handle": "YPsOfMichigan",
+      "url": "https://x.com/YPsOfMichigan",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "OH",
+      "name": "Young Patriots of Cincinnati",
+      "scope": "local",
+      "city": "Cincinnati",
+      "lat": 39.1013,
+      "lng": -84.5127,
+      "region": "North",
+      "x_handle": "YPsofCincinnati",
+      "url": "https://x.com/YPsofCincinnati",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Ohio has no statewide chapter; the pin is at Cincinnati's published city center."
+    },
+    {
+      "state": "SD",
+      "name": "Young Patriots of South Dakota",
+      "scope": "state",
+      "region": "North",
+      "x_handle": "YPsofSoDak",
+      "url": "https://x.com/YPsofSoDak",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "AL",
+      "name": "Young Patriots of Alabama",
+      "scope": "state",
+      "region": "South",
+      "x_handle": "YPsofAlabama",
+      "url": "https://x.com/YPsofAlabama",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "FL",
+      "name": "Young Patriots of Florida",
+      "scope": "state",
+      "region": "South",
+      "x_handle": "YPsOfFlorida",
+      "url": "https://x.com/YPsOfFlorida",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "FL",
+      "name": "Young Patriots of Miami",
+      "scope": "local",
+      "city": "Miami",
+      "lat": 25.7742,
+      "lng": -80.1936,
+      "region": "South",
+      "x_handle": "YPsofMiami",
+      "url": "https://x.com/YPsofMiami",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Miami's published city center."
+    },
+    {
+      "state": "GA",
+      "name": "Young Patriots of Georgia",
+      "scope": "state",
+      "region": "South",
+      "x_handle": "YPsOfGeorgia",
+      "url": "https://x.com/YPsOfGeorgia",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
     {
       "state": "NC",
       "name": "Young Patriots of North Carolina",
       "scope": "state",
+      "region": "South",
       "x_handle": "YPsOfNCarolina",
       "url": "https://x.com/YPsOfNCarolina",
       "status": "active",
       "verified": "2026-12-05",
-      "note": "Official Young Patriots account, confirmed by the project owner."
+      "note": "Official Young Patriots account, confirmed by the project owner. Listed on the official chapter sheet, 2026-12-05."
     },
     {
       "state": "NC",
@@ -19,11 +267,231 @@
       "city": "Charlotte",
       "lat": 35.2271,
       "lng": -80.8431,
+      "region": "South",
       "x_handle": "YPsofCharlotte",
       "url": "https://x.com/YPsofCharlotte",
       "status": "active",
       "verified": "2026-12-05",
-      "note": "Official Young Patriots account, confirmed by the project owner."
+      "note": "Official Young Patriots account, confirmed by the project owner. Listed on the official chapter sheet, 2026-12-05. Pin at Charlotte's published city center."
+    },
+    {
+      "state": "VA",
+      "name": "Young Patriots of Virginia",
+      "scope": "state",
+      "region": "South",
+      "x_handle": "YPsofVirginia",
+      "url": "https://x.com/YPsofVirginia",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "VA",
+      "name": "Young Patriots of Richmond",
+      "scope": "local",
+      "city": "Richmond",
+      "lat": 37.5385,
+      "lng": -77.4343,
+      "region": "South",
+      "x_handle": "YPsofRichmond",
+      "url": "https://x.com/YPsofRichmond",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Richmond's published city center."
+    },
+    {
+      "state": "VA",
+      "name": "Young Patriots of Hampton Roads",
+      "scope": "local",
+      "city": "Hampton Roads",
+      "lat": 36.8494,
+      "lng": -76.29,
+      "region": "South",
+      "x_handle": "YPsofHR",
+      "url": "https://x.com/YPsofHR",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Norfolk's published city center, the conventional center of the Hampton Roads area."
+    },
+    {
+      "state": "KY",
+      "name": "Young Patriots of Kentucky",
+      "scope": "state",
+      "region": "Midwest",
+      "x_handle": "YPsofKentucky",
+      "url": "https://x.com/YPsofKentucky",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "WI",
+      "name": "Young Patriots of Wisconsin",
+      "scope": "state",
+      "region": "Midwest",
+      "x_handle": "YPsofWisconsin",
+      "url": "https://x.com/YPsofWisconsin",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "WI",
+      "name": "Young Patriots of Eau Claire",
+      "scope": "local",
+      "city": "Eau Claire",
+      "lat": 44.8113,
+      "lng": -91.4985,
+      "region": "Midwest",
+      "x_handle": "YPsofEauClaire",
+      "url": "https://x.com/YPsofEauClaire",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Eau Claire's published city center."
+    },
+    {
+      "state": "AZ",
+      "name": "Young Patriots of Arizona",
+      "scope": "state",
+      "region": "Southwest",
+      "x_handle": "YPsofAZ",
+      "url": "https://x.com/YPsofAZ",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "AZ",
+      "name": "Young Patriots of Mesa",
+      "scope": "local",
+      "city": "Mesa",
+      "lat": 33.4151,
+      "lng": -111.8315,
+      "region": "Southwest",
+      "x_handle": "YPsofMesa",
+      "url": "https://x.com/YPsofMesa",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Mesa's published city center."
+    },
+    {
+      "state": "NM",
+      "name": "Young Patriots of New Mexico",
+      "scope": "state",
+      "region": "Southwest",
+      "x_handle": "YPsofNewMexico",
+      "url": "https://x.com/YPsofNewMexico",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "OK",
+      "name": "Young Patriots of Oklahoma",
+      "scope": "state",
+      "region": "Southwest",
+      "x_handle": "YPsOfOklahoma",
+      "url": "https://x.com/YPsOfOklahoma",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "AK",
+      "name": "Young Patriots of Alaska",
+      "scope": "state",
+      "region": "West",
+      "x_handle": "YPsofAlaska",
+      "url": "https://x.com/YPsofAlaska",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "HI",
+      "name": "Young Patriots of Hawaii",
+      "scope": "state",
+      "region": "West",
+      "x_handle": "YPsofHawaii",
+      "url": "https://x.com/YPsofHawaii",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "ID",
+      "name": "Young Patriots of Idaho",
+      "scope": "state",
+      "region": "West",
+      "x_handle": "YPsofIdaho",
+      "url": "https://x.com/YPsofIdaho",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "ID",
+      "name": "Young Patriots of Coeur d'Alene",
+      "scope": "local",
+      "city": "Coeur d'Alene",
+      "lat": 47.6743,
+      "lng": -116.7812,
+      "region": "West",
+      "x_handle": "YPsofCDA",
+      "url": "https://x.com/YPsofCDA",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Coeur d'Alene's published city center."
+    },
+    {
+      "state": "ID",
+      "name": "Young Patriots of Lewiston",
+      "scope": "local",
+      "city": "Lewiston",
+      "lat": 46.4196,
+      "lng": -117.0216,
+      "region": "West",
+      "x_handle": "YPsofLewiston",
+      "url": "https://x.com/YPsofLewiston",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Lewiston's published city center."
+    },
+    {
+      "state": "OR",
+      "name": "Young Patriots of Oregon",
+      "scope": "state",
+      "region": "West",
+      "x_handle": "YPsOfOregon",
+      "url": "https://x.com/YPsOfOregon",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "OR",
+      "name": "Young Patriots of Portland",
+      "scope": "local",
+      "city": "Portland",
+      "lat": 45.5202,
+      "lng": -122.6742,
+      "region": "West",
+      "x_handle": "YPsofPortland",
+      "url": "https://x.com/YPsofPortland",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Portland, Oregon's published city center."
+    },
+    {
+      "state": "WA",
+      "name": "Young Patriots of Washington",
+      "scope": "state",
+      "region": "West",
+      "x_handle": "YPsofWashington",
+      "url": "https://x.com/YPsofWashington",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
     }
   ]
 }

@@ -1,18 +1,48 @@
-/* Home page: chapter map (MapLibre + OpenFreeMap) driven by data/yp-chapters.json */
+/* Home page: chapter map driven by data/yp-chapters.json */
 (function () {
   'use strict';
-  // Approximate geographic centers (lat, lng) used when an entry has no lat/lng.
-  var CENTERS = {AL:[32.8,-86.8],AK:[64.0,-152.0],AZ:[34.3,-111.7],AR:[34.9,-92.4],CA:[37.2,-119.5],CO:[39.0,-105.5],CT:[41.6,-72.7],DE:[39.0,-75.5],FL:[28.6,-82.4],GA:[32.7,-83.4],HI:[20.8,-156.3],ID:[44.4,-114.6],IL:[40.0,-89.2],IN:[39.9,-86.3],IA:[42.1,-93.5],KS:[38.5,-98.4],KY:[37.5,-85.3],LA:[31.1,-92.0],ME:[45.4,-69.2],MD:[39.0,-76.8],MA:[42.3,-71.8],MI:[44.3,-85.4],MN:[46.3,-94.3],MS:[32.7,-89.7],MO:[38.4,-92.5],MT:[47.0,-109.6],NE:[41.5,-99.8],NV:[39.3,-116.6],NH:[43.7,-71.6],NJ:[40.1,-74.7],NM:[34.4,-106.1],NY:[42.9,-75.5],NC:[35.5,-79.4],ND:[47.5,-100.5],OH:[40.3,-82.8],OK:[35.6,-97.5],OR:[43.9,-120.6],PA:[40.9,-77.8],RI:[41.7,-71.5],SC:[33.9,-80.9],SD:[44.4,-100.2],TN:[35.9,-86.4],TX:[31.5,-99.3],UT:[39.3,-111.7],VT:[44.0,-72.7],VA:[37.5,-78.8],WA:[47.4,-120.5],WV:[38.6,-80.6],WI:[44.6,-89.9],WY:[43.0,-107.5],DC:[38.9,-77.0]};
-  var NC_BOUNDS = [[-84.4, 33.7], [-75.3, 36.7]];
-  var US_BOUNDS = [[-125.5, 24.0], [-66.0, 49.8]];
+
+  // Overview bounds include Alaska and Hawaii insets under the lower 48.
+  var US_VIEW = [[-132.79, 18.4], [-66.58, 49.68]];
+  var US_MAX = [[-136, 16], [-64, 52]];
+  var NC_MAX = [[-85.2, 32.9], [-74.6, 37.5]];
+  var AK_VIEW = [[-170, 53.8], [-129.8, 71.5]];
+  var NC_VIEW = [[-84.3219, 33.8523], [-75.4587, 36.5881]];
+
+  var FILL = {
+    none: '#f4f7f9',
+    city: '#f0dcad',
+    state: '#e4c37a',
+    citySel: '#e6cc8c',
+    stateSel: '#d7a64f',
+    noneSel: '#e8eef3'
+  };
+  var LINE_NONE = '#8ea0b0';
+  var LINE_HAS = '#8a5a1e';
+
   var statusEl = document.getElementById('map-status');
   var btnNC = document.getElementById('view-nc');
   var btnUS = document.getElementById('view-us');
+  var btnColorCh = document.getElementById('color-chapters');
+  var btnColorReg = document.getElementById('color-regions');
+  var cardEl = document.getElementById('chapter-card');
+  var mapEl = document.getElementById('chapter-map');
+  var nationalEl = document.getElementById('map-national');
+  var regionalEl = document.getElementById('map-regions');
+  var legendChapters = document.getElementById('legend-chapters');
+  var legendRegions = document.getElementById('legend-regions');
 
-  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
   function safeUrl(u) { return /^https:\/\//i.test(u || '') ? u : '#'; }
+  function safeColor(c, fallback) {
+    return /^#[0-9A-Fa-f]{3,8}$/.test(c || '') ? c : (fallback || '#d0d7dd');
+  }
 
-  // ---- Campaign blurb: show the first campaign that is still active, never stale text.
+  // ---- Campaign blurb: show the first campaign that is still active.
   fetch('initiatives.json').then(function (r) { return r.json(); }).then(function (d) {
     var today = new Date().toISOString().slice(0, 10);
     var live = (d.campaigns || []).filter(function (c) { return c.status === 'active' && (!c.end || c.end >= today); });
@@ -21,71 +51,561 @@
     else if (el) el.textContent = 'See current and past Young Patriots campaigns.';
   }).catch(function () {});
 
-  // ---- Map
-  var mapEl = document.getElementById('chapter-map');
-  if (typeof maplibregl === 'undefined') { statusEl.textContent = 'The map could not load. Check your connection and refresh.'; return; }
+  if (typeof maplibregl === 'undefined') {
+    if (statusEl) statusEl.textContent = 'The map could not load. Check your connection and refresh.';
+    return;
+  }
+
   var map = new maplibregl.Map({
     container: mapEl,
-    style: 'https://tiles.openfreemap.org/styles/positron',
-    bounds: NC_BOUNDS,
-    fitBoundsOptions: { padding: 24 },
+    style: {
+      version: 8,
+      glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources: {},
+      layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#d9e3ea' } }]
+    },
+    bounds: NC_VIEW,
+    fitBoundsOptions: { padding: 36 },
+    maxBounds: NC_MAX,
     attributionControl: false,
-    cooperativeGestures: true
+    cooperativeGestures: true,
+    dragRotate: false,
+    pitchWithRotate: false
   });
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), 'top-right');
   map.addControl(new maplibregl.AttributionControl({ compact: true }));
 
-  function setView(which) {
-    btnNC.setAttribute('aria-pressed', which === 'nc');
-    btnUS.setAttribute('aria-pressed', which === 'us');
-    map.fitBounds(which === 'nc' ? NC_BOUNDS : US_BOUNDS, { padding: 24, duration: 900 });
-  }
-  btnNC.addEventListener('click', function () { setView('nc'); });
-  btnUS.addEventListener('click', function () { setView('us'); });
+  var selected = null;
+  var colorMode = 'chapters';
+  var usingOverview = false;
+  var stateByAbbr = {};
+  var chaptersByState = {};
+  var totalChapters = 0;
+  var regions = [];
+  var regionalEntries = [];
+  var selectedRegional = null;
+  var joinedReal = null;
+  var joinedOverview = null;
 
-  function toFeatures(list) {
+  function activeList(list) {
+    return (list || []).filter(function (c) { return c.status === 'active'; });
+  }
+
+  function groupChapters(list) {
+    var by = {};
+    activeList(list).forEach(function (c) {
+      var st = String(c.state || '').toUpperCase();
+      if (!st) return;
+      (by[st] || (by[st] = [])).push(c);
+    });
+    return by;
+  }
+
+  function hasLevel(list) {
+    if (!list || !list.length) return 0;
+    for (var i = 0; i < list.length; i++) {
+      if ((list[i].scope || 'state') === 'state') return 2;
+    }
+    return 1;
+  }
+
+  function regionOf(abbr) {
+    for (var i = 0; i < regions.length; i++) {
+      if ((regions[i].states || []).indexOf(abbr) !== -1) return regions[i];
+    }
+    return null;
+  }
+
+  function decorate(fc, by) {
+    return {
+      type: 'FeatureCollection',
+      features: fc.features.map(function (f) {
+        var list = by[f.properties.abbr] || [];
+        var reg = regionOf(f.properties.abbr);
+        var p = Object.assign({}, f.properties, {
+          count: list.length,
+          has: hasLevel(list),
+          region: reg ? reg.id : '',
+          regionColor: reg ? safeColor(reg.color) : FILL.none
+        });
+        return { type: 'Feature', geometry: f.geometry, properties: p };
+      })
+    };
+  }
+
+  function pinFeatures(list) {
     var out = [];
-    list.forEach(function (c) {
-      var st = (c.state || '').toUpperCase();
-      var ll = (typeof c.lat === 'number' && typeof c.lng === 'number') ? [c.lng, c.lat] : (CENTERS[st] ? [CENTERS[st][1], CENTERS[st][0]] : null);
-      if (!ll || c.status !== 'active') return;
-      out.push({ type: 'Feature', geometry: { type: 'Point', coordinates: ll },
-        properties: { name: c.name, handle: c.x_handle, url: c.url, status: c.status, state: st, city: c.city || '' } });
+    activeList(list).forEach(function (c) {
+      if (c.scope === 'state') return;
+      if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
+      out.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [c.lng, c.lat] },
+        properties: {
+          name: c.name,
+          handle: c.x_handle,
+          url: c.url,
+          city: c.city || '',
+          state: String(c.state || '').toUpperCase()
+        }
+      });
     });
     return { type: 'FeatureCollection', features: out };
   }
 
+  function labelPoints(fc) {
+    return {
+      type: 'FeatureCollection',
+      features: fc.features.filter(function (f) { return f.properties.count > 0; }).map(function (f) {
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [f.properties.label_lng, f.properties.label_lat] },
+          properties: { count: f.properties.count, abbr: f.properties.abbr }
+        };
+      })
+    };
+  }
+
+  function insetNamePoints(fc) {
+    return {
+      type: 'FeatureCollection',
+      features: fc.features.filter(function (f) { return f.properties.inset; }).map(function (f) {
+        var lng = f.properties.name_lng != null ? f.properties.name_lng : f.properties.label_lng;
+        var lat = f.properties.name_lat != null ? f.properties.name_lat : f.properties.label_lat;
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [lng, lat] },
+          properties: { name: f.properties.name, anchor: f.properties.name_anchor || 'top' }
+        };
+      })
+    };
+  }
+
+  function chapterFillExpr(sel) {
+    return ['match', ['get', 'has'], 2, sel ? FILL.stateSel : FILL.state, 1, sel ? FILL.citySel : FILL.city, sel ? FILL.noneSel : FILL.none];
+  }
+  function chapterLineExpr() {
+    return ['case', ['>', ['get', 'has'], 0], LINE_HAS, LINE_NONE];
+  }
+  function regionFillExpr() {
+    var expr = ['match', ['get', 'region']];
+    regions.forEach(function (r) { expr.push(r.id, safeColor(r.color)); });
+    expr.push(FILL.none);
+    return expr;
+  }
+
+  function setPressed(view) {
+    btnNC.setAttribute('aria-pressed', view === 'nc' ? 'true' : 'false');
+    btnUS.setAttribute('aria-pressed', view === 'us' ? 'true' : 'false');
+  }
+
+  function setCountiesVisible(on) {
+    if (!map.getLayer('nc-counties-line')) return;
+    map.setLayoutProperty('nc-counties-line', 'visibility', on ? 'visible' : 'none');
+  }
+
+  function setPinsFilter(abbr) {
+    if (!map.getLayer('pins')) return;
+    var f = abbr ? ['==', ['get', 'state'], abbr] : null;
+    map.setFilter('pins', f);
+    map.setFilter('pins-halo', f);
+  }
+
+  function setSelectedState(abbr) {
+    if (!map.getLayer('states-selected-fill')) return;
+    map.setFilter('states-selected-fill', ['==', ['get', 'abbr'], abbr || '']);
+    map.setFilter('states-selected-line', ['==', ['get', 'abbr'], abbr || '']);
+  }
+
+  function setOverview(on) {
+    if (!map.getSource('states') || !joinedReal) return;
+    usingOverview = !!on;
+    map.getSource('states').setData(on ? joinedOverview : joinedReal);
+    if (map.getSource('count-labels')) {
+      map.getSource('count-labels').setData(labelPoints(on ? joinedOverview : joinedReal));
+    }
+    if (map.getLayer('inset-names')) {
+      map.setLayoutProperty('inset-names', 'visibility', on ? 'visible' : 'none');
+    }
+    if (map.getLayer('count-labels')) {
+      map.setLayoutProperty('count-labels', 'visibility', (on && colorMode === 'chapters') ? 'visible' : 'none');
+    }
+  }
+
+  function boundsOf(p) {
+    if (p.view_minx != null) {
+      return [[p.view_minx, p.view_miny], [p.view_maxx, p.view_maxy]];
+    }
+    if (p.abbr === 'AK') return AK_VIEW;
+    return [[p.minx, p.miny], [p.maxx, p.maxy]];
+  }
+
+  function fitState(abbr, opts) {
+    var f = stateByAbbr[abbr];
+    if (!f) return;
+    map.setMaxBounds(null);
+    if (abbr === 'NC') map.setMaxBounds(NC_MAX);
+    else if (abbr !== 'AK' && abbr !== 'HI') map.setMaxBounds(US_MAX);
+    map.fitBounds(boundsOf(f.properties), {
+      padding: 36,
+      duration: (opts && opts.duration) || 800,
+      maxZoom: abbr === 'HI' ? 7.2 : 7.8,
+      essential: true
+    });
+  }
+
+  function sortChapters(list) {
+    return list.slice().sort(function (a, b) {
+      var as = (a.scope || 'state') === 'state' ? 0 : 1;
+      var bs = (b.scope || 'state') === 'state' ? 0 : 1;
+      if (as !== bs) return as - bs;
+      return String(a.city || a.name || '').localeCompare(String(b.city || b.name || ''));
+    });
+  }
+
+  function renderCard(abbr) {
+    if (!abbr || !stateByAbbr[abbr]) {
+      cardEl.hidden = true;
+      cardEl.innerHTML = '';
+      return;
+    }
+    var name = stateByAbbr[abbr].properties.name;
+    var list = sortChapters(chaptersByState[abbr] || []);
+    var html = '<h3>' + esc(name) + '</h3>';
+    if (!list.length) {
+      html += '<p class="card-empty">No chapter yet. If you live here, reach out and start one.</p>';
+      html += '<div class="card-actions">';
+      html += '<a class="btn gold" href="#chapter">Start a chapter</a>';
+      html += '<a class="btn" href="mailto:youngpatriotsNC@gmail.com">Email us</a>';
+      html += '</div>';
+    } else {
+      html += '<p class="card-count">' + list.length + ' chapter' + (list.length === 1 ? '' : 's') + '</p><ul class="card-chapters">';
+      list.forEach(function (c) {
+        var where = (c.scope || 'state') === 'state' ? 'Statewide' : (c.city || '');
+        html += '<li>';
+        if (where) html += '<span class="card-place">' + esc(where) + '</span>';
+        html += '<strong>' + esc(c.name) + '</strong>';
+        if (c.x_handle) {
+          html += '<a href="' + esc(safeUrl(c.url || ('https://x.com/' + c.x_handle))) + '" rel="noopener">@' + esc(c.x_handle) + ' on X</a>';
+        }
+        html += '</li>';
+      });
+      html += '</ul>';
+    }
+    html += '<button type="button" class="card-back" id="card-back">Entire U.S.</button>';
+    cardEl.innerHTML = html;
+    cardEl.hidden = false;
+    var back = document.getElementById('card-back');
+    if (back) back.addEventListener('click', showUS);
+  }
+
+  function selectState(abbr, opts) {
+    abbr = abbr ? String(abbr).toUpperCase() : null;
+    selected = abbr;
+    if (!abbr) {
+      setOverview(true);
+      setSelectedState(null);
+      setCountiesVisible(false);
+      setPinsFilter(null);
+      setPressed('us');
+      renderCard(null);
+      return;
+    }
+    setOverview(false);
+    setSelectedState(abbr);
+    setCountiesVisible(abbr === 'NC');
+    setPinsFilter(abbr);
+    setPressed(abbr === 'NC' ? 'nc' : '');
+    renderCard(abbr);
+    if (!opts || opts.fit !== false) fitState(abbr, opts);
+  }
+
+  function showUS(opts) {
+    selected = null;
+    setOverview(true);
+    setSelectedState(null);
+    setCountiesVisible(false);
+    setPinsFilter(null);
+    setPressed('us');
+    renderCard(null);
+    map.setMaxBounds(null);
+    map.setMaxBounds(US_MAX);
+    map.fitBounds(US_VIEW, { padding: { top: 16, left: 16, right: 16, bottom: 40 }, duration: (opts && opts.duration) || 900, essential: true });
+  }
+
+  function showNC(opts) { selectState('NC', opts); }
+
+  function applyColorMode() {
+    if (!map.getLayer('states-fill')) return;
+    if (colorMode === 'regions') {
+      var fill = regionFillExpr();
+      map.setPaintProperty('states-fill', 'fill-color', fill);
+      map.setPaintProperty('states-selected-fill', 'fill-color', fill);
+      map.setPaintProperty('states-line', 'line-color', '#5a6d7c');
+      if (map.getLayer('count-labels')) map.setLayoutProperty('count-labels', 'visibility', 'none');
+      if (legendChapters) legendChapters.hidden = true;
+      if (legendRegions) legendRegions.hidden = false;
+    } else {
+      map.setPaintProperty('states-fill', 'fill-color', chapterFillExpr(false));
+      map.setPaintProperty('states-selected-fill', 'fill-color', chapterFillExpr(true));
+      map.setPaintProperty('states-line', 'line-color', chapterLineExpr());
+      if (map.getLayer('count-labels')) map.setLayoutProperty('count-labels', 'visibility', 'visible');
+      if (legendChapters) legendChapters.hidden = false;
+      if (legendRegions) legendRegions.hidden = true;
+    }
+    if (btnColorCh) btnColorCh.setAttribute('aria-pressed', colorMode === 'chapters' ? 'true' : 'false');
+    if (btnColorReg) btnColorReg.setAttribute('aria-pressed', colorMode === 'regions' ? 'true' : 'false');
+  }
+
+  function setColorMode(mode) {
+    colorMode = mode === 'regions' ? 'regions' : 'chapters';
+    applyColorMode();
+    if (colorMode === 'regions' && selected) showUS();
+  }
+
+  function renderRegionLegend() {
+    if (!legendRegions) return;
+    legendRegions.innerHTML = regions.map(function (r) {
+      return '<span><i class="swatch" style="background:' + esc(safeColor(r.color)) + ';border-color:#5a6d7c"></i> ' + esc(r.name) + '</span>';
+    }).join('');
+  }
+
+  function renderNational(nat) {
+    if (!nationalEl) return;
+    if (!nat || nat.status !== 'active' || !nat.name) {
+      nationalEl.hidden = true;
+      nationalEl.removeAttribute('href');
+      nationalEl.innerHTML = '';
+      return;
+    }
+    nationalEl.href = safeUrl(nat.url || (nat.x_handle ? 'https://x.com/' + nat.x_handle : ''));
+    nationalEl.innerHTML = '<span class="map-national-kicker">National</span>' +
+      '<strong>' + esc(nat.name) + '</strong>' +
+      (nat.x_handle ? '<span class="map-national-handle">@' + esc(nat.x_handle) + ' on X</span>' : '');
+    nationalEl.hidden = false;
+  }
+
+  function setRegionalHighlight(states) {
+    if (!map.getLayer('states-regional-fill')) return;
+    if (!states || !states.length) {
+      map.setFilter('states-regional-fill', ['==', ['get', 'abbr'], '']);
+      map.setFilter('states-regional-line', ['==', ['get', 'abbr'], '']);
+      return;
+    }
+    var f = ['in', ['get', 'abbr'], ['literal', states]];
+    map.setFilter('states-regional-fill', f);
+    map.setFilter('states-regional-line', f);
+  }
+
+  function toggleRegional(entry, card) {
+    var already = selectedRegional && selectedRegional.x_handle === entry.x_handle;
+    if (regionalEl) {
+      regionalEl.querySelectorAll('.map-region-card').forEach(function (c) {
+        c.setAttribute('aria-pressed', 'false');
+      });
+    }
+    if (already) {
+      selectedRegional = null;
+      setRegionalHighlight([]);
+      return;
+    }
+    selectedRegional = entry;
+    if (card) card.setAttribute('aria-pressed', 'true');
+    setRegionalHighlight(entry.states || []);
+  }
+
+  function renderRegional(list) {
+    if (!regionalEl) return;
+    regionalEntries = activeList(list);
+    if (!regionalEntries.length) {
+      regionalEl.hidden = true;
+      regionalEl.innerHTML = '';
+      return;
+    }
+    var html = '<h3>Regional chapters</h3><div class="map-region-cards">';
+    regionalEntries.forEach(function (r, i) {
+      var url = safeUrl(r.url || (r.x_handle ? 'https://x.com/' + r.x_handle : ''));
+      html += '<div class="map-region-card" role="button" tabindex="0" aria-pressed="false" data-idx="' + i + '">';
+      html += '<strong>' + esc(r.name) + '</strong>';
+      if (r.x_handle) {
+        html += '<a href="' + esc(url) + '" rel="noopener">@' + esc(r.x_handle) + ' on X</a>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+    regionalEl.innerHTML = html;
+    regionalEl.hidden = false;
+    regionalEl.querySelectorAll('.map-region-card').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) return;
+        toggleRegional(regionalEntries[Number(card.getAttribute('data-idx'))], card);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (e.target.closest && e.target.closest('a')) return;
+          toggleRegional(regionalEntries[Number(card.getAttribute('data-idx'))], card);
+        }
+      });
+    });
+  }
+
+  function caption() {
+    var nStates = Object.keys(chaptersByState).length;
+    if (totalChapters === 0) {
+      statusEl.textContent = 'No chapters are listed yet.';
+      return;
+    }
+    statusEl.textContent = totalChapters + ' chapter' + (totalChapters === 1 ? '' : 's') +
+      ' in ' + nStates + ' state' + (nStates === 1 ? '' : 's') +
+      '. Select a state for details. Chapters in other states will be added as they form.';
+  }
+
+  btnNC.addEventListener('click', function () { showNC(); });
+  btnUS.addEventListener('click', function () { showUS(); });
+  if (btnColorCh) btnColorCh.addEventListener('click', function () { setColorMode('chapters'); });
+  if (btnColorReg) btnColorReg.addEventListener('click', function () { setColorMode('regions'); });
+
   Promise.all([
     fetch('data/yp-chapters.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    new Promise(function (res) { map.once('load', res); })
+    fetch('data/geo/us-states.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/geo/us-states-overview.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/geo/nc-counties.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    new Promise(function (res, rej) { map.once('load', res); map.once('error', rej); })
   ]).then(function (v) {
-    var list = v[0].chapters || [];
-    var fc = toFeatures(list);
-    map.addSource('chapters', { type: 'geojson', data: fc });
-    map.addLayer({ id: 'chapters-halo', type: 'circle', source: 'chapters',
-      paint: { 'circle-radius': 14, 'circle-color': '#b3262e', 'circle-opacity': 0.15 } });
-    map.addLayer({ id: 'chapters-pin', type: 'circle', source: 'chapters',
-      paint: {
-        'circle-radius': 8,
-        'circle-color': ['match', ['get', 'status'], 'active', '#b3262e', '#ffffff'],
-        'circle-stroke-color': '#b3262e', 'circle-stroke-width': 3
-      } });
-    var n = fc.features.length;
-    statusEl.textContent = n === 0
-      ? 'No chapters are listed yet.'
-      : 'Showing ' + n + ' Young Patriots chapter' + (n === 1 ? '' : 's') + '. Chapters in other states will be added as they form.';
-    var popup = new maplibregl.Popup({ closeButton: true, offset: 12 });
-    map.on('click', 'chapters-pin', function (e) {
-      var p = e.features[0].properties;
-      popup.setLngLat(e.features[0].geometry.coordinates)
-        .setHTML('<strong>' + esc(p.name) + '</strong><br>' +
-          (p.city ? esc(p.city) + ', ' : '') + esc(p.state) +
-          '<br><a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">@' + esc(p.handle) + ' on X</a>')
-        .addTo(map);
+    var data = v[0];
+    var list = data.chapters || [];
+    var states = v[1];
+    var overview = v[2];
+    var counties = v[3];
+    regions = data.regions || [];
+    chaptersByState = groupChapters(list);
+    totalChapters = activeList(list).length;
+    states.features.forEach(function (f) { stateByAbbr[f.properties.abbr] = f; });
+
+    joinedReal = decorate(states, chaptersByState);
+    joinedOverview = decorate(overview, chaptersByState);
+
+    renderNational(data.national);
+    renderRegional(data.regional);
+    renderRegionLegend();
+
+    map.addSource('states', { type: 'geojson', data: joinedReal });
+    map.addSource('nc-counties', { type: 'geojson', data: counties });
+    map.addSource('pins', { type: 'geojson', data: pinFeatures(list) });
+    map.addSource('count-labels', { type: 'geojson', data: labelPoints(joinedReal) });
+    map.addSource('inset-names', { type: 'geojson', data: insetNamePoints(joinedOverview) });
+
+    map.addLayer({
+      id: 'states-fill', type: 'fill', source: 'states',
+      paint: { 'fill-color': chapterFillExpr(false), 'fill-opacity': 1 }
     });
-    map.on('mouseenter', 'chapters-pin', function () { map.getCanvas().style.cursor = 'pointer'; });
-    map.on('mouseleave', 'chapters-pin', function () { map.getCanvas().style.cursor = ''; });
+    map.addLayer({
+      id: 'states-hover', type: 'fill', source: 'states',
+      filter: ['==', ['get', 'abbr'], ''],
+      paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.28 }
+    });
+    map.addLayer({
+      id: 'states-selected-fill', type: 'fill', source: 'states',
+      filter: ['==', ['get', 'abbr'], ''],
+      paint: { 'fill-color': chapterFillExpr(true), 'fill-opacity': 1 }
+    });
+    map.addLayer({
+      id: 'states-regional-fill', type: 'fill', source: 'states',
+      filter: ['==', ['get', 'abbr'], ''],
+      paint: { 'fill-color': '#102a43', 'fill-opacity': 0.16 }
+    });
+    map.addLayer({
+      id: 'states-line', type: 'line', source: 'states',
+      paint: { 'line-color': chapterLineExpr(), 'line-width': 0.8 }
+    });
+    map.addLayer({
+      id: 'states-selected-line', type: 'line', source: 'states',
+      filter: ['==', ['get', 'abbr'], ''],
+      paint: { 'line-color': '#102a43', 'line-width': 2.4 }
+    });
+    map.addLayer({
+      id: 'states-regional-line', type: 'line', source: 'states',
+      filter: ['==', ['get', 'abbr'], ''],
+      paint: { 'line-color': '#102a43', 'line-width': 2.2 }
+    });
+    map.addLayer({
+      id: 'nc-counties-line', type: 'line', source: 'nc-counties',
+      layout: { visibility: 'none' },
+      paint: { 'line-color': '#5d7a90', 'line-width': 0.6, 'line-opacity': 0.85 }
+    });
+    map.addLayer({
+      id: 'count-labels', type: 'symbol', source: 'count-labels',
+      minzoom: 2,
+      maxzoom: 6.2,
+      layout: {
+        'text-field': ['to-string', ['get', 'count']],
+        'text-size': 13,
+        'text-font': ['Noto Sans Bold'],
+        'text-anchor': 'center',
+        'text-allow-overlap': true
+      },
+      paint: { 'text-color': '#102a43', 'text-halo-color': '#f7ecd2', 'text-halo-width': 1.4 }
+    });
+    map.addLayer({
+      id: 'inset-names', type: 'symbol', source: 'inset-names',
+      layout: {
+        visibility: 'none',
+        'text-field': ['get', 'name'],
+        'text-size': 11,
+        'text-font': ['Noto Sans Regular'],
+        'text-anchor': ['coalesce', ['get', 'anchor'], 'top'],
+        'text-offset': ['match', ['get', 'anchor'], 'left', ['literal', [0.4, 0]], ['literal', [0, 0]]],
+        'text-allow-overlap': true
+      },
+      paint: { 'text-color': '#102a43', 'text-halo-color': '#d9e3ea', 'text-halo-width': 1.4 }
+    });
+    map.addLayer({
+      id: 'pins-halo', type: 'circle', source: 'pins',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 8, 6, 14],
+        'circle-color': '#b3262e',
+        'circle-opacity': 0.18
+      }
+    });
+    map.addLayer({
+      id: 'pins', type: 'circle', source: 'pins',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 4, 6, 7],
+        'circle-color': '#b3262e',
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 2
+      }
+    });
+
+    map.on('mousemove', 'states-fill', function (e) {
+      if (!e.features.length) return;
+      var abbr = e.features[0].properties.abbr;
+      map.getCanvas().style.cursor = 'pointer';
+      map.setFilter('states-hover', ['all', ['==', ['get', 'abbr'], abbr], ['!=', ['get', 'abbr'], selected || '']]);
+    });
+    map.on('mouseleave', 'states-fill', function () {
+      map.getCanvas().style.cursor = '';
+      map.setFilter('states-hover', ['==', ['get', 'abbr'], '']);
+    });
+    map.on('click', 'states-fill', function (e) {
+      if (!e.features.length) return;
+      selectState(e.features[0].properties.abbr);
+    });
+    map.on('click', 'pins', function (e) {
+      if (!e.features.length) return;
+      selectState(e.features[0].properties.state);
+    });
+
+    caption();
+    applyColorMode();
+    // Start on a tight North Carolina view with the chapter card open.
+    map.setMaxBounds(NC_MAX);
+    showNC({ duration: 0 });
+
+    mapEl.yp = { selectState: selectState, showUS: showUS, showNC: showNC, setColorMode: setColorMode };
   }).catch(function () {
-    statusEl.textContent = 'Chapter data could not be loaded. The map still works; chapters will appear when the data is available.';
+    statusEl.textContent = 'The chapter map could not load. You can still reach us at the contact section below.';
   });
 })();

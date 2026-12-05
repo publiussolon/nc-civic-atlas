@@ -200,19 +200,33 @@
       <div class="wrap">
         <p class="kicker">Chapters</p>
         <h2 id="map-h">Young Patriots chapters</h2>
-        <p class="section-lede">The map starts on North Carolina. Zoom out to see the rest of the country. Select a pin to open that chapter's account on X.</p>
+        <p class="section-lede">The map starts on North Carolina. Select a state to see its chapters, or zoom out to the rest of the country.</p>
+        <a id="map-national" class="map-national" hidden rel="noopener"></a>
         <div class="map-wrap">
           <div class="map-bar">
             <div class="map-buttons" role="group" aria-label="Map view">
               <button type="button" id="view-nc" aria-pressed="true">North Carolina</button>
               <button type="button" id="view-us" aria-pressed="false">Entire U.S.</button>
             </div>
-            <div class="map-legend" aria-label="Legend">
-              <span><i class="pin pin-active"></i> Young Patriots chapter</span>
+            <div class="map-buttons" role="group" aria-label="Map coloring">
+              <button type="button" id="color-chapters" aria-pressed="true">Chapters</button>
+              <button type="button" id="color-regions" aria-pressed="false">Regions</button>
             </div>
+            <div class="map-legend" id="legend-chapters" aria-label="Legend">
+              <span><i class="swatch swatch-has"></i> State chapter</span>
+              <span><i class="swatch swatch-city"></i> City chapter only</span>
+              <span><i class="swatch swatch-none"></i> No chapter yet</span>
+              <span><i class="pin pin-active"></i> City chapter</span>
+            </div>
+            <div class="map-legend" id="legend-regions" aria-label="Region legend" hidden></div>
           </div>
-          <div id="chapter-map" role="region" aria-label="Interactive map of Young Patriots chapters"></div>
+          <div class="map-stage">
+            <div id="chapter-map" role="region" aria-label="Interactive map of Young Patriots chapters"></div>
+            <aside id="chapter-card" class="chapter-card" hidden></aside>
+          </div>
+          <div id="map-regions" class="map-regions" hidden></div>
           <p id="map-status" class="map-status" aria-live="polite">Loading chapters&hellip;</p>
+          <p class="map-hint">On a phone, use two fingers to move the map. Scroll the page as usual.</p>
           <noscript><p class="map-status">The interactive map needs JavaScript. Our chapters are listed in <a href="data/yp-chapters.json">data/yp-chapters.json</a>.</p></noscript>
         </div>
       </div>
@@ -268,6 +282,6 @@
   </footer>
   <script src="site-chrome.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="home.js"></script>
+  <script src="home.js?v=20261205-map3b"></script>
 </body>
 </html>
