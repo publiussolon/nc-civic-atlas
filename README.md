@@ -61,6 +61,45 @@ Rebuild with `/workspace/nc-home-data/venv/bin/python -W ignore tools/build-war-
 
 Rebuild compact research tables with `tools/build-phase4.py`.
 
+
+## Project Initiatives
+
+The "Project Initiatives" nav item opens [initiatives.html](initiatives.html), which lists the group's campaigns from [initiatives.json](initiatives.json). The live list is the `campaigns` array. It ships empty until a real campaign is added; `_example` in that file is documentation only and is never shown on the page. Do not invent campaigns.
+
+To add a campaign, append an object to `campaigns`:
+
+```json
+{
+  "title": "Campaign title",
+  "status": "active",
+  "summary": "One or two sentences describing the campaign.",
+  "start": "2026-01-15",
+  "end": "2026-11-03",
+  "link": "https://example.org/campaign",
+  "volunteer": "https://example.org/volunteer",
+  "contact": "mailto:contact@example.org",
+  "counties": ["Wake"],
+  "districts": [
+    { "kind": "house", "id": 11 },
+    { "kind": "senate", "id": 16 },
+    { "kind": "congress", "id": 2 }
+  ]
+}
+```
+
+| Field | Required | Notes |
+|---|---|---|
+| `title` | yes | Shown as the campaign heading. Entries without a title are skipped. |
+| `status` | yes | `active`, `upcoming`, or `completed`. The page groups and can filter by status. |
+| `summary` | recommended | A short description. |
+| `start`, `end` | no | ISO dates (`YYYY-MM-DD`). |
+| `link` | no | Public page for the campaign. |
+| `volunteer` or `contact` | no | Volunteer signup or a `mailto:` address. |
+| `counties` | no | County names as used on the atlas (for example `"Wake"`). Each links to that county on the homepage. |
+| `districts` | no | `{ "kind": "house", "senate", or "congress"; "id": 11 }`. Each links to that district on the War Map. |
+
+The former Project RFP pages (`rfp.html`, `rfp-battery.html`) redirect to `initiatives.html`.
+
 ## Contributing records
 
 For a correction or a new record, include the county or jurisdiction, a primary-source link, the document date, and the date you checked it. Do not invent figures, names, or links. Leave gaps marked as TODO.

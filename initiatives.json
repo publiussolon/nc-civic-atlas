@@ -1,0 +1,20 @@
+{
+  "campaigns": [],
+  "_comment": "Add real campaigns to the campaigns array. _example is documentation only and is never shown on the site. See README.md (Project Initiatives).",
+  "_example": {
+    "title": "Campaign title",
+    "status": "active",
+    "summary": "One or two sentences describing the campaign.",
+    "start": "2026-01-15",
+    "end": "2026-11-03",
+    "link": "https://example.org/campaign",
+    "volunteer": "https://example.org/volunteer",
+    "contact": "mailto:contact@example.org",
+    "counties": ["Wake"],
+    "districts": [
+      { "kind": "house", "id": 11 },
+      { "kind": "senate", "id": 16 },
+      { "kind": "congress", "id": 2 }
+    ]
+  }
+}

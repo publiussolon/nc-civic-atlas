@@ -144,12 +144,61 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 .maplibregl-popup-content span { color: var(--muted); }
 .marker { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 0 0 4px #c8323b55; }
 
+/* Project Initiatives dropdown in the compact War Map header */
+.toplinks { align-items: center; }
+.toplinks .nav-initiatives { position: relative; }
+.toplinks .nav-initiatives summary {
+  list-style: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: .76rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border: 1px solid #3a4c6a;
+  border-radius: 9px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.toplinks .nav-initiatives summary::-webkit-details-marker,
+.toplinks .nav-initiatives summary::marker { display: none; content: none; }
+.toplinks .nav-short { display: none; }
+.toplinks .nav-initiatives > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 12rem;
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 16px 30px #000a;
+  z-index: 6;
+}
+.toplinks .nav-initiatives a {
+  display: block;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: none;
+  font-weight: 600;
+}
+.toplinks .nav-initiatives a:hover,
+.toplinks .nav-initiatives a:focus-visible { background: var(--raise); }
+
 @media (max-width: 860px) {
   .topbar { height: 54px; gap: 10px; }
   .brand { font-size: 1rem; } .brand span { display: none; }
   .topbar h1 { padding-left: 10px; }
   .toplinks a:not(.cta) { display: none; }
   .toplinks a { padding: 8px 10px; font-size: .68rem; }
+  .toplinks .nav-initiatives { display: block; }
+  .toplinks .nav-initiatives summary { padding: 8px 10px; font-size: .68rem; }
+  .toplinks .nav-full { display: none; }
+  .toplinks .nav-short { display: inline; }
+  .toplinks .nav-initiatives a { display: block; }
   .stage { height: auto; overflow: visible; display: flex; flex-direction: column; }
   .tabs { position: static; order: 1; width: auto; max-width: none; margin: 10px 12px 0; border-radius: 999px; }
   #map { position: relative; order: 2; height: 56vh; min-height: 300px; margin-top: 10px; }
@@ -159,6 +208,7 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
   .sources { max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
 
 /* 2026 layers */
 .pick { display: block; margin: 4px 0 12px; }

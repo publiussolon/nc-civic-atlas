@@ -10,14 +10,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400..800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="war-map.css?v=20261204-c">
+  <link rel="stylesheet" href="war-map.css?v=20261204-d">
   <script src="../site-config.js"></script>
 </head>
 <body data-page-title="North Carolina War Map">
 <header class="topbar">
   <a class="brand" href="../index.html"><img data-site-badge src="../assets/nc-badge.png" alt=""><span data-site-brand-label>YOUNG PATRIOTS<br>OF NORTH CAROLINA</span></a>
   <h1>War Map</h1>
-  <nav class="toplinks" aria-label="Site"><a href="../index.html">Atlas home</a><a class="cta" href="https://vt.ncsbe.gov/PPLkup/">Polling place</a></nav>
+  <nav class="toplinks" aria-label="Site"><a href="../index.html">Atlas home</a>
+    <details class="nav-initiatives">
+      <summary><span class="nav-full">Project Initiatives</span><span class="nav-short">Initiatives</span></summary>
+      <div><a href="../initiatives.html">Active campaigns</a></div>
+    </details>
+    <a class="cta" href="https://vt.ncsbe.gov/PPLkup/">Polling place</a></nav>
 </header>
 <main class="stage">
   <div id="map" role="region" aria-label="North Carolina map"></div>

@@ -19,3 +19,19 @@
 .download{display:inline-block;margin:.4rem 1rem .4rem 0}
 #chart{display:flex;align-items:flex-end;gap:3px;height:160px;margin:1rem 0 2rem;border-bottom:1px solid #c6d4dd;padding-bottom:4px}
 #chart i{flex:1;background:#3f7f9e;display:block;min-height:2px;border-radius:2px 2px 0 0}
+
+.campaign-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem}
+.campaign-filters button{border:1px solid #c6d4dd;background:#fff;color:#17324a;border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
+.campaign-filters button[aria-selected="true"]{background:#102a43;border-color:#102a43;color:#fff}
+.empty-state{margin:2rem 0 3rem;padding:2rem 1.4rem;border:1px dashed #c6d4dd;border-radius:10px;background:#fff;text-align:center}
+.empty-state p{margin:0;font-size:1.12rem;color:#3d4d5c}
+.campaign-group h2{margin-bottom:.4rem}
+.campaign .campaign-status{margin:0 0 .35rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8a5a1e}
+.campaign h3{margin:.1rem 0 .35rem;font-size:1.35rem}
+.campaign-dates{margin:0 0 .5rem;color:#526372;font-size:.95rem}
+.campaign-tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.7rem 0 0}
+.campaign-tags a{display:inline-block;border:1px solid #c6d4dd;border-radius:999px;padding:.2rem .7rem;font-size:.85rem;text-decoration:none;color:#155578}
+.campaign-tags a:hover{background:#eef4f7}
+.campaign-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0 0}
+.campaign-actions .btn{color:#183552}
+@media(max-width:800px){.empty-state{padding:1.5rem 1rem}}
