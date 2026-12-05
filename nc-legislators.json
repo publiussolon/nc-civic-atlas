@@ -32,7 +32,8 @@
     "A county can contain parts of several House, Senate, or congressional districts. Use a street address and the official lookup tools to identify a resident\u2019s members.",
     "The NCGA tables list 2025-2026 session members. Where a member resigned or died, only the successor who is still listed as appointed or seated is included.",
     "U.S. House county coverage comes from the Census 2024 county-within-119th-Congressional-District cartographic file, including counties that are only partly in a district.",
-    "Sitting U.S. senators for North Carolina, as listed on senate.gov on the as-of date, are Thom Tillis and Ted Budd."
+    "Sitting U.S. senators for North Carolina, as listed on senate.gov on the as-of date, are Thom Tillis and Ted Budd.",
+    "Members-elect from the November 3, 2026 general election are listed separately under members_elect_2027 on the 2026 district plans (S.L. 2025-95, 2023-146, 2023-149). They take office in January 2027."
   ],
   "former_members_listed_on_roster": {
     "house": [
@@ -148,7 +149,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 63,
+            "name": "Ian Baltutis",
+            "party": "Democratic",
+            "margin": 286,
+            "uncontested": false
+          },
+          {
+            "district": 64,
+            "name": "LeVon Barnes",
+            "party": "Democratic",
+            "margin": 1963,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 25,
+            "name": "Amy Scott Galey",
+            "party": "Republican",
+            "margin": 2470,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Alexander",
@@ -202,7 +239,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 94,
+            "name": "Blair Eddins",
+            "party": "Republican",
+            "margin": 13985,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 36,
+            "name": "Eddie Settle",
+            "party": "Republican",
+            "margin": 34020,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Alleghany",
@@ -262,7 +328,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 93,
+            "name": "Charlie Wallin",
+            "party": "Democratic",
+            "margin": 341,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Anson",
@@ -316,7 +411,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 55,
+            "name": "Clancy Baucom",
+            "party": "Republican",
+            "margin": 3257,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 29,
+            "name": "Dave Craven",
+            "party": "Republican",
+            "margin": 15500,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Ashe",
@@ -376,7 +500,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 93,
+            "name": "Charlie Wallin",
+            "party": "Democratic",
+            "margin": 341,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Avery",
@@ -443,7 +596,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 85,
+            "name": "Dudley Greene",
+            "party": "Republican",
+            "margin": 10678,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Beaufort",
@@ -499,7 +681,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 79,
+            "name": "Darren Armstrong",
+            "party": "Republican",
+            "margin": 26481,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 3,
+            "name": "Bob Brinson",
+            "party": "Republican",
+            "margin": 7978,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Bertie",
@@ -572,7 +783,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 23,
+            "name": "Patricia Smith",
+            "party": "Democratic",
+            "margin": 7810,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Bladen",
@@ -625,7 +865,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 22,
+            "name": "Wellie Jackson",
+            "party": "Republican",
+            "margin": 19187,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 9,
+            "name": "Brent Jackson",
+            "party": "Republican",
+            "margin": 48596,
+            "uncontested": true
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Brunswick",
@@ -686,7 +955,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 17,
+            "name": "Frank Iler",
+            "party": "Republican",
+            "margin": 4979,
+            "uncontested": false
+          },
+          {
+            "district": 19,
+            "name": "Charlie Miller",
+            "party": "Republican",
+            "margin": 5686,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 8,
+            "name": "Bill Rabon",
+            "party": "Republican",
+            "margin": 7445,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Buncombe",
@@ -774,7 +1079,57 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 114,
+            "name": "Eric Ager",
+            "party": "Democratic",
+            "margin": 32914,
+            "uncontested": true
+          },
+          {
+            "district": 115,
+            "name": "Lindsey Prather",
+            "party": "Democratic",
+            "margin": 8158,
+            "uncontested": false
+          },
+          {
+            "district": 116,
+            "name": "Brian Turner",
+            "party": "Democratic",
+            "margin": 38886,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 46,
+            "name": "Warren Daniel",
+            "party": "Republican",
+            "margin": 9366,
+            "uncontested": false
+          },
+          {
+            "district": 49,
+            "name": "Julie Mayfield",
+            "party": "Democratic",
+            "margin": 54515,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Burke",
@@ -822,7 +1177,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 86,
+            "name": "Hugh Blackwell",
+            "party": "Republican",
+            "margin": 8033,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 46,
+            "name": "Warren Daniel",
+            "party": "Republican",
+            "margin": 9366,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 14,
+            "name": "Lakesha Womack",
+            "party": "Democratic",
+            "margin": 6567,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Cabarrus",
@@ -920,7 +1304,64 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 73,
+            "name": "Thomas J. Monks",
+            "party": "Democratic",
+            "margin": 2499,
+            "uncontested": false
+          },
+          {
+            "district": 82,
+            "name": "Chris Bishopp",
+            "party": "Democratic",
+            "margin": 4521,
+            "uncontested": false
+          },
+          {
+            "district": 83,
+            "name": "Grant Campbell",
+            "party": "Republican",
+            "margin": 4068,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 34,
+            "name": "April Cook",
+            "party": "Democratic",
+            "margin": 12597,
+            "uncontested": false
+          },
+          {
+            "district": 35,
+            "name": "Todd Johnson",
+            "party": "Republican",
+            "margin": 7728,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 6,
+            "name": "Cyril Jefferson",
+            "party": "Democratic",
+            "margin": 6604,
+            "uncontested": false
+          },
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Caldwell",
@@ -990,7 +1431,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 87,
+            "name": "Destin Hall",
+            "party": "Republican",
+            "margin": 9848,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 45,
+            "name": "Mark Hollo",
+            "party": "Republican",
+            "margin": 19953,
+            "uncontested": false
+          },
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Camden",
@@ -1064,7 +1541,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 5,
+            "name": "Sam Davis III",
+            "party": "Democratic",
+            "margin": 1798,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Carteret",
@@ -1123,7 +1629,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 13,
+            "name": "Celeste Cairns",
+            "party": "Republican",
+            "margin": 11965,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Caswell",
@@ -1174,7 +1709,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 50,
+            "name": "Renee A. Price",
+            "party": "Democratic",
+            "margin": 30032,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 23,
+            "name": "Jonah Garson",
+            "party": "Democratic",
+            "margin": 43205,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Catawba",
@@ -1231,7 +1795,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 89,
+            "name": "Mitchell Smith Setzer",
+            "party": "Republican",
+            "margin": 12425,
+            "uncontested": false
+          },
+          {
+            "district": 96,
+            "name": "Jay Adams",
+            "party": "Republican",
+            "margin": 2906,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 45,
+            "name": "Mark Hollo",
+            "party": "Republican",
+            "margin": 19953,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 10,
+            "name": "Pat Harrigan",
+            "party": "Republican",
+            "margin": 2516,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Chatham",
@@ -1295,7 +1895,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 54,
+            "name": "Robert T. Reives II",
+            "party": "Democratic",
+            "margin": 30616,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 20,
+            "name": "Natalie S. Murdock",
+            "party": "Democratic",
+            "margin": 85783,
+            "uncontested": true
+          }
+        ],
+        "congress": [
+          {
+            "district": 4,
+            "name": "Valerie P. Foushee",
+            "party": "Democratic",
+            "margin": 216529,
+            "uncontested": false
+          },
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Cherokee",
@@ -1361,7 +1997,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 120,
+            "name": "Karl Gillespie",
+            "party": "Republican",
+            "margin": 13502,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Chowan",
@@ -1435,7 +2100,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 1,
+            "name": "Edward C. Goodwin",
+            "party": "Republican",
+            "margin": 7569,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Clay",
@@ -1501,7 +2195,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 120,
+            "name": "Karl Gillespie",
+            "party": "Republican",
+            "margin": 13502,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Cleveland",
@@ -1561,7 +2284,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 110,
+            "name": "Caroline Eason",
+            "party": "Republican",
+            "margin": 4609,
+            "uncontested": false
+          },
+          {
+            "district": 111,
+            "name": "Paul Scott",
+            "party": "Republican",
+            "margin": 9039,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 44,
+            "name": "Ted Alexander",
+            "party": "Republican",
+            "margin": 22542,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 14,
+            "name": "Lakesha Womack",
+            "party": "Democratic",
+            "margin": 6567,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Columbus",
@@ -1612,7 +2371,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 46,
+            "name": "Brenden H. Jones",
+            "party": "Republican",
+            "margin": 4764,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 8,
+            "name": "Bill Rabon",
+            "party": "Republican",
+            "margin": 7445,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Craven",
@@ -1676,7 +2464,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 3,
+            "name": "Steve Tyson",
+            "party": "Republican",
+            "margin": 5299,
+            "uncontested": false
+          },
+          {
+            "district": 13,
+            "name": "Celeste Cairns",
+            "party": "Republican",
+            "margin": 11965,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 3,
+            "name": "Bob Brinson",
+            "party": "Republican",
+            "margin": 7978,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Cumberland",
@@ -1783,7 +2607,71 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 42,
+            "name": "Mike Colvin",
+            "party": "Democratic",
+            "margin": 14786,
+            "uncontested": true
+          },
+          {
+            "district": 43,
+            "name": "Janene Ackles",
+            "party": "Democratic",
+            "margin": 1310,
+            "uncontested": false
+          },
+          {
+            "district": 44,
+            "name": "Charles Smith",
+            "party": "Democratic",
+            "margin": 17929,
+            "uncontested": true
+          },
+          {
+            "district": 45,
+            "name": "Frances Jackson",
+            "party": "Democratic",
+            "margin": 18074,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 19,
+            "name": "Val Applewhite",
+            "party": "Democratic",
+            "margin": 29308,
+            "uncontested": false
+          },
+          {
+            "district": 21,
+            "name": "Tom McInnis",
+            "party": "Republican",
+            "margin": 6761,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          },
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Currituck",
@@ -1859,7 +2747,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 1,
+            "name": "Edward C. Goodwin",
+            "party": "Republican",
+            "margin": 7569,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Dare",
@@ -1937,7 +2854,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 1,
+            "name": "Edward C. Goodwin",
+            "party": "Republican",
+            "margin": 7569,
+            "uncontested": false
+          },
+          {
+            "district": 79,
+            "name": "Darren Armstrong",
+            "party": "Republican",
+            "margin": 26481,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Davidson",
@@ -1994,7 +2947,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 80,
+            "name": "Sam Watford",
+            "party": "Republican",
+            "margin": 10450,
+            "uncontested": false
+          },
+          {
+            "district": 81,
+            "name": "Larry W. Potts",
+            "party": "Republican",
+            "margin": 8423,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 30,
+            "name": "Steve Jarvis",
+            "party": "Republican",
+            "margin": 25466,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 6,
+            "name": "Cyril Jefferson",
+            "party": "Democratic",
+            "margin": 6604,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Davie",
@@ -2043,7 +3032,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 77,
+            "name": "Julia Howard",
+            "party": "Republican",
+            "margin": 14963,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 30,
+            "name": "Steve Jarvis",
+            "party": "Republican",
+            "margin": 25466,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 6,
+            "name": "Cyril Jefferson",
+            "party": "Democratic",
+            "margin": 6604,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Duplin",
@@ -2099,7 +3117,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 4,
+            "name": "Jimmy Dixon",
+            "party": "Republican",
+            "margin": 2518,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 9,
+            "name": "Brent Jackson",
+            "party": "Republican",
+            "margin": 48596,
+            "uncontested": true
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Durham",
@@ -2185,7 +3232,64 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 2,
+            "name": "Ray Jeffers",
+            "party": "Democratic",
+            "margin": 28308,
+            "uncontested": true
+          },
+          {
+            "district": 29,
+            "name": "Vernetta Alston",
+            "party": "Democratic",
+            "margin": 41114,
+            "uncontested": true
+          },
+          {
+            "district": 30,
+            "name": "Marcia Morey",
+            "party": "Democratic",
+            "margin": 32285,
+            "uncontested": false
+          },
+          {
+            "district": 31,
+            "name": "Zack Hawkins",
+            "party": "Democratic",
+            "margin": 37286,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 20,
+            "name": "Natalie S. Murdock",
+            "party": "Democratic",
+            "margin": 85783,
+            "uncontested": true
+          },
+          {
+            "district": 22,
+            "name": "Sophia Chitlik",
+            "party": "Democratic",
+            "margin": 60703,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 4,
+            "name": "Valerie P. Foushee",
+            "party": "Democratic",
+            "margin": 216529,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Edgecombe",
@@ -2250,7 +3354,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 23,
+            "name": "Patricia Smith",
+            "party": "Democratic",
+            "margin": 7810,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 5,
+            "name": "Kandie D. Smith",
+            "party": "Democratic",
+            "margin": 19163,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Forsyth",
@@ -2364,7 +3497,78 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 71,
+            "name": "Kanika Brown",
+            "party": "Democratic",
+            "margin": 21935,
+            "uncontested": false
+          },
+          {
+            "district": 72,
+            "name": "Amber M. Baker",
+            "party": "Democratic",
+            "margin": 24901,
+            "uncontested": true
+          },
+          {
+            "district": 74,
+            "name": "Amy Taylor North",
+            "party": "Democratic",
+            "margin": 5821,
+            "uncontested": false
+          },
+          {
+            "district": 75,
+            "name": "Jen Wiles",
+            "party": "Democratic",
+            "margin": 2782,
+            "uncontested": false
+          },
+          {
+            "district": 91,
+            "name": "Kyle Hall",
+            "party": "Republican",
+            "margin": 5667,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 31,
+            "name": "Dana Caudill Jones",
+            "party": "Republican",
+            "margin": 6796,
+            "uncontested": false
+          },
+          {
+            "district": 32,
+            "name": "Paul Lowe, Jr.",
+            "party": "Democratic",
+            "margin": 40727,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 6,
+            "name": "Cyril Jefferson",
+            "party": "Democratic",
+            "margin": 6604,
+            "uncontested": false
+          },
+          {
+            "district": 10,
+            "name": "Pat Harrigan",
+            "party": "Republican",
+            "margin": 2516,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Franklin",
@@ -2415,7 +3619,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 7,
+            "name": "Mark Speed",
+            "party": "Democratic",
+            "margin": 1253,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 11,
+            "name": "James D. Gailliard",
+            "party": "Democratic",
+            "margin": 4668,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Gaston",
@@ -2494,7 +3727,57 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 108,
+            "name": "John A. Torbett",
+            "party": "Republican",
+            "margin": 2511,
+            "uncontested": false
+          },
+          {
+            "district": 109,
+            "name": "Mark D. Carver",
+            "party": "Democratic",
+            "margin": 1224,
+            "uncontested": false
+          },
+          {
+            "district": 110,
+            "name": "Caroline Eason",
+            "party": "Republican",
+            "margin": 4609,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 43,
+            "name": "Brad Overcash",
+            "party": "Republican",
+            "margin": 1338,
+            "uncontested": false
+          },
+          {
+            "district": 44,
+            "name": "Ted Alexander",
+            "party": "Republican",
+            "margin": 22542,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 14,
+            "name": "Lakesha Womack",
+            "party": "Democratic",
+            "margin": 6567,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Gates",
@@ -2568,7 +3851,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 5,
+            "name": "Sam Davis III",
+            "party": "Democratic",
+            "margin": 1798,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Graham",
@@ -2634,7 +3946,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 120,
+            "name": "Karl Gillespie",
+            "party": "Republican",
+            "margin": 13502,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Granville",
@@ -2717,7 +4058,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 32,
+            "name": "Bryan K. Cohn",
+            "party": "Democratic",
+            "margin": 3679,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 18,
+            "name": "Haseeb Fatmi",
+            "party": "Democratic",
+            "margin": 11958,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          },
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Greene",
@@ -2783,7 +4160,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 12,
+            "name": "Chris Humphrey",
+            "party": "Republican",
+            "margin": 1224,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 4,
+            "name": "Jessica (Jess) Rivera",
+            "party": "Democratic",
+            "margin": 1712,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Guilford",
@@ -2939,7 +4345,101 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 57,
+            "name": "Tracy Clark",
+            "party": "Democratic",
+            "margin": 28917,
+            "uncontested": true
+          },
+          {
+            "district": 58,
+            "name": "Amos Quick",
+            "party": "Democratic",
+            "margin": 25101,
+            "uncontested": true
+          },
+          {
+            "district": 59,
+            "name": "Elma Hairston",
+            "party": "Democratic",
+            "margin": 1625,
+            "uncontested": false
+          },
+          {
+            "district": 60,
+            "name": "Amanda Cook",
+            "party": "Democratic",
+            "margin": 12635,
+            "uncontested": false
+          },
+          {
+            "district": 61,
+            "name": "Mary Price (Pricey) Harrison",
+            "party": "Democratic",
+            "margin": 28925,
+            "uncontested": true
+          },
+          {
+            "district": 62,
+            "name": "Shelly Headen",
+            "party": "Democratic",
+            "margin": 269,
+            "uncontested": false,
+            "status": "pending",
+            "status_note": "Recount completed (machine recount and sample hand-eye recount). Omitted from the November 24 state certification; the State Board's supplemental canvass was on its December 4, 2026 agenda."
+          }
+        ],
+        "senate": [
+          {
+            "district": 26,
+            "name": "Sam Page",
+            "party": "Republican",
+            "margin": 6959,
+            "uncontested": false
+          },
+          {
+            "district": 27,
+            "name": "Michael K. Garrett",
+            "party": "Democratic",
+            "margin": 61401,
+            "uncontested": true
+          },
+          {
+            "district": 28,
+            "name": "Gladys A. Robinson",
+            "party": "Democratic",
+            "margin": 61383,
+            "uncontested": true
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          },
+          {
+            "district": 6,
+            "name": "Cyril Jefferson",
+            "party": "Democratic",
+            "margin": 6604,
+            "uncontested": false
+          },
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Halifax",
@@ -3010,7 +4510,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 27,
+            "name": "Rodney D. Pierce",
+            "party": "Democratic",
+            "margin": 8861,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Harnett",
@@ -3071,7 +4600,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 6,
+            "name": "Joe Pike",
+            "party": "Republican",
+            "margin": 555,
+            "uncontested": false
+          },
+          {
+            "district": 53,
+            "name": "Howard L. Penny, Jr.",
+            "party": "Republican",
+            "margin": 1765,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 12,
+            "name": "Jim Burgin",
+            "party": "Republican",
+            "margin": 2330,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Haywood",
@@ -3153,7 +4718,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 118,
+            "name": "James M. (Jimmy) Rogers",
+            "party": "Republican",
+            "margin": 616,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          },
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Henderson",
@@ -3224,7 +4825,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 113,
+            "name": "Jake Johnson",
+            "party": "Republican",
+            "margin": 6768,
+            "uncontested": false
+          },
+          {
+            "district": 117,
+            "name": "Lynne Russo",
+            "party": "Democratic",
+            "margin": 1514,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 48,
+            "name": "Tim Moffitt",
+            "party": "Republican",
+            "margin": 9340,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Hertford",
@@ -3298,7 +4935,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 5,
+            "name": "Sam Davis III",
+            "party": "Democratic",
+            "margin": 1798,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Hoke",
@@ -3348,7 +5014,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 48,
+            "name": "Garland E. Pierce",
+            "party": "Democratic",
+            "margin": 5647,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 24,
+            "name": "Danny Earl Britt, Jr.",
+            "party": "Republican",
+            "margin": 227,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Hyde",
@@ -3409,7 +5104,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 79,
+            "name": "Darren Armstrong",
+            "party": "Republican",
+            "margin": 26481,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Iredell",
@@ -3476,7 +5200,50 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 84,
+            "name": "Jeffrey C. McNeely",
+            "party": "Republican",
+            "margin": 22284,
+            "uncontested": true
+          },
+          {
+            "district": 89,
+            "name": "Mitchell Smith Setzer",
+            "party": "Republican",
+            "margin": 12425,
+            "uncontested": false
+          },
+          {
+            "district": 95,
+            "name": "Richard (Todd) Carver",
+            "party": "Republican",
+            "margin": 4199,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 37,
+            "name": "Vickie Sawyer",
+            "party": "Republican",
+            "margin": 12099,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 10,
+            "name": "Pat Harrigan",
+            "party": "Republican",
+            "margin": 2516,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Jackson",
@@ -3541,7 +5308,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 119,
+            "name": "Mark Burrows",
+            "party": "Democratic",
+            "margin": 1811,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Johnston",
@@ -3610,7 +5406,50 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 26,
+            "name": "L'Bertrice Solomon",
+            "party": "Democratic",
+            "margin": 2485,
+            "uncontested": false
+          },
+          {
+            "district": 28,
+            "name": "Larry C. Strickland",
+            "party": "Republican",
+            "margin": 4827,
+            "uncontested": false
+          },
+          {
+            "district": 53,
+            "name": "Howard L. Penny, Jr.",
+            "party": "Republican",
+            "margin": 1765,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 10,
+            "name": "Benton Sawrey",
+            "party": "Republican",
+            "margin": 1136,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Jones",
@@ -3667,7 +5506,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 12,
+            "name": "Chris Humphrey",
+            "party": "Republican",
+            "margin": 1224,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 9,
+            "name": "Brent Jackson",
+            "party": "Republican",
+            "margin": 48596,
+            "uncontested": true
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Lee",
@@ -3718,7 +5586,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 51,
+            "name": "April Montgomery",
+            "party": "Unaffiliated",
+            "margin": 413,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 12,
+            "name": "Jim Burgin",
+            "party": "Republican",
+            "margin": 2330,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Lenoir",
@@ -3784,7 +5681,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 12,
+            "name": "Chris Humphrey",
+            "party": "Republican",
+            "margin": 1224,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 3,
+            "name": "Bob Brinson",
+            "party": "Republican",
+            "margin": 7978,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Lincoln",
@@ -3831,7 +5757,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 97,
+            "name": "Heather Rhyne",
+            "party": "Republican",
+            "margin": 12973,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 44,
+            "name": "Ted Alexander",
+            "party": "Republican",
+            "margin": 22542,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 10,
+            "name": "Pat Harrigan",
+            "party": "Republican",
+            "margin": 2516,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Macon",
@@ -3897,7 +5852,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 120,
+            "name": "Karl Gillespie",
+            "party": "Republican",
+            "margin": 13502,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Madison",
@@ -3962,7 +5946,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 118,
+            "name": "James M. (Jimmy) Rogers",
+            "party": "Republican",
+            "margin": 616,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Martin",
@@ -4033,7 +6046,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 23,
+            "name": "Patricia Smith",
+            "party": "Democratic",
+            "margin": 7810,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "McDowell",
@@ -4107,7 +6149,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 85,
+            "name": "Dudley Greene",
+            "party": "Republican",
+            "margin": 10678,
+            "uncontested": false
+          },
+          {
+            "district": 113,
+            "name": "Jake Johnson",
+            "party": "Republican",
+            "margin": 6768,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 46,
+            "name": "Warren Daniel",
+            "party": "Republican",
+            "margin": 9366,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Mecklenburg",
@@ -4356,7 +6434,169 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 88,
+            "name": "Mary Belk",
+            "party": "Democratic",
+            "margin": 16937,
+            "uncontested": false
+          },
+          {
+            "district": 92,
+            "name": "Terry Brown",
+            "party": "Democratic",
+            "margin": 29678,
+            "uncontested": true
+          },
+          {
+            "district": 98,
+            "name": "Beth Helfrich",
+            "party": "Democratic",
+            "margin": 7886,
+            "uncontested": false
+          },
+          {
+            "district": 99,
+            "name": "Veleria M. Levy",
+            "party": "Democratic",
+            "margin": 24127,
+            "uncontested": true
+          },
+          {
+            "district": 100,
+            "name": "Julia Greenfield",
+            "party": "Democratic",
+            "margin": 22461,
+            "uncontested": true
+          },
+          {
+            "district": 101,
+            "name": "Carolyn G. Logan",
+            "party": "Democratic",
+            "margin": 27115,
+            "uncontested": true
+          },
+          {
+            "district": 102,
+            "name": "Becky Carney",
+            "party": "Democratic",
+            "margin": 32017,
+            "uncontested": true
+          },
+          {
+            "district": 103,
+            "name": "Laura Budd",
+            "party": "Democratic",
+            "margin": 25698,
+            "uncontested": true
+          },
+          {
+            "district": 104,
+            "name": "Brandon Lofton",
+            "party": "Democratic",
+            "margin": 11510,
+            "uncontested": false
+          },
+          {
+            "district": 105,
+            "name": "Ken McCool",
+            "party": "Democratic",
+            "margin": 6142,
+            "uncontested": false
+          },
+          {
+            "district": 106,
+            "name": "Rodney Sadler",
+            "party": "Democratic",
+            "margin": 33346,
+            "uncontested": true
+          },
+          {
+            "district": 107,
+            "name": "Aisha O. Dew",
+            "party": "Democratic",
+            "margin": 29815,
+            "uncontested": true
+          },
+          {
+            "district": 112,
+            "name": "Jordan Lopez",
+            "party": "Democratic",
+            "margin": 26430,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 37,
+            "name": "Vickie Sawyer",
+            "party": "Republican",
+            "margin": 12099,
+            "uncontested": false
+          },
+          {
+            "district": 38,
+            "name": "Mujtaba A. Mohammed",
+            "party": "Democratic",
+            "margin": 75320,
+            "uncontested": true
+          },
+          {
+            "district": 39,
+            "name": "DeAndrea Salvador",
+            "party": "Democratic",
+            "margin": 69754,
+            "uncontested": true
+          },
+          {
+            "district": 40,
+            "name": "Joyce Waddell",
+            "party": "Democratic",
+            "margin": 45988,
+            "uncontested": false
+          },
+          {
+            "district": 41,
+            "name": "Caleb Theodros",
+            "party": "Democratic",
+            "margin": 57287,
+            "uncontested": false
+          },
+          {
+            "district": 42,
+            "name": "Mrs. Woodson Bradley",
+            "party": "Democratic",
+            "margin": 17288,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          },
+          {
+            "district": 12,
+            "name": "Alma S. Adams",
+            "party": "Democratic",
+            "margin": 169748,
+            "uncontested": false
+          },
+          {
+            "district": 14,
+            "name": "Lakesha Womack",
+            "party": "Democratic",
+            "margin": 6567,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Mitchell",
@@ -4423,7 +6663,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 85,
+            "name": "Dudley Greene",
+            "party": "Republican",
+            "margin": 10678,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Montgomery",
@@ -4477,7 +6746,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 67,
+            "name": "Cody Huneycutt",
+            "party": "Republican",
+            "margin": 11889,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 29,
+            "name": "Dave Craven",
+            "party": "Republican",
+            "margin": 15500,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Moore",
@@ -4548,7 +6846,50 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 51,
+            "name": "April Montgomery",
+            "party": "Unaffiliated",
+            "margin": 413,
+            "uncontested": false
+          },
+          {
+            "district": 52,
+            "name": "Ben Moss",
+            "party": "Republican",
+            "margin": 1031,
+            "uncontested": false
+          },
+          {
+            "district": 78,
+            "name": "Neal Jackson",
+            "party": "Republican",
+            "margin": 13150,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 21,
+            "name": "Tom McInnis",
+            "party": "Republican",
+            "margin": 6761,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Nash",
@@ -4623,7 +6964,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 24,
+            "name": "Dante Pittman",
+            "party": "Democratic",
+            "margin": 5168,
+            "uncontested": false
+          },
+          {
+            "district": 25,
+            "name": "Lorenza M. Wilkins",
+            "party": "Democratic",
+            "margin": 3171,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 11,
+            "name": "James D. Gailliard",
+            "party": "Democratic",
+            "margin": 4668,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "New Hanover",
@@ -4704,7 +7081,57 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 18,
+            "name": "Deb Butler",
+            "party": "Democratic",
+            "margin": 14517,
+            "uncontested": false
+          },
+          {
+            "district": 19,
+            "name": "Charlie Miller",
+            "party": "Republican",
+            "margin": 5686,
+            "uncontested": false
+          },
+          {
+            "district": 20,
+            "name": "Tim Merrick",
+            "party": "Democratic",
+            "margin": 78,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 7,
+            "name": "Jessica Bichler",
+            "party": "Democratic",
+            "margin": 4817,
+            "uncontested": false
+          },
+          {
+            "district": 8,
+            "name": "Bill Rabon",
+            "party": "Republican",
+            "margin": 7445,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Northampton",
@@ -4777,7 +7204,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 27,
+            "name": "Rodney D. Pierce",
+            "party": "Democratic",
+            "margin": 8861,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Onslow",
@@ -4849,7 +7305,57 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 14,
+            "name": "Wyatt Gable",
+            "party": "Republican",
+            "margin": 10579,
+            "uncontested": true
+          },
+          {
+            "district": 15,
+            "name": "Phillip Shepard",
+            "party": "Republican",
+            "margin": 3290,
+            "uncontested": false
+          },
+          {
+            "district": 16,
+            "name": "Carson Smith",
+            "party": "Republican",
+            "margin": 8848,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 6,
+            "name": "Michael Anthony Lazzara",
+            "party": "Republican",
+            "margin": 10341,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          },
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Orange",
@@ -4906,7 +7412,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 50,
+            "name": "Renee A. Price",
+            "party": "Democratic",
+            "margin": 30032,
+            "uncontested": true
+          },
+          {
+            "district": 56,
+            "name": "Allen Buansi",
+            "party": "Democratic",
+            "margin": 32829,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 23,
+            "name": "Jonah Garson",
+            "party": "Democratic",
+            "margin": 43205,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 4,
+            "name": "Valerie P. Foushee",
+            "party": "Democratic",
+            "margin": 216529,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Pamlico",
@@ -4967,7 +7509,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 79,
+            "name": "Darren Armstrong",
+            "party": "Republican",
+            "margin": 26481,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Pasquotank",
@@ -5041,7 +7612,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 5,
+            "name": "Sam Davis III",
+            "party": "Democratic",
+            "margin": 1798,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Pender",
@@ -5094,7 +7694,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 16,
+            "name": "Carson Smith",
+            "party": "Republican",
+            "margin": 8848,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 9,
+            "name": "Brent Jackson",
+            "party": "Republican",
+            "margin": 48596,
+            "uncontested": true
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Perquimans",
@@ -5170,7 +7799,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 1,
+            "name": "Edward C. Goodwin",
+            "party": "Republican",
+            "margin": 7569,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Person",
@@ -5221,7 +7879,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 2,
+            "name": "Ray Jeffers",
+            "party": "Democratic",
+            "margin": 28308,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 23,
+            "name": "Jonah Garson",
+            "party": "Democratic",
+            "margin": 43205,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Pitt",
@@ -5283,7 +7970,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 8,
+            "name": "Gloristine Brown",
+            "party": "Democratic",
+            "margin": 11296,
+            "uncontested": false
+          },
+          {
+            "district": 9,
+            "name": "Claire Kempner",
+            "party": "Democratic",
+            "margin": 222,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 5,
+            "name": "Kandie D. Smith",
+            "party": "Democratic",
+            "margin": 19163,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Polk",
@@ -5361,7 +8084,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 113,
+            "name": "Jake Johnson",
+            "party": "Republican",
+            "margin": 6768,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 48,
+            "name": "Tim Moffitt",
+            "party": "Republican",
+            "margin": 9340,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          },
+          {
+            "district": 14,
+            "name": "Lakesha Womack",
+            "party": "Democratic",
+            "margin": 6567,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Randolph",
@@ -5445,7 +8204,57 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 54,
+            "name": "Robert T. Reives II",
+            "party": "Democratic",
+            "margin": 30616,
+            "uncontested": true
+          },
+          {
+            "district": 70,
+            "name": "Brian Biggs",
+            "party": "Republican",
+            "margin": 9648,
+            "uncontested": false
+          },
+          {
+            "district": 78,
+            "name": "Neal Jackson",
+            "party": "Republican",
+            "margin": 13150,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 25,
+            "name": "Amy Scott Galey",
+            "party": "Republican",
+            "margin": 2470,
+            "uncontested": false
+          },
+          {
+            "district": 29,
+            "name": "Dave Craven",
+            "party": "Republican",
+            "margin": 15500,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 9,
+            "name": "Richard N. Ojeda II",
+            "party": "Democratic",
+            "margin": 6258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Richmond",
@@ -5499,7 +8308,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 52,
+            "name": "Ben Moss",
+            "party": "Republican",
+            "margin": 1031,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 29,
+            "name": "Dave Craven",
+            "party": "Republican",
+            "margin": 15500,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Robeson",
@@ -5580,7 +8418,50 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 46,
+            "name": "Brenden H. Jones",
+            "party": "Republican",
+            "margin": 4764,
+            "uncontested": false
+          },
+          {
+            "district": 47,
+            "name": "John L. Lowery",
+            "party": "Republican",
+            "margin": 1644,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 24,
+            "name": "Danny Earl Britt, Jr.",
+            "party": "Republican",
+            "margin": 227,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          },
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Rockingham",
@@ -5631,7 +8512,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 65,
+            "name": "Seth Woodall",
+            "party": "Republican",
+            "margin": 8954,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 26,
+            "name": "Sam Page",
+            "party": "Republican",
+            "margin": 6959,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Rowan",
@@ -5701,7 +8611,50 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 76,
+            "name": "Greg Edds",
+            "party": "Republican",
+            "margin": 1889,
+            "uncontested": false
+          },
+          {
+            "district": 77,
+            "name": "Julia Howard",
+            "party": "Republican",
+            "margin": 14963,
+            "uncontested": false
+          },
+          {
+            "district": 83,
+            "name": "Grant Campbell",
+            "party": "Republican",
+            "margin": 4068,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 33,
+            "name": "Carl Ford",
+            "party": "Republican",
+            "margin": 18649,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 6,
+            "name": "Cyril Jefferson",
+            "party": "Democratic",
+            "margin": 6604,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Rutherford",
@@ -5763,7 +8716,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 111,
+            "name": "Paul Scott",
+            "party": "Republican",
+            "margin": 9039,
+            "uncontested": false
+          },
+          {
+            "district": 113,
+            "name": "Jake Johnson",
+            "party": "Republican",
+            "margin": 6768,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 48,
+            "name": "Tim Moffitt",
+            "party": "Republican",
+            "margin": 9340,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 14,
+            "name": "Lakesha Womack",
+            "party": "Democratic",
+            "margin": 6567,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Sampson",
@@ -5850,7 +8839,50 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 22,
+            "name": "Wellie Jackson",
+            "party": "Republican",
+            "margin": 19187,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 9,
+            "name": "Brent Jackson",
+            "party": "Republican",
+            "margin": 48596,
+            "uncontested": true
+          },
+          {
+            "district": 12,
+            "name": "Jim Burgin",
+            "party": "Republican",
+            "margin": 2330,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          },
+          {
+            "district": 7,
+            "name": "David Rouzer",
+            "party": "Republican",
+            "margin": 2310,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Scotland",
@@ -5902,7 +8934,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 48,
+            "name": "Garland E. Pierce",
+            "party": "Democratic",
+            "margin": 5647,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 24,
+            "name": "Danny Earl Britt, Jr.",
+            "party": "Republican",
+            "margin": 227,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Stanly",
@@ -5953,7 +9014,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 67,
+            "name": "Cody Huneycutt",
+            "party": "Republican",
+            "margin": 11889,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 33,
+            "name": "Carl Ford",
+            "party": "Republican",
+            "margin": 18649,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Stokes",
@@ -6005,7 +9095,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 91,
+            "name": "Kyle Hall",
+            "party": "Republican",
+            "margin": 5667,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 31,
+            "name": "Dana Caudill Jones",
+            "party": "Republican",
+            "margin": 6796,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Surry",
@@ -6059,7 +9178,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 90,
+            "name": "Dan Kiger",
+            "party": "Republican",
+            "margin": 12462,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 36,
+            "name": "Eddie Settle",
+            "party": "Republican",
+            "margin": 34020,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Swain",
@@ -6124,7 +9272,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 119,
+            "name": "Mark Burrows",
+            "party": "Democratic",
+            "margin": 1811,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Transylvania",
@@ -6189,7 +9366,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 119,
+            "name": "Mark Burrows",
+            "party": "Democratic",
+            "margin": 1811,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 50,
+            "name": "Kevin Corbin",
+            "party": "Republican",
+            "margin": 15602,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Tyrrell",
@@ -6265,7 +9471,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 1,
+            "name": "Edward C. Goodwin",
+            "party": "Republican",
+            "margin": 7569,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 1,
+            "name": "Jerry Tillett",
+            "party": "Republican",
+            "margin": 3322,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Union",
@@ -6350,7 +9585,57 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 55,
+            "name": "Clancy Baucom",
+            "party": "Republican",
+            "margin": 3257,
+            "uncontested": false
+          },
+          {
+            "district": 68,
+            "name": "David Willis",
+            "party": "Republican",
+            "margin": 2648,
+            "uncontested": false
+          },
+          {
+            "district": 69,
+            "name": "Dean Arp",
+            "party": "Republican",
+            "margin": 2645,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 29,
+            "name": "Dave Craven",
+            "party": "Republican",
+            "margin": 15500,
+            "uncontested": false
+          },
+          {
+            "district": 35,
+            "name": "Todd Johnson",
+            "party": "Republican",
+            "margin": 7728,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 8,
+            "name": "Mark Harris",
+            "party": "Republican",
+            "margin": 5016,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Vance",
@@ -6426,7 +9711,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 7,
+            "name": "Mark Speed",
+            "party": "Democratic",
+            "margin": 1253,
+            "uncontested": false
+          },
+          {
+            "district": 32,
+            "name": "Bryan K. Cohn",
+            "party": "Democratic",
+            "margin": 3679,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 11,
+            "name": "James D. Gailliard",
+            "party": "Democratic",
+            "margin": 4668,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Wake",
@@ -6672,7 +9993,169 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 11,
+            "name": "Allison A. Dahle",
+            "party": "Democratic",
+            "margin": 23203,
+            "uncontested": false
+          },
+          {
+            "district": 21,
+            "name": "Ya Liu",
+            "party": "Democratic",
+            "margin": 17477,
+            "uncontested": false
+          },
+          {
+            "district": 33,
+            "name": "Monika Johnson-Hostler",
+            "party": "Democratic",
+            "margin": 21790,
+            "uncontested": false
+          },
+          {
+            "district": 34,
+            "name": "Tim Longest",
+            "party": "Democratic",
+            "margin": 23154,
+            "uncontested": false
+          },
+          {
+            "district": 35,
+            "name": "Evonne S. Hopkins",
+            "party": "Democratic",
+            "margin": 4629,
+            "uncontested": false
+          },
+          {
+            "district": 36,
+            "name": "Julie von Haefen",
+            "party": "Democratic",
+            "margin": 11016,
+            "uncontested": false
+          },
+          {
+            "district": 37,
+            "name": "Winn Decker",
+            "party": "Democratic",
+            "margin": 4636,
+            "uncontested": false
+          },
+          {
+            "district": 38,
+            "name": "Abe Jones",
+            "party": "Democratic",
+            "margin": 27996,
+            "uncontested": true
+          },
+          {
+            "district": 39,
+            "name": "James A. Roberson",
+            "party": "Democratic",
+            "margin": 19661,
+            "uncontested": false
+          },
+          {
+            "district": 40,
+            "name": "Phil Rubin",
+            "party": "Democratic",
+            "margin": 24034,
+            "uncontested": false
+          },
+          {
+            "district": 41,
+            "name": "Maria Cervania",
+            "party": "Democratic",
+            "margin": 19088,
+            "uncontested": false
+          },
+          {
+            "district": 49,
+            "name": "Cynthia Ball",
+            "party": "Democratic",
+            "margin": 18632,
+            "uncontested": false
+          },
+          {
+            "district": 66,
+            "name": "Sarah Crawford",
+            "party": "Democratic",
+            "margin": 29708,
+            "uncontested": true
+          }
+        ],
+        "senate": [
+          {
+            "district": 13,
+            "name": "Lisa Grafstein",
+            "party": "Democratic",
+            "margin": 22719,
+            "uncontested": false
+          },
+          {
+            "district": 14,
+            "name": "Dan Blue",
+            "party": "Democratic",
+            "margin": 53355,
+            "uncontested": false
+          },
+          {
+            "district": 15,
+            "name": "Jay J. Chaudhuri",
+            "party": "Democratic",
+            "margin": 41175,
+            "uncontested": false
+          },
+          {
+            "district": 16,
+            "name": "Gale Adcock",
+            "party": "Democratic",
+            "margin": 45848,
+            "uncontested": false
+          },
+          {
+            "district": 17,
+            "name": "Mrs. Sydney Batch",
+            "party": "Democratic",
+            "margin": 40351,
+            "uncontested": false
+          },
+          {
+            "district": 18,
+            "name": "Haseeb Fatmi",
+            "party": "Democratic",
+            "margin": 11958,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 2,
+            "name": "Deborah K. Ross",
+            "party": "Democratic",
+            "margin": 169470,
+            "uncontested": false
+          },
+          {
+            "district": 4,
+            "name": "Valerie P. Foushee",
+            "party": "Democratic",
+            "margin": 216529,
+            "uncontested": false
+          },
+          {
+            "district": 13,
+            "name": "Paul Barringer",
+            "party": "Democratic",
+            "margin": 7995,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Warren",
@@ -6743,7 +10226,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 27,
+            "name": "Rodney D. Pierce",
+            "party": "Democratic",
+            "margin": 8861,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Washington",
@@ -6817,7 +10329,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 1,
+            "name": "Edward C. Goodwin",
+            "party": "Republican",
+            "margin": 7569,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 2,
+            "name": "Norman Sanderson",
+            "party": "Republican",
+            "margin": 6592,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 1,
+            "name": "Don Davis",
+            "party": "Democratic",
+            "margin": 10800,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Watauga",
@@ -6888,7 +10429,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 87,
+            "name": "Destin Hall",
+            "party": "Republican",
+            "margin": 9848,
+            "uncontested": false
+          },
+          {
+            "district": 93,
+            "name": "Charlie Wallin",
+            "party": "Democratic",
+            "margin": 341,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Wayne",
@@ -6963,7 +10540,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 4,
+            "name": "Jimmy Dixon",
+            "party": "Republican",
+            "margin": 2518,
+            "uncontested": false
+          },
+          {
+            "district": 10,
+            "name": "John Bell",
+            "party": "Republican",
+            "margin": 2819,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 4,
+            "name": "Jessica (Jess) Rivera",
+            "party": "Democratic",
+            "margin": 1712,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Wilkes",
@@ -7028,7 +10641,43 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 90,
+            "name": "Dan Kiger",
+            "party": "Republican",
+            "margin": 12462,
+            "uncontested": false
+          },
+          {
+            "district": 94,
+            "name": "Blair Eddins",
+            "party": "Republican",
+            "margin": 13985,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 36,
+            "name": "Eddie Settle",
+            "party": "Republican",
+            "margin": 34020,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 5,
+            "name": "Chuck Hubbard",
+            "party": "Democratic",
+            "margin": 330,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Wilson",
@@ -7093,7 +10742,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 24,
+            "name": "Dante Pittman",
+            "party": "Democratic",
+            "margin": 5168,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 4,
+            "name": "Jessica (Jess) Rivera",
+            "party": "Democratic",
+            "margin": 1712,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 3,
+            "name": "Raymond Smith",
+            "party": "Democratic",
+            "margin": 258,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Yadkin",
@@ -7143,7 +10821,36 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 77,
+            "name": "Julia Howard",
+            "party": "Republican",
+            "margin": 14963,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 36,
+            "name": "Eddie Settle",
+            "party": "Republican",
+            "margin": 34020,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 10,
+            "name": "Pat Harrigan",
+            "party": "Republican",
+            "margin": 2516,
+            "uncontested": false
+          }
+        ]
+      }
     },
     {
       "county": "Yancey",
@@ -7210,7 +10917,79 @@
           "roster_label": "U.S. Representative",
           "geography_source": "Census Cartographic Boundary File 2024, counties within 119th Congressional Districts (cb_2024_us_county_within_cd119_500k)"
         }
-      ]
+      ],
+      "members_elect_2027": {
+        "house": [
+          {
+            "district": 85,
+            "name": "Dudley Greene",
+            "party": "Republican",
+            "margin": 10678,
+            "uncontested": false
+          }
+        ],
+        "senate": [
+          {
+            "district": 47,
+            "name": "Ralph Hise",
+            "party": "Republican",
+            "margin": 9655,
+            "uncontested": false
+          }
+        ],
+        "congress": [
+          {
+            "district": 11,
+            "name": "Jamie Ager",
+            "party": "Democratic",
+            "margin": 54366,
+            "uncontested": false
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "members_elect_2027": {
+    "as_of": "2026-12-04",
+    "election": "2026-11-03",
+    "certified": "November 24, 2026 by the State Board of Elections (5-0), except N.C. House District 62, which awaits the supplemental canvass on the Board's December 4, 2026 agenda",
+    "takes_office": {
+      "general_assembly": "2027-01-01",
+      "us_house": "2027-01-03",
+      "us_senate": "2027-01-03"
+    },
+    "sources": {
+      "results": "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip",
+      "certification": "https://www.ncsbe.gov/news/press-releases/2026/11/24/state-board-unanimously-certifies-midterm-elections",
+      "district_plans": "https://www.ncleg.gov/Redistricting"
+    },
+    "district_plans": {
+      "congress": "S.L. 2025-95",
+      "senate": "S.L. 2023-146",
+      "house": "S.L. 2023-149"
+    },
+    "seats": {
+      "congress": {
+        "Democratic": 11,
+        "Republican": 3
+      },
+      "senate": {
+        "Republican": 26,
+        "Democratic": 24
+      },
+      "house": {
+        "Republican": 48,
+        "Democratic": 71,
+        "Unaffiliated": 1
+      }
+    },
+    "us_senate": {
+      "name": "Roy Cooper",
+      "party": "Democratic",
+      "votes": 2480649,
+      "total": 4222314,
+      "note": "Elected November 3, 2026 to the seat held by Thom Tillis; takes office January 3, 2027. Ted Budd's seat was not on the 2026 ballot."
+    },
+    "county_coverage": "Districts that intersect each county on the 2026 precinct map (area overlap with the enacted plans). Use an address lookup to find a resident's own members."
+  }
 }

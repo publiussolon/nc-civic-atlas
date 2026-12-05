@@ -4,7 +4,9 @@ An independent, open-source county atlas for North Carolina. This project is not
 
 The site is a port of the public [YoungRepublicansOfPA/Home](https://github.com/YoungRepublicansOfPA/Home) civic-records app. Code and structured-data ideas are used under the MIT license. Placeholder badge and banner images in `assets/` were generated for this edition and do not use the upstream project’s artwork (those images were excluded from the MIT license).
 
-**Phase 4 (current):** Phase 3 plus research pages rebuilt from official North Carolina and federal sources: county population history (Census 1790–2025), state tax collections, ACS and IRS migration benchmarks, SCHS/NCDHHS pregnancy statistics, and constitutional voting sources. County board party control, committee vacancies, municipal outlines, organization funding, church directories, and historical county benefit-spending tables remain unverified or TODO.
+**Phase 5 (current):** the War Map now uses the 2026 NCSBE precincts and the district plans in effect for 2026. It shows certified November 3, 2026 results, members-elect, and an aggregate-only Voters layer (NCSBE registration and turnout, Census 2020). The homepage lists 2026 members-elect beside the sitting members.
+
+**Phase 4:** Phase 3 plus research pages rebuilt from official North Carolina and federal sources: county population history (Census 1790–2025), state tax collections, ACS and IRS migration benchmarks, SCHS/NCDHHS pregnancy statistics, and constitutional voting sources. County board party control, committee vacancies, municipal outlines, organization funding, church directories, and historical county benefit-spending tables remain unverified or TODO.
 
 Live preview: run `python3 -m http.server 8000` in this directory, then open `http://localhost:8000/`. There is no build step. On GitHub Pages the site is served from `main` at the `/nc-civic-atlas/` subpath; keep links and data fetches relative.
 
@@ -33,12 +35,20 @@ Rebuild the map and county JSON with `tools/build-county-map.py` (requires `pysh
 
 - Precinct polygons and 2024 presidential totals: [2024 Precinct-Level Election Results, The New York Times](https://www.nytimes.com/interactive/2025/us/elections/2024-election-map-precinct-results.html), North Carolina file. Redistributed under the [NYT C-UDA](war_map/data/NYT-LICENSE.txt). NYT documents these North Carolina shapes as official boundaries.
 - Official comparison file: NCSBE `results_pct_20241105.zip` from [historical election results](https://www.ncsbe.gov/results-data/election-results/historical-election-results-data). A compact US President extract is `war_map/data/state-reported-2024.csv`.
-- Districts: Census 2024 cartographic boundary files for [SLDL](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_37_sldl_500k.zip), [SLDU](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_37_sldu_500k.zip), and [CD119](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_500k.zip).
+- Districts (2024 release, replaced in Phase 5): Census 2024 cartographic boundary files for [SLDL](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_37_sldl_500k.zip), [SLDU](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_37_sldu_500k.zip), and [CD119](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_500k.zip).
 - Officeholders: `nc-legislators.json` (see Phase 2 sources). Confirm a residence with [Find Your Legislators](https://www.ncleg.gov/FindYourLegislators).
 - Polling place lookup (not hosted here): [NCSBE polling place search](https://vt.ncsbe.gov/PPLkup/).
 
 Rebuild War Map data with `tools/build-war-map.py` (requires `pyshp` and `shapely`). Details are in `war_map/README.md` and `war_map/data/README.md`.
 
+
+## Phase 5 sources (2026 War Map refresh)
+
+- Precincts: NCSBE [`SBE_PRECINCTS_20260824.zip`](https://s3.amazonaws.com/dl.ncsbe.gov/ShapeFiles/Precinct/SBE_PRECINCTS_20260824.zip). Districts: NCGA enacted plans S.L. 2025-95 (Congress), S.L. 2023-146 (Senate), and S.L. 2023-149 (House) from [NCGA Redistricting](https://www.ncleg.gov/Redistricting); court status in `war_map/districts/README.md`.
+- Results: NCSBE [`results_pct_20261103.zip`](https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip), [certified November 24, 2026](https://www.ncsbe.gov/news/press-releases/2026/11/24/state-board-unanimously-certifies-midterm-elections). Members-elect are in `nc-legislators.json` under `members_elect_2027` (`tools/build-members-elect-2026.py`).
+- Voters: NCSBE `ncvoter_Statewide.zip` and `ncvhis_Statewide.zip` (November 29, 2026), published only as aggregates; Census 2020 P.L. 94-171. The raw files are never committed.
+
+Rebuild with `/workspace/nc-home-data/venv/bin/python -W ignore tools/build-war-map-2026.py geo results demo`, then `python3 tools/build-members-elect-2026.py`. Details are in `war_map/README.md`.
 
 ## Phase 4 sources (research pages)
 

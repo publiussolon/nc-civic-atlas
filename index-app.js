@@ -172,7 +172,7 @@
         context.textContent =
           'N.C. General Assembly and U.S. House rosters checked ' +
           legislatorsData.as_of +
-          '. These districts intersect the county; use the address finder above to identify your own member. November 2026 election winners are not assumed seated before January 2027.';
+          '. These are the members serving through the end of 2026, on the 2023 district lines. Use the address finder above to identify your own member. Members-elect from November 2026 are listed below.';
         detail.append(context);
         for (const [headingText, people] of [
           ['N.C. House districts', rec.house],
@@ -200,6 +200,48 @@
             cards.append(card);
           }
           detail.append(cards);
+        }
+        const elect = rec.members_elect_2027;
+        const meta = legislatorsData.members_elect_2027;
+        if (elect && meta) {
+          const heading = document.createElement('h4');
+          heading.textContent = 'Members-elect, November 3, 2026 (take office January 2027)';
+          heading.style.marginTop = '25px';
+          detail.append(heading);
+          const intro = document.createElement('p');
+          intro.className = 'meta';
+          intro.textContent =
+            'Winners on the 2026 district plans (' + meta.district_plans.congress + ', ' + meta.district_plans.senate + ', ' + meta.district_plans.house +
+            ') whose districts intersect this county. Results certified ' + meta.certified + '. General Assembly members take office January 1, 2027; U.S. House and Senate members January 3, 2027. U.S. Senate: ' +
+            meta.us_senate.name + ' (' + meta.us_senate.party + ') was elected to the seat held by Thom Tillis.';
+          detail.append(intro);
+          for (const [headingText, people] of [
+            ['N.C. House', elect.house],
+            ['N.C. Senate', elect.senate],
+            ['U.S. House', elect.congress]
+          ]) {
+            const sub = document.createElement('h4');
+            sub.textContent = headingText + ' members-elect';
+            detail.append(sub);
+            const cards = document.createElement('div');
+            cards.className = 'source-grid';
+            for (const person of people) {
+              const card = document.createElement('div');
+              card.className = 'source-card';
+              const name = document.createElement('strong');
+              name.textContent = 'District ' + person.district + ' · ' + person.name;
+              const description = document.createElement('p');
+              description.textContent =
+                person.party + ' · ' + (person.uncontested ? 'unopposed' : 'won by ' + person.margin.toLocaleString() + ' votes') +
+                (person.status === 'pending' ? ' · certification pending' : '');
+              const link = document.createElement('a');
+              link.href = 'war_map/?layer=' + ({'N.C. House': 'house', 'N.C. Senate': 'senate', 'U.S. House': 'congress'})[headingText] + '&district=' + person.district;
+              link.textContent = 'Results on the War Map';
+              card.append(name, description, link);
+              cards.append(card);
+            }
+            detail.append(cards);
+          }
         }
       }
     }
