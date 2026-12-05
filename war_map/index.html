@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400..800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="war-map.css?v=20261204-b">
+  <link rel="stylesheet" href="war-map.css?v=20261204-c">
   <script src="../site-config.js"></script>
 </head>
 <body data-page-title="North Carolina War Map">
@@ -49,6 +49,7 @@
         <p><b>2026 precincts.</b> 2,625 precinct polygons from the N.C. State Board of Elections precinct shapefile <a href="https://s3.amazonaws.com/dl.ncsbe.gov/ShapeFiles/Precinct/SBE_PRECINCTS_20260824.zip">SBE_PRECINCTS_20260824</a> (uploaded August 28, 2026; the last file published before the November 3, 2026 election), reprojected to WGS 84 and simplified for display. <a href="data2026/">Precinct build notes</a>.</p>
         <p><b>Districts in effect for 2026.</b> U.S. House: S.L. 2025-95 (Senate Bill 249, enacted October 22, 2025), which redrew districts 1 and 3 mid-decade; a three-judge federal panel denied preliminary injunctions against it on November 26, 2025 (<a href="https://law.justia.com/cases/federal/district-courts/north-carolina/ncmdce/1:2023cv01057/97319/216/">Williams v. Hall, Doc. 216</a>). N.C. Senate: S.L. 2023-146; N.C. House: S.L. 2023-149. The same panel entered judgment for the state on the remaining challenges to the 2023 plans on November 20, 2025, and the Pierce challenge to the Senate map was dropped on May 11, 2026, so no court-ordered changes applied in 2026. Shapefiles from the <a href="https://www.ncleg.gov/Redistricting">N.C. General Assembly redistricting page</a>. <a href="districts/">District sources and court history</a>.</p>
         <p><b>November 3, 2026 results.</b> NCSBE precinct results file <a href="https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip">results_pct_20261103.zip</a> (updated November 30, 2026). <a href="https://www.ncsbe.gov/news/press-releases/2026/11/24/state-board-unanimously-certifies-midterm-elections">Certified by the State Board on November 24, 2026 (5–0)</a>, except N.C. House District 62 and District Attorney District 21, which were under recount and on the Board's December 4 supplemental canvass agenda. Statewide and county totals are the complete official totals. Precinct shading uses votes NCSBE reported on each precinct's rows, which is 72% of U.S. Senate votes statewide. 31 counties report most early votes by voting site, so their precincts are drawn faded. <a href="results2026/">Results notes and reconciliation</a>.</p>
+        <p><b>Voters.</b> Aggregate counts only, with no individual records: registration by party, age, race, ethnicity, and sex from the NCSBE statewide voter file (November 29, 2026), and 2026 turnout from the NCSBE voter history file, by 2026 precinct. Population and voting-age population by race and Hispanic origin come from the 2020 Census P.L. 94-171, assigned to precincts by block and to districts by the NCGA block assignment files. 7,921,664 registrants (NCSBE reported 7,902,361 as of November 3); 4,240,585 voted (NCSBE: 4,238,931). <a href="demographics/">Method, reconciliation, and cautions</a>. TODO: ACS age and income are not yet included.</p>
         <p><b>2024 President (historical).</b> Shown on the 2024 precinct lines from <a href="https://www.nytimes.com/interactive/2025/us/elections/2024-election-map-precinct-results.html">2024 Precinct-Level Election Results, The New York Times</a> · <a href="data/NYT-LICENSE.txt">NYT C-UDA terms</a> · <a href="data/">2024 sources and matching</a>. 2,512 precinct codes appear on both maps with unchanged boundaries; 143 2024 precincts no longer exist and 113 precincts are new for 2026 (<a href="data2026/precinct-compare-2024-2026.json">list</a>).</p>
         <p>County outlines: Census 2024 cartographic county file. Population estimates as of July 1, 2025 · <a href="../map-data.json">County data and sources</a>.</p>
         <p>District matches use simplified boundaries. Near a line, confirm with the <a href="https://www.ncleg.gov/FindYourLegislators">N.C. General Assembly district finder</a>.</p>
@@ -60,6 +61,6 @@
 </main>
 <script src="../site-chrome.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="war-map.js?v=20261204-b"></script>
+<script src="war-map.js?v=20261204-c"></script>
 </body>
 </html>
