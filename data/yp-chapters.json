@@ -1,0 +1,29 @@
+{
+  "_comment": "Young Patriots chapters / X accounts shown on the home-draft map. See data/README.md for how to add or update entries. Only add an entry after its X account has been confirmed to exist AND the owner has confirmed it belongs in the network.",
+  "_verified_through": "2026-12-05",
+  "chapters": [
+    {
+      "state": "NC",
+      "name": "Young Patriots of North Carolina",
+      "scope": "state",
+      "x_handle": "YPsOfNCarolina",
+      "url": "https://x.com/YPsOfNCarolina",
+      "status": "pending",
+      "verified": "2026-12-05",
+      "note": "Account found on X (created 2026-11-22). Awaiting owner confirmation before it is shown as an active chapter."
+    },
+    {
+      "state": "NC",
+      "name": "Young Patriots of Charlotte",
+      "scope": "local",
+      "city": "Charlotte",
+      "lat": 35.2271,
+      "lng": -80.8431,
+      "x_handle": "YPsofCharlotte",
+      "url": "https://x.com/YPsofCharlotte",
+      "status": "pending",
+      "verified": "2026-12-05",
+      "note": "Account found on X (created 2026-11-25). Awaiting owner confirmation before it is shown as an active chapter."
+    }
+  ]
+}
