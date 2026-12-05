@@ -1,0 +1,5 @@
+{
+  "_source": "NCSBE statewide voter registration file (ncvoter_Statewide, 2026-11-29), precinct_abbrv -> precinct_desc. Used where the SBE_PRECINCTS_20260824 shapefile carries Census placeholder names (\"Voting District 00xxxx\").",
+  "GRANVILLE": {"ANTI": "ANTIOCH", "BERE": "BEREA", "BTNR": "BUTNER", "CORI": "CORINTH", "CRDL": "CREDLE", "CRDM": "CREEDMOOR", "EAOX": "EAST OXFORD", "MTEN": "MT ENERGY", "OKHL": "OAK HILL", "SALM": "SALEM", "SASS": "SASSAFRAS FORK", "SOOX": "SOUTH OXFORD", "TYHO": "TALLY HO", "WILT": "WILTON", "WOEL": "WEST OXFORD ELEM."},
+  "GREENE": {"ARBA": "ARBA", "BEAR": "BEAR GARDEN", "BULL": "BULL HEAD", "CAST": "CASTORIA", "HOOK": "HOOKERTON", "MAUR": "MAURY", "SH#1": "SNOW HILL 1", "SHIN": "SHINE", "SUGG": "SUGG", "WALS": "WALSTONBURG"}
+}

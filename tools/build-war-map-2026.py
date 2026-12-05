@@ -50,6 +50,9 @@ def slug(name: str) -> str:
     return name.lower().replace(" ", "-")
 
 
+NAME_OVERRIDES = json.loads((Path(__file__).with_name("precinct-name-overrides.json")).read_text())
+
+
 def title(name: str) -> str:
     words = [w.capitalize() for w in name.split()]
     return " ".join("Mc" + w[2:].capitalize() if w.startswith("Mc") and len(w) > 2 else w for w in words)
@@ -162,6 +165,10 @@ def stage_geo():
     index = {}
     for county, plist in sorted(by_county.items()):
         recs = []
+        fixes = NAME_OVERRIDES.get(county.strip().upper(), {})
+        for p in plist:
+            if p["code"] in fixes and (not p["name"] or p["name"].lower().startswith("voting district")):
+                p["name"] = fixes[p["code"]]
         for p in sorted(plist, key=lambda x: x["code"]):
             g = simplify(p["geom"], SIMPLIFY_PRECINCT)
             recs.append({"id": p["code"], "name": title(p["name"]) if p["name"] else p["code"], "path": to_path(g),
