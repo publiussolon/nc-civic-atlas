@@ -786,7 +786,7 @@ async function selectCounty(name, {fly = true} = {}) {
   syncUrl();
   if (fly) fit(f.bbox, 10.5);
   const back = () => { state.county = null; clearSelectedCounty(); syncUrl(); renderHome(); paintPrecincts(); };
-  const profile = h('a', {class: 'link', href: '../index.html#county-' + slug(name), text: 'Representatives, budgets and docket →'});
+  const profile = h('a', {class: 'link', href: '../county-atlas.html#county-' + slug(name), text: 'Representatives, budgets and docket →'});
   const panel = $('panel');
   const mode = layerMode();
   paintPrecincts();

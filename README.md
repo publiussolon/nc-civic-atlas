@@ -4,9 +4,11 @@ An independent, open-source county atlas for North Carolina. This project is not
 
 The site is a port of the public [YoungRepublicansOfPA/Home](https://github.com/YoungRepublicansOfPA/Home) civic-records app. Code and structured-data ideas are used under the MIT license. Placeholder badge and banner images in `assets/` were generated for this edition and do not use the upstream project’s artwork (those images were excluded from the MIT license).
 
-**Phase 5 (current):** the War Map now uses the 2026 NCSBE precincts and the district plans in effect for 2026. It shows certified November 3, 2026 results, members-elect, and an aggregate-only Voters layer (NCSBE registration and turnout, Census 2020). The homepage lists 2026 members-elect beside the sitting members.
+**Phase 5 (current):** the War Map now uses the 2026 NCSBE precincts and the district plans in effect for 2026. It shows certified November 3, 2026 results, members-elect, and an aggregate-only Voters layer (NCSBE registration and turnout, Census 2020). The County Atlas lists 2026 members-elect beside the sitting members.
 
 **Phase 4:** Phase 3 plus research pages rebuilt from official North Carolina and federal sources: county population history (Census 1790–2025), state tax collections, ACS and IRS migration benchmarks, SCHS/NCDHHS pregnancy statistics, and constitutional voting sources. County board party control, committee vacancies, municipal outlines, organization funding, church directories, and historical county benefit-spending tables remain unverified or TODO.
+
+**Site layout:** `index.html` is the home page (mission, how the party is organized in North Carolina, chapter map from `data/yp-chapters.json`). The county atlas lives at `county-atlas.html`; county profiles open at `county-atlas.html#county-<name>`. Shared styles are in `atlas-app.css` (the War Map keeps its own dark theme in `war_map/war-map.css`).
 
 Live preview: run `python3 -m http.server 8000` in this directory, then open `http://localhost:8000/`. There is no build step. On GitHub Pages the site is served from `main` at the `/nc-civic-atlas/` subpath; keep links and data fetches relative.
 
@@ -97,7 +99,7 @@ To add a campaign, append an object to `campaigns`:
 | `start`, `end` | no | ISO dates (`YYYY-MM-DD`). |
 | `link` | no | Public page for the campaign. |
 | `volunteer` or `contact` | no | Volunteer signup or a `mailto:` address. |
-| `counties` | no | County names as used on the atlas (for example `"Wake"`). Each links to that county on the homepage. |
+| `counties` | no | County names as used on the atlas (for example `"Wake"`). Each links to that county in the County Atlas (`county-atlas.html`). |
 | `districts` | no | `{ "kind": "house", "senate", or "congress"; "id": 11 }`. Each links to that district on the War Map. |
 
 A campaign whose `end` date is already in the past (America/New_York calendar date) is shown as completed even if `status` is still `active`. Optional `cta` is a call-to-action sentence; `actions` is a list of `{ "label", "href" }` buttons.

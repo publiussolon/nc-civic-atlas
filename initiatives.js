@@ -56,7 +56,7 @@
     return null;
   }
   function countyHref(name) {
-    return 'index.html#county-' + String(name).toLowerCase().replaceAll(' ', '-');
+    return 'county-atlas.html#county-' + String(name).toLowerCase().replaceAll(' ', '-');
   }
   function districtLink(d) {
     if (!d || d.id == null || d.id === '') return null;

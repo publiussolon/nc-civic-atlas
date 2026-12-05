@@ -1,4 +1,4 @@
-/* DRAFT home page: chapter map (MapLibre + OpenFreeMap) driven by ../data/yp-chapters.json */
+/* Home page: chapter map (MapLibre + OpenFreeMap) driven by data/yp-chapters.json */
 (function () {
   'use strict';
   // Approximate geographic centers (lat, lng) used when an entry has no lat/lng.
@@ -13,7 +13,7 @@
   function safeUrl(u) { return /^https:\/\//i.test(u || '') ? u : '#'; }
 
   // ---- Campaign blurb: show the first campaign that is still active, never stale text.
-  fetch('../initiatives.json').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('initiatives.json').then(function (r) { return r.json(); }).then(function (d) {
     var today = new Date().toISOString().slice(0, 10);
     var live = (d.campaigns || []).filter(function (c) { return c.status === 'active' && (!c.end || c.end >= today); });
     var el = document.getElementById('campaign-blurb');
@@ -48,7 +48,7 @@
     list.forEach(function (c) {
       var st = (c.state || '').toUpperCase();
       var ll = (typeof c.lat === 'number' && typeof c.lng === 'number') ? [c.lng, c.lat] : (CENTERS[st] ? [CENTERS[st][1], CENTERS[st][0]] : null);
-      if (!ll || (c.status !== 'active' && c.status !== 'pending')) return;
+      if (!ll || c.status !== 'active') return;
       out.push({ type: 'Feature', geometry: { type: 'Point', coordinates: ll },
         properties: { name: c.name, handle: c.x_handle, url: c.url, status: c.status, state: st, city: c.city || '' } });
     });
@@ -56,7 +56,7 @@
   }
 
   Promise.all([
-    fetch('../data/yp-chapters.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/yp-chapters.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     new Promise(function (res) { map.once('load', res); })
   ]).then(function (v) {
     var list = v[0].chapters || [];
@@ -71,17 +71,15 @@
         'circle-stroke-color': '#b3262e', 'circle-stroke-width': 3
       } });
     var n = fc.features.length;
-    var active = fc.features.filter(function (f) { return f.properties.status === 'active'; }).length;
     statusEl.textContent = n === 0
-      ? 'No chapters listed yet. Chapters will appear here as they are confirmed.'
-      : n + ' account' + (n === 1 ? '' : 's') + ' listed (' + active + ' confirmed active, ' + (n - active) + ' pending confirmation). Chapters in other states will appear here as they are confirmed.';
+      ? 'No chapters are listed yet.'
+      : 'Showing ' + n + ' Young Patriots chapter' + (n === 1 ? '' : 's') + '. Chapters in other states will be added as they form.';
     var popup = new maplibregl.Popup({ closeButton: true, offset: 12 });
     map.on('click', 'chapters-pin', function (e) {
       var p = e.features[0].properties;
       popup.setLngLat(e.features[0].geometry.coordinates)
         .setHTML('<strong>' + esc(p.name) + '</strong><br>' +
           (p.city ? esc(p.city) + ', ' : '') + esc(p.state) +
-          (p.status === 'pending' ? '<br><em>Account found, pending confirmation</em>' : '') +
           '<br><a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">@' + esc(p.handle) + ' on X</a>')
         .addTo(map);
     });

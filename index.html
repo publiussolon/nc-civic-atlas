@@ -3,22 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A county-by-county guide to North Carolina elections, public offices, budgets, and legislation.">
+  <meta name="description" content="Young Patriots of North Carolina helps young conservatives get involved in the Republican Party: join your local GOP, Young Republicans, or College Republicans, and run for a precinct office.">
   <title>Young Patriots of North Carolina</title>
   <link rel="icon" type="image/png" href="assets/nc-badge.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="atlas-navigation.css">
   <link rel="stylesheet" href="atlas-app.css">
   <script src="site-config.js"></script>
+  <script>
+    /* Old links pointed at the County Atlas on this page. Send them to its new home. */
+    (function () {
+      if (/^#(county-|counties$|county-search$|docket$|elections$|sources$|method$|issues$)/.test(location.hash)) {
+        location.replace('county-atlas.html' + location.hash);
+      }
+    })();
+  </script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#county-search">Skip to county search</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="#top">
+      <a class="brand" href="index.html">
         <img class="brand-badge" data-site-badge src="assets/nc-badge.png" alt="">
         <span data-site-brand-label>YOUNG PATRIOTS<br>OF NORTH CAROLINA</span>
       </a>
-            <nav aria-label="Main navigation" class="site-nav">
+      <nav aria-label="Main navigation" class="site-nav">
         <a href="war_map/">War Map</a>
         <details>
           <summary>Initiatives</summary>
@@ -45,10 +54,10 @@
           <summary>Civic Records</summary>
           <div>
             <a href="war_map/">North Carolina War Map</a>
-            <a href="#docket">Legislative docket</a>
-            <a href="#elections">Election dates</a>
-            <a href="#sources">Source directory</a>
-            <a href="#method">Research method</a>
+            <a href="county-atlas.html#docket">Legislative docket</a>
+            <a href="county-atlas.html#elections">Election dates</a>
+            <a href="county-atlas.html#sources">Source directory</a>
+            <a href="county-atlas.html#method">Research method</a>
           </div>
         </details>
         <details>
@@ -57,224 +66,207 @@
             <a href="https://vt.ncsbe.gov/PPLkup/">Polling Place</a>
           </div>
         </details>
-        <a href="#counties">County Atlas</a>
+        <a href="county-atlas.html#counties">County Atlas</a>
       </nav>
     </div>
   </header>
-  <main>
-    <section id="counties">
+
+  <main id="main" class="hp">
+    <!-- 1. HERO -->
+    <section class="hp-hero" aria-labelledby="hero-h">
       <div class="wrap">
-        <div class="atlas-banner">
-          <h1>North Carolina county atlas</h1>
-          <p>Select a county to explore official records and Census population for all 100 counties.</p>
+        <p class="eyebrow">Young Patriots of North Carolina</p>
+        <h1 id="hero-h">The party belongs to the people who show up.</h1>
+        <p class="hero-lede">We help young conservatives get involved in the Republican Party where they live. Join your local GOP, Young Republicans, or College Republicans. Run for a precinct office. Then move up, and bring other America First conservatives with you, so the party's platform and policies reflect what young Americans need.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#ladder">How it works</a>
+          <a class="btn ghost" href="https://www.nc.gop/county_parties" rel="noopener">Find your county party</a>
+          <a class="btn ghost" href="#chapter">Start or join a chapter</a>
         </div>
-        <div class="mapbox">
-          <div class="mapbar">
-            <h2>County map</h2>
-            <div class="mapmodes" role="group" aria-label="Map layer">
-              <button type="button" data-mapmode="counties" aria-pressed="false">Counties</button>
-              <button type="button" data-mapmode="population" aria-pressed="true">Population</button>
-              <button type="button" data-mapmode="income" aria-pressed="false">Income</button>
-              <button type="button" data-mapmode="control" aria-pressed="false">County leadership</button>
-            </div>
-          </div>
-          <a href="#county-search" class="map-search-link">Find a county by name</a>
-          <div id="nc-map" class="mapcanvas"><p>Loading county boundaries…</p></div>
-          <a id="county-drilldown" class="drilldown" href="history.html?county=Alamance#county-spending">Explore Alamance County records →</a>
-          <a id="county-history" class="drilldown" href="demographics.html?county=Alamance">Population history →</a>
-          <div id="map-status" class="mapstatus">Choose a county on the map or in the list.</div>
-          <div id="map-legend" class="maplegend"></div>
-          <p id="map-provenance" class="meta"></p>
-          <p class="meta">Boundary source: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener noreferrer">U.S. Census Bureau Cartographic Boundary File, 1:500,000, 2024</a> (state FIPS 37, from <a href="https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip" target="_blank" rel="noopener noreferrer">cb_2024_us_county_500k</a>). Population is the Vintage 2025 Census county estimate as of July 1, 2025. The county leadership layer is unverified in this release.</p>
-        </div>
-        <div class="finder">
-          <aside class="sidebar">
-            <div class="searchbox">
-              <label for="county-search">Find a county</label>
-              <input id="county-search" type="search" placeholder="Search all 100 counties" autocomplete="off">
-            </div>
-            <div id="county-list" class="county-list" role="list"></div>
-          </aside>
-          <article class="panel" aria-live="polite">
-            <div class="county-top">
-              <div>
-                <h3 id="county-title" tabindex="-1">Alamance County</h3>
-                <p id="county-subtitle">North Carolina county profile</p>
-              </div>
-              <span class="pill">Source directory · Phase 4</span>
-            </div>
-            <div class="tabs" role="tablist" aria-label="County information">
-              <button type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="offices">Offices</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="living">Living costs</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="money">Money</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="docket">On the docket</button>
-            </div>
-            <div id="county-detail" class="tabpanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 2. MISSION -->
+    <section class="hp-section" id="mission" aria-labelledby="mission-h">
+      <div class="wrap">
+        <p class="kicker">Our mission</p>
+        <h2 id="mission-h">Get in the room. Then help lead it.</h2>
+        <p class="section-lede">Republican Party leaders are chosen by votes at party meetings. The first meeting is in your own neighborhood, and any registered Republican who lives there can go. Our plan has three steps.</p>
+        <div class="hp-cards three-up">
+          <article class="hp-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Get involved locally</h3>
+            <p>Join your county Republican Party. If you are 18 to 40, look at Young Republicans. If you are in college, look at College Republicans.</p>
+          </article>
+          <article class="hp-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Run for a precinct office</h3>
+            <p>A precinct is your local voting area. Each organized precinct has a precinct chair, a vice chair, and a secretary. They are elected at a precinct meeting, not on the ballot.</p>
+          </article>
+          <article class="hp-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Move up and bring others</h3>
+            <p>Precinct meetings send delegates to the county convention. The county convention sends delegates to the state convention. Delegates vote on party leaders, and in presidential years they also help choose North Carolina's delegates to the national convention.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <div class="wrap stats" aria-label="Project status">
-      <div class="stat"><strong>100</strong><span>North Carolina counties indexed</span></div>
-      <div class="stat"><strong>Phase 4</strong><span>Research pages rebuilt from official NC and federal sources</span></div>
-      <div class="stat"><strong id="source-county-count">100</strong><span>County source profiles started</span></div>
-    </div>
-
-    <section id="issues">
+    <!-- 3. THE LADDER -->
+    <section class="hp-section alt" id="ladder" aria-labelledby="ladder-h">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">What we track</div>
-            <h2>Issues worth measuring</h2>
-          </div>
-          <p>These are editorial priorities. Each claim we publish should link to a primary record, show its date, and distinguish a measured trend from an argument about its cause.</p>
-        </div>
-        <div class="three">
-          <div class="card">
-            <div class="kicker">Public money</div>
-            <h3>Taxes and spending</h3>
-            <p>Compare tax rates, adopted budgets, actual spending, and documented audit findings. A spending choice is labeled “misallocated” only with a stated standard and evidence.</p>
-            <a href="https://www.osbm.nc.gov/budget" target="_blank" rel="noopener noreferrer">N.C. Office of State Budget and Management</a>
-          </div>
-          <div class="card">
-            <div class="kicker">Daily life</div>
-            <h3>Cost of living</h3>
-            <p>Track rents, housing cost burden, income, and local taxes by county where comparable data exists. Show the year and denominator for every comparison.</p>
-            <p class="phase-note">Figures are the 2024 ACS five-year estimates. Open a county profile and choose Living costs.</p>
-          </div>
-          <div class="card">
-            <div class="kicker">Population</div>
-            <h3>Housing and migration</h3>
-            <p>Compare population flows with housing supply and prices. Migration and affordability can move together without one proving the cause of the other.</p>
-            <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html" target="_blank" rel="noopener noreferrer">Census county population estimates</a>
-          </div>
-          <div class="card">
-            <div class="kicker">Family</div>
-            <h3>Births and health</h3>
-            <p>Use official vital statistics for births and related health measures. Distinguish residents from procedures performed in the state and account for reporting lag.</p>
-            <a href="https://www.ncdhhs.gov/" target="_blank" rel="noopener noreferrer">N.C. Department of Health and Human Services</a>
-            <p class="phase-note">Resident fertility and abortion figures from official SCHS tables, plus the 2024 NCDHHS statutory report, are on the <a href="public-health.html">public health page</a>. County death tables remain a TODO there.</p>
-          </div>
-          <div class="card">
-            <div class="kicker">Future</div>
-            <h3>Education and culture</h3>
-            <p>Track school outcomes and public school board decisions. Culture includes lived experience and local judgment; numeric measures alone cannot fully describe it.</p>
-            <a href="https://www.dpi.nc.gov/" target="_blank" rel="noopener noreferrer">N.C. Department of Public Instruction</a>
-          </div>
-          <div class="card">
-            <div class="kicker">Accountability</div>
-            <h3>Votes and officeholders</h3>
-            <p>Show bills, upcoming calendars, recorded votes, and sourced public positions. Keep a politician’s statement separate from what they voted for or enacted.</p>
-            <a href="https://www.ncleg.gov/Legislation" target="_blank" rel="noopener noreferrer">N.C. General Assembly legislation</a>
-          </div>
+        <p class="kicker">How it works</p>
+        <h2 id="ladder-h">From your precinct to the national convention</h2>
+        <p class="section-lede">The Republican Party is built from the bottom up, and each level sends delegates to the next. This is how it works in North Carolina, based on the <a href="https://www.nc.gop/plan_of_organization" rel="noopener">NCGOP Plan of Organization</a>, the state party's official rulebook, adopted at the June 2026 State Convention.</p>
+        <ol class="ladder">
+          <li class="rung">
+            <div class="rung-head"><span class="rung-level">Level 1</span><h3>Precinct</h3><span class="rung-when">Officers are elected in 2027</span></div>
+            <ul>
+              <li><strong>What it is:</strong> A precinct is your local voting area. Once a year, Republicans who live in the precinct meet at the annual precinct meeting. They elect delegates to the county convention. In odd-numbered years, like 2027, they also elect the precinct chair, vice chair, and secretary. Those officers serve until the precinct meeting in the next odd-numbered year, about two years.</li>
+              <li><strong>When:</strong> The meeting is held in February. If your county holds it on the same day and place as its county convention, it can be held any time after February 14 and before April 1. Your county party picks the date and place and must announce them ahead of time.</li>
+              <li><strong>Who can take part:</strong> You must be registered to vote as a Republican and live in the precinct. In general, you must have been registered as a Republican in that precinct by January 31 of that year. People who moved into the precinct or turned 18 after January 1 can also take part if they are registered by the time of the meeting.</li>
+              <li><strong>How you get elected:</strong> Anyone at the meeting can be nominated, including you. Then the Republicans there vote. At least one person is needed to hold the meeting, unless your county's own plan sets a higher number. If you cannot attend, your county party must offer a way to nominate yourself ahead of time. On arrival you will be asked to sign in with your name, address, phone number, and email (if you have one).</li>
+            </ul>
+          </li>
+          <li class="rung">
+            <div class="rung-head"><span class="rung-level">Level 2</span><h3>County</h3><span class="rung-when">County conventions: Feb. 15 to Mar. 31, 2027</span></div>
+            <ul>
+              <li><strong>What it is:</strong> The county convention is a yearly meeting of delegates from the county's precincts. Each county party is run by a county executive committee, which manages the party's work in the county and meets at least four times a year.</li>
+              <li><strong>What it decides:</strong> In odd-numbered years, the convention elects the county chair, vice chair, secretary, and treasurer. It also elects five members of the county executive committee, and it can elect delegates to the state convention.</li>
+            </ul>
+          </li>
+          <li class="rung">
+            <div class="rung-head"><span class="rung-level">Level 3</span><h3>District and state</h3><span class="rung-when">District conventions in April. State Convention in May or early June.</span></div>
+            <ul>
+              <li><strong>What it is:</strong> North Carolina's congressional districts each hold a district convention every April. The State Convention is held every year, in May or the first two weeks of June. The State Executive Committee is the party's top governing body. It includes every county chair and vice chair.</li>
+              <li><strong>What it decides:</strong> In odd-numbered years, the State Convention elects the state party chair and vice chair.</li>
+              <li><strong>In 2028:</strong> 2028 is a presidential election year. Each district convention elects three delegates to the Republican National Convention. The State Convention elects more delegates, plus North Carolina's National Committeeman and National Committeewoman, who serve four-year terms.</li>
+            </ul>
+          </li>
+          <li class="rung">
+            <div class="rung-head"><span class="rung-level">Level 4</span><h3>National</h3><span class="rung-when">Republican National Convention: 2028</span></div>
+            <ul>
+              <li><strong>What it is:</strong> Every four years, delegates from every state meet at the Republican National Convention. They adopt the party's national platform and its rules.</li>
+              <li><strong>Who runs the national party:</strong> Between conventions, the Republican National Committee (RNC) manages the national party. It has 168 members. Each of the 50 states, Washington, D.C., and five territories sends three: the state party chair, a National Committeeman, and a National Committeewoman. The RNC members elect the RNC chair.</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="fineprint">Rules can change, and your county party may have its own local plan, so always confirm dates and rules with your county party. This page is general information, not legal advice. Party rules also bar anyone with a final conviction for a felony involving violence, sexual abuse, or child abuse from holding party office. Sources: <a href="https://www.nc.gop/plan_of_organization" rel="noopener">NCGOP Plan of Organization (2026)</a> and the <a href="https://prod-static.gop.com/media/Rules_Of_The_Republican_Party.pdf" rel="noopener">Rules of the Republican Party</a>.</p>
+      </div>
+    </section>
+
+    <!-- 4. START THIS WEEK -->
+    <section class="hp-section" id="start" aria-labelledby="start-h">
+      <div class="wrap">
+        <p class="kicker">Start this week</p>
+        <h2 id="start-h">Three questions to answer first</h2>
+        <div class="hp-cards three-up">
+          <article class="hp-card">
+            <h3>1. How do I run for a precinct office?</h3>
+            <p>Go to your precinct meeting and ask to be nominated. You can nominate yourself. The Republicans at the meeting then vote. If you cannot attend, ask your county party how to nominate yourself ahead of time.</p>
+          </article>
+          <article class="hp-card">
+            <h3>2. Who is my county party, and when does it meet?</h3>
+            <p>Find your county party in the <a href="https://www.nc.gop/county_parties" rel="noopener">NCGOP county parties directory</a>. Ask for its rules (some counties have their own local plan), its next meeting, and the date and place of the 2027 precinct meeting and county convention.</p>
+          </article>
+          <article class="hp-card">
+            <h3>3. Who is my precinct chair, and is the seat open?</h3>
+            <p>Use the <a href="https://vt.ncsbe.gov/PPLkup/" rel="noopener">State Board of Elections lookup</a> to find your precinct, then ask your county party who the chair is. If a precinct has no officers, the county chair and county executive committee can fill the seats, and any registered Republican who lives there can run at the next precinct meeting.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="band" id="docket">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Legislative watch</div>
-            <h2>On the docket</h2>
-          </div>
-          <p>Sourced measures and meeting listings will appear here in a later phase. A listing is not a scheduled floor vote. Check the official record for changes.</p>
-        </div>
-        <h3>Upcoming public meetings</h3>
-        <div class="three" id="meeting-list"><div class="card"><h3>Loading meetings…</h3></div></div>
-        <h3>Tracked bills</h3>
-        <div class="three" id="docket-list"><div class="card"><h3>Loading checked measures…</h3></div></div>
-        <p class="meta" id="docket-asof">Calendar checked November 24, 2026 · <a href="https://www.ncleg.gov/LegislativeCalendar" target="_blank" rel="noopener noreferrer">Official legislative calendar</a></p>
-      </div>
-    </section>
-
-    <section class="band" id="elections">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Election information</div>
-            <h2>Check official dates</h2>
-          </div>
-          <p>Statewide general elections in North Carolina are held in even-numbered years, on the Tuesday after the first Monday in November. Most municipal elections are held in odd-numbered years. Confirm every date with the State Board of Elections before acting. The November 3, 2026 statewide general election has already been held.</p>
-        </div>
-        <div class="three">
-          <div class="card">
-            <h3>Upcoming elections</h3>
-            <p>See the official NCSBE page for the next scheduled statewide or municipal contest and its deadlines.</p>
-            <a href="https://www.ncsbe.gov/voting/upcoming-election" target="_blank" rel="noopener noreferrer">NCSBE upcoming election</a>
-          </div>
-          <div class="card">
-            <h3>Types of elections</h3>
-            <p>The State Board of Elections explains the difference between statewide (even-year) and municipal (typically odd-year) contests, and the four municipal election methods.</p>
-            <a href="https://www.ncsbe.gov/about-elections/types-elections" target="_blank" rel="noopener noreferrer">Types of elections</a>
-          </div>
-          <div class="card">
-            <h3>County boards</h3>
-            <p>County boards of elections conduct local and statewide elections. Use the official directory to find your county board.</p>
-            <a href="https://www.ncsbe.gov/about-elections/county-boards-elections" target="_blank" rel="noopener noreferrer">County boards of elections</a>
-          </div>
-        </div>
-        <p class="meta">Checked November 24, 2026 · official sources only. Specific 2027 municipal calendar dates are not listed here until an official NCSBE calendar for that cycle is added.</p>
-      </div>
-    </section>
-
-    <section id="sources">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Source desk</div>
-            <h2>Go straight to the record</h2>
-          </div>
-          <p>Official sources lead. Outside directories are labeled so readers can tell a primary record from a useful pointer.</p>
-        </div>
-        <div class="link-list">
-          <a href="https://www.ncleg.gov/Legislation" target="_blank" rel="noopener noreferrer"><strong>N.C. General Assembly</strong><span>Bills, status, and legislative text · official</span></a>
-          <a href="https://www.ncleg.gov/FindYourLegislators" target="_blank" rel="noopener noreferrer"><strong>Find your legislators</strong><span>Official address lookup for House and Senate members</span></a>
-          <a href="https://www.osbm.nc.gov/budget" target="_blank" rel="noopener noreferrer"><strong>State budget office</strong><span>Office of State Budget and Management · official</span></a>
-          <a href="https://www.ncsbe.gov/about-elections/county-boards-elections" target="_blank" rel="noopener noreferrer"><strong>County boards of elections</strong><span>Contacts for all 100 county boards · official</span></a>
-          <a href="https://www.nc.gov/your-government/county-government-websites" target="_blank" rel="noopener noreferrer"><strong>County government websites</strong><span>Directory maintained by NC.gov; follow through for local budgets and agendas</span></a>
-          <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html" target="_blank" rel="noopener noreferrer"><strong>Census county population estimates</strong><span>Vintage 2025 county totals · official</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="method">
-      <div class="wrap method">
+    <!-- 5. OFFICIAL RESOURCES -->
+    <section class="hp-section alt" id="tools" aria-labelledby="tools-h">
+      <div class="wrap two-col">
         <div>
-          <div class="kicker">Our method</div>
-          <h2>Transparent by design</h2>
-          <p>We are building a useful database, one verified record at a time. A link to a source is not the same as a checked claim about an officeholder, a budget amount, or a bill’s status.</p>
-          <div class="note"><strong>Current release (Phase 4):</strong> the county atlas and War Map from earlier phases remain live. Research pages now include official county population history, Census tax collections, ACS and IRS migration benchmarks, SCHS/NCDHHS pregnancy statistics, and constitutional voting sources. County board party control is not assigned. Organization funding, church directories, historical county benefit-spending tables, and some vital-statistics series are marked TODO rather than invented.</div>
+          <p class="kicker">Official resources</p>
+          <h2 id="tools-h">Find your county party</h2>
+          <p>The North Carolina Republican Party keeps an official directory of county parties and their contacts. Start there to find who to call and when your local party meets.</p>
+          <p>The North Carolina Federation of Young Republicans (NCFYR) is open to registered Republicans ages 18 to 40.</p>
         </div>
+        <div class="cta-box">
+          <p><strong>Not sure who to call?</strong> Start here.</p>
+          <a class="btn gold" href="https://www.nc.gop/county_parties" rel="noopener">NCGOP county parties</a>
+          <a class="btn" href="https://www.ncyoungrepublicans.com/" rel="noopener">N.C. Young Republicans</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MAP -->
+    <section class="hp-section" id="map" aria-labelledby="map-h">
+      <div class="wrap">
+        <p class="kicker">Chapters</p>
+        <h2 id="map-h">Young Patriots chapters</h2>
+        <p class="section-lede">The map starts on North Carolina. Zoom out to see the rest of the country. Select a pin to open that chapter's account on X.</p>
+        <div class="map-wrap">
+          <div class="map-bar">
+            <div class="map-buttons" role="group" aria-label="Map view">
+              <button type="button" id="view-nc" aria-pressed="true">North Carolina</button>
+              <button type="button" id="view-us" aria-pressed="false">Entire U.S.</button>
+            </div>
+            <div class="map-legend" aria-label="Legend">
+              <span><i class="pin pin-active"></i> Young Patriots chapter</span>
+            </div>
+          </div>
+          <div id="chapter-map" role="region" aria-label="Interactive map of Young Patriots chapters"></div>
+          <p id="map-status" class="map-status" aria-live="polite">Loading chapters&hellip;</p>
+          <noscript><p class="map-status">The interactive map needs JavaScript. Our chapters are listed in <a href="data/yp-chapters.json">data/yp-chapters.json</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CHAPTER CTA -->
+    <section class="hp-section dark" id="chapter" aria-labelledby="chapter-h">
+      <div class="wrap two-col">
         <div>
-          <h3>Every future record should include</h3>
-          <ul>
-            <li>Jurisdiction and office or measure</li>
-            <li>Primary source URL and document date</li>
-            <li>Date checked and status of verification</li>
-            <li>Budget year and units for financial amounts</li>
-            <li>Bill number, chamber, session, and latest action</li>
-            <li>A visible correction history when a record changes</li>
-          </ul>
-          <h3>Editorial priorities</h3>
-          <p>We expect to pay particular attention to youth opportunity, family stability, public spending, and civic liberty. Those are editorial choices. Source documents and factual fields should remain visible regardless of viewpoint.</p>
+          <p class="kicker light">Get involved with Young Patriots</p>
+          <h2 id="chapter-h">No chapter near you? Start one.</h2>
+          <p><strong>Live in North Carolina?</strong> If there is no Young Patriots chapter in your area yet, reach out and start one.</p>
+          <p><strong>Live in another state?</strong> Reach out and we will put you in touch with the right people.</p>
+          <p class="fineprint light">Young Patriots is not a chartered Young Republican organization or an official part of the Republican Party. We encourage you to join Young Republicans, College Republicans, and your county party too.</p>
         </div>
+        <div class="cta-box on-dark">
+          <p><strong>Contact us</strong></p>
+          <a class="btn gold" href="mailto:youngpatriotsNC@gmail.com">Email youngpatriotsNC@gmail.com</a>
+          <a class="btn" href="https://x.com/messages/compose?recipient_id=2124620272409919488" rel="noopener">Send a message on X</a>
+          <p><a href="https://x.com/YPsOfNCarolina" rel="noopener">@YPsOfNCarolina</a> on X</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. EXPLORE THE SITE -->
+    <section class="hp-section" id="explore" aria-labelledby="explore-h">
+      <div class="wrap">
+        <p class="kicker">Explore the site</p>
+        <h2 id="explore-h">Know your ground</h2>
+        <div class="hp-cards four-up">
+          <a class="hp-card link-card" href="war_map/"><h3>War Map</h3><p>2026 precincts, districts, and election results, plus 2024 results, to see where the party can grow.</p><span class="go">Open the War Map &rarr;</span></a>
+          <a class="hp-card link-card" href="initiatives.html#active-campaigns"><h3>Active Campaigns</h3><p id="campaign-blurb">Current Young Patriots campaigns.</p><span class="go">See campaigns &rarr;</span></a>
+          <a class="hp-card link-card" href="initiatives.html#get-involved"><h3>Get Involved</h3><p>Ways to plug in: your local GOP, Young Republicans, and College Republicans.</p><span class="go">See how &rarr;</span></a>
+          <a class="hp-card link-card" href="county-atlas.html"><h3>County Atlas</h3><p>Records, budgets, and offices for all 100 North Carolina counties.</p><span class="go">Open the County Atlas &rarr;</span></a>
+        </div>
+        <ul class="quick-links">
+          <li><a href="https://www.nc.gop/county_parties" rel="noopener">N.C. GOP county party directory</a></li>
+          <li><a href="https://www.ncyoungrepublicans.com/" rel="noopener">N.C. Federation of Young Republicans</a></li>
+          <li><a href="https://vt.ncsbe.gov/PPLkup/" rel="noopener">Find your polling place and precinct</a></li>
+        </ul>
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="wrap">
       <div>
         <strong data-site-name>Young Patriots of North Carolina</strong>
-        <p data-site-disclaimer>An independent, open source project. We are not a government office or an official affiliate of NCGOP or a chartered Young Republican organization. Confirm time-sensitive information with the responsible agency.</p>
+        <p data-site-disclaimer></p>
       </div>
       <div><a href="#top">Back to top</a></div>
     </div>
   </footer>
   <script src="site-chrome.js"></script>
-  <script src="county-index.js"></script>
-  <script src="index-app.js?v=20261204"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
