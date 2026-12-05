@@ -45,3 +45,6 @@
 .campaign-group-title{font-size:1.15rem;margin:1.2rem 0 .4rem;color:#526372;letter-spacing:.04em;text-transform:uppercase}
 #get-involved,#active-campaigns{scroll-margin-top:1rem}
 @media(max-width:800px){.involved-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Wide tables scroll inside the page instead of widening it on phones */
+@media(max-width:800px){.research-main table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.research-main th,.research-main td{padding:.4rem .5rem}}
