@@ -13,8 +13,7 @@
     el.src = badge;
     el.alt = 'NC Young Patriots badge';
   });
-  const brandLabel = document.querySelector('[data-site-brand-label]');
-  if (brandLabel) brandLabel.innerHTML = site.nameHtml;
+  document.querySelectorAll('[data-site-brand-label]').forEach((el) => { el.innerHTML = site.nameHtml; });
   if (document.body && document.body.dataset.applyTitle !== 'false') {
     const page = document.body.dataset.pageTitle;
     if (page) document.title = page + ' | ' + site.name;

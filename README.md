@@ -1,4 +1,4 @@
-# North Carolina Civic Atlas
+# Young Patriots of North Carolina
 
 An independent, open-source county atlas for North Carolina. This project is not a government office and is not affiliated with NCGOP or any chartered Young Republican organization.
 

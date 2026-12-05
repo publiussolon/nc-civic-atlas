@@ -18,3 +18,6 @@
 .todo{border-left:4px solid #d6a44f;background:#fff9ee;padding:16px 18px;margin:18px 0;color:#4c5560}
 .todo strong{color:#5c3d16}
 .phase-note{font-size:.9rem;color:#526273}
+
+.brand [data-site-brand-label]{display:inline-block;line-height:1.15;text-wrap:balance}
+@media(max-width:800px){.brand{min-width:0;max-width:100%}.brand [data-site-brand-label]{font-size:.92rem}}

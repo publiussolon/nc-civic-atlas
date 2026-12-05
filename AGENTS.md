@@ -1,6 +1,6 @@
 # Repository instructions
 
-This repository is the North Carolina Civic Atlas static site (a port of the public YoungRepublicansOfPA/Home GitHub Pages site).
+This repository is the Young Patriots of North Carolina static site (a port of the public YoungRepublicansOfPA/Home GitHub Pages site).
 
 ## Branding
 
