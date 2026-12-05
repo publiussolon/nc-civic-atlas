@@ -29,10 +29,6 @@ h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing:
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 .92rem/1.15 var(--serif); white-space: normal; }
 .brand img { width: 36px; height: 36px; border-radius: 50%; }
 .topbar h1 { white-space: nowrap; margin: 0; font: 700 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-soft); padding-left: 16px; border-left: 1px solid var(--line); }
-.toplinks { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
-.toplinks a { text-decoration: none; color: var(--text); font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border: 1px solid #3a4c6a; border-radius: 9px; white-space: nowrap; }
-.toplinks a.cta { background: var(--accent); border-color: var(--accent); }
-
 /* Stage: full-bleed map with floating chrome */
 .stage { position: relative; height: calc(100vh - 60px); height: calc(100dvh - 60px); overflow: hidden; }
 #map { position: absolute; inset: 0; background: var(--bg); }
@@ -144,59 +140,10 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 .maplibregl-popup-content span { color: var(--muted); }
 .marker { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 0 0 4px #c8323b55; }
 
-/* Site menu dropdowns in the compact War Map header */
-.toplinks { align-items: center; }
-.toplinks .nav-drop { position: relative; }
-.toplinks .nav-drop summary {
-  list-style: none;
-  color: var(--text);
-  font-weight: 700;
-  font-size: .76rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 10px 16px;
-  border: 1px solid #3a4c6a;
-  border-radius: 9px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.toplinks .nav-drop summary::-webkit-details-marker,
-.toplinks .nav-drop summary::marker { display: none; content: none; }
-.toplinks .nav-drop > div {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  min-width: 12rem;
-  background: var(--panel-solid);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 6px;
-  box-shadow: 0 16px 30px #000a;
-  z-index: 6;
-}
-.toplinks .nav-drop a {
-  display: block;
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: .78rem;
-  letter-spacing: .04em;
-  text-transform: none;
-  font-weight: 600;
-}
-.toplinks .nav-drop a:hover,
-.toplinks .nav-drop a:focus-visible { background: var(--raise); }
-
 @media (max-width: 860px) {
-  .topbar { height: auto; min-height: 54px; gap: 8px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+  .topbar { height: 54px; gap: 10px; }
   .brand { font-size: 1rem; } .brand span { display: none; }
   .topbar h1 { padding-left: 10px; }
-  .toplinks { width: 100%; justify-content: flex-start; gap: 6px; }
-  .toplinks a { padding: 7px 9px; font-size: .65rem; }
-  .toplinks .nav-drop { display: block; }
-  .toplinks .nav-drop summary { padding: 7px 9px; font-size: .65rem; }
-
-  .toplinks .nav-drop a { display: block; }
   .stage { height: auto; overflow: visible; display: flex; flex-direction: column; }
   .tabs { position: static; order: 1; width: auto; max-width: none; margin: 10px 12px 0; border-radius: 999px; }
   #map { position: relative; order: 2; height: 56vh; min-height: 300px; margin-top: 10px; }
