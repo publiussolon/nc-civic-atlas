@@ -178,3 +178,10 @@ body{background:#f4f7f9;color:#17324a}
 
 .hp-section.dark a.btn{color:#183552}
 .hp-section.dark a.btn.gold{color:#152738}
+
+#map{scroll-margin-top:1.5rem}
+
+.map-regions-toggle{display:inline-block;margin:.65rem 0 0;border:1px solid #c6d4dd;background:#fff;color:#17324a;border-radius:999px;padding:.4rem 1rem;font-weight:600}
+.map-regions-toggle:hover{border-color:#8ea0b0}
+.map-regions:not(.is-expanded) .map-region-card.is-extra{display:none}
+.map-regions:not(.is-expanded) .map-region-cards{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -17,7 +17,8 @@
       "url": "https://x.com/YPsOfDixie",
       "states": [],
       "status": "active",
-      "verified": "2026-12-05"
+      "verified": "2026-12-05",
+      "featured": true
     },
     {
       "name": "The South",
@@ -25,7 +26,8 @@
       "url": "https://x.com/YPsofTheSouth",
       "states": [],
       "status": "active",
-      "verified": "2026-12-05"
+      "verified": "2026-12-05",
+      "featured": true
     },
     {
       "name": "Pacific Northwest",
@@ -33,7 +35,8 @@
       "url": "https://x.com/YPsofPNW",
       "states": [],
       "status": "active",
-      "verified": "2026-12-05"
+      "verified": "2026-12-05",
+      "featured": false
     },
     {
       "name": "The Pacific",
@@ -41,7 +44,8 @@
       "url": "https://x.com/YPsofthePacific",
       "states": [],
       "status": "active",
-      "verified": "2026-12-05"
+      "verified": "2026-12-05",
+      "featured": false
     },
     {
       "name": "Western Kansas",
@@ -49,7 +53,8 @@
       "url": "https://x.com/YPsofWesternKS",
       "states": [],
       "status": "active",
-      "verified": "2026-12-05"
+      "verified": "2026-12-05",
+      "featured": false
     },
     {
       "name": "Northeast Ohio",
@@ -57,14 +62,15 @@
       "url": "https://x.com/YPsOfNEOhio",
       "states": [],
       "status": "active",
-      "verified": "2026-12-05"
+      "verified": "2026-12-05",
+      "featured": false
     }
   ],
   "regions": [
     {
       "id": "Northeast",
       "name": "Northeast",
-      "color": "#7d92b0",
+      "color": "#56B4E9",
       "states": [
         "CT",
         "DE",
@@ -82,7 +88,7 @@
     {
       "id": "North",
       "name": "North",
-      "color": "#5e9a96",
+      "color": "#009E73",
       "states": [
         "IL",
         "IN",
@@ -97,7 +103,7 @@
     {
       "id": "South",
       "name": "South",
-      "color": "#d4a05a",
+      "color": "#E69F00",
       "states": [
         "AL",
         "AR",
@@ -114,7 +120,7 @@
     {
       "id": "Midwest",
       "name": "Midwest",
-      "color": "#8ba56b",
+      "color": "#CC79A7",
       "states": [
         "IA",
         "KS",
@@ -128,7 +134,7 @@
     {
       "id": "Southwest",
       "name": "Southwest",
-      "color": "#c4845a",
+      "color": "#0072B2",
       "states": [
         "AZ",
         "NV",
@@ -141,7 +147,7 @@
     {
       "id": "West",
       "name": "West",
-      "color": "#5d7d8a",
+      "color": "#D55E00",
       "states": [
         "AK",
         "CA",

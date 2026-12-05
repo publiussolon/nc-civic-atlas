@@ -87,6 +87,8 @@
   var selectedRegional = null;
   var joinedReal = null;
   var joinedOverview = null;
+  var allPlaces = null;
+  var regionalExpanded = false;
 
   function activeList(list) {
     return (list || []).filter(function (c) { return c.status === 'active'; });
@@ -200,9 +202,53 @@
     btnUS.setAttribute('aria-pressed', view === 'us' ? 'true' : 'false');
   }
 
-  function setCountiesVisible(on) {
-    if (!map.getLayer('nc-counties-line')) return;
-    map.setLayoutProperty('nc-counties-line', 'visibility', on ? 'visible' : 'none');
+  function kmApart(lng1, lat1, lng2, lat2) {
+    var dLat = (lat2 - lat1) * 111;
+    var dLng = (lng2 - lng1) * 111 * Math.cos((lat1 + lat2) * Math.PI / 360);
+    return Math.sqrt(dLat * dLat + dLng * dLng);
+  }
+
+  function placesForState(abbr) {
+    if (!abbr || !allPlaces) return { type: 'FeatureCollection', features: [] };
+    var pins = (chaptersByState[abbr] || []).filter(function (c) {
+      return c.scope !== 'state' && typeof c.lat === 'number' && typeof c.lng === 'number';
+    });
+    var feats = allPlaces.features.filter(function (f) {
+      if (f.properties.state !== abbr) return false;
+      var name = String(f.properties.name || '').toLowerCase();
+      var lng = f.geometry.coordinates[0];
+      var lat = f.geometry.coordinates[1];
+      for (var i = 0; i < pins.length; i++) {
+        var city = String(pins[i].city || '').toLowerCase();
+        if (city && (name === city || city.indexOf(name) !== -1 || name.indexOf(city) !== -1)) return false;
+        if (kmApart(lng, lat, pins[i].lng, pins[i].lat) < 18) return false;
+      }
+      return true;
+    });
+    return { type: 'FeatureCollection', features: feats };
+  }
+
+  function setFocusLayers(abbr) {
+    if (map.getLayer('nc-counties-line')) {
+      map.setLayoutProperty('nc-counties-line', 'visibility', abbr === 'NC' ? 'visible' : 'none');
+    }
+    if (map.getLayer('us-counties-line')) {
+      if (abbr && abbr !== 'NC') {
+        map.setFilter('us-counties-line', ['==', ['get', 'state'], abbr]);
+        map.setLayoutProperty('us-counties-line', 'visibility', 'visible');
+      } else {
+        map.setLayoutProperty('us-counties-line', 'visibility', 'none');
+      }
+    }
+    if (map.getSource('places')) {
+      map.getSource('places').setData(placesForState(abbr));
+    }
+    if (map.getLayer('places')) {
+      map.setLayoutProperty('places', 'visibility', abbr ? 'visible' : 'none');
+    }
+    if (map.getLayer('place-labels')) {
+      map.setLayoutProperty('place-labels', 'visibility', abbr ? 'visible' : 'none');
+    }
   }
 
   function setPinsFilter(abbr) {
@@ -210,6 +256,7 @@
     var f = abbr ? ['==', ['get', 'state'], abbr] : null;
     map.setFilter('pins', f);
     map.setFilter('pins-halo', f);
+    if (map.getLayer('pin-labels')) map.setFilter('pin-labels', f);
   }
 
   function setSelectedState(abbr) {
@@ -306,7 +353,7 @@
     if (!abbr) {
       setOverview(true);
       setSelectedState(null);
-      setCountiesVisible(false);
+      setFocusLayers(null);
       setPinsFilter(null);
       setPressed('us');
       renderCard(null);
@@ -314,7 +361,7 @@
     }
     setOverview(false);
     setSelectedState(abbr);
-    setCountiesVisible(abbr === 'NC');
+    setFocusLayers(abbr);
     setPinsFilter(abbr);
     setPressed(abbr === 'NC' ? 'nc' : '');
     renderCard(abbr);
@@ -325,7 +372,7 @@
     selected = null;
     setOverview(true);
     setSelectedState(null);
-    setCountiesVisible(false);
+    setFocusLayers(null);
     setPinsFilter(null);
     setPressed('us');
     renderCard(null);
@@ -415,27 +462,8 @@
     setRegionalHighlight(entry.states || []);
   }
 
-  function renderRegional(list) {
+  function bindRegionalCards() {
     if (!regionalEl) return;
-    regionalEntries = activeList(list);
-    if (!regionalEntries.length) {
-      regionalEl.hidden = true;
-      regionalEl.innerHTML = '';
-      return;
-    }
-    var html = '<h3>Regional chapters</h3><div class="map-region-cards">';
-    regionalEntries.forEach(function (r, i) {
-      var url = safeUrl(r.url || (r.x_handle ? 'https://x.com/' + r.x_handle : ''));
-      html += '<div class="map-region-card" role="button" tabindex="0" aria-pressed="false" data-idx="' + i + '">';
-      html += '<strong>' + esc(r.name) + '</strong>';
-      if (r.x_handle) {
-        html += '<a href="' + esc(url) + '" rel="noopener">@' + esc(r.x_handle) + ' on X</a>';
-      }
-      html += '</div>';
-    });
-    html += '</div>';
-    regionalEl.innerHTML = html;
-    regionalEl.hidden = false;
     regionalEl.querySelectorAll('.map-region-card').forEach(function (card) {
       card.addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('a')) return;
@@ -449,6 +477,49 @@
         }
       });
     });
+  }
+
+  function renderRegional(list) {
+    if (!regionalEl) return;
+    regionalEntries = activeList(list);
+    if (!regionalEntries.length) {
+      regionalEl.hidden = true;
+      regionalEl.innerHTML = '';
+      return;
+    }
+    var featured = regionalEntries.filter(function (r) { return r.featured; });
+    var extras = regionalEntries.filter(function (r) { return !r.featured; });
+    var canCollapse = featured.length > 0 && extras.length > 0;
+    if (!canCollapse) regionalExpanded = true;
+    var html = '<h3>Regional chapters</h3><div class="map-region-cards">';
+    regionalEntries.forEach(function (r, i) {
+      var url = safeUrl(r.url || (r.x_handle ? 'https://x.com/' + r.x_handle : ''));
+      var extra = canCollapse && !r.featured;
+      html += '<div class="map-region-card' + (extra ? ' is-extra' : '') + '" role="button" tabindex="0" aria-pressed="false" data-idx="' + i + '">';
+      html += '<strong>' + esc(r.name) + '</strong>';
+      if (r.x_handle) {
+        html += '<a href="' + esc(url) + '" rel="noopener">@' + esc(r.x_handle) + ' on X</a>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+    if (canCollapse) {
+      html += '<button type="button" class="map-regions-toggle" id="regions-toggle" aria-expanded="' + (regionalExpanded ? 'true' : 'false') + '">' +
+        (regionalExpanded ? 'Less' : 'More') + '</button>';
+    }
+    regionalEl.innerHTML = html;
+    regionalEl.hidden = false;
+    regionalEl.classList.toggle('is-expanded', regionalExpanded || !canCollapse);
+    bindRegionalCards();
+    var tog = document.getElementById('regions-toggle');
+    if (tog) {
+      tog.addEventListener('click', function () {
+        regionalExpanded = !regionalExpanded;
+        regionalEl.classList.toggle('is-expanded', regionalExpanded);
+        tog.setAttribute('aria-expanded', regionalExpanded ? 'true' : 'false');
+        tog.textContent = regionalExpanded ? 'Less' : 'More';
+      });
+    }
   }
 
   function caption() {
@@ -472,6 +543,8 @@
     fetch('data/geo/us-states.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch('data/geo/us-states-overview.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch('data/geo/nc-counties.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/geo/us-counties.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; }),
+    fetch('data/geo/us-places.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; }),
     new Promise(function (res, rej) { map.once('load', res); map.once('error', rej); })
   ]).then(function (v) {
     var data = v[0];
@@ -479,6 +552,8 @@
     var states = v[1];
     var overview = v[2];
     var counties = v[3];
+    var usCounties = v[4];
+    allPlaces = v[5];
     regions = data.regions || [];
     chaptersByState = groupChapters(list);
     totalChapters = activeList(list).length;
@@ -493,6 +568,8 @@
 
     map.addSource('states', { type: 'geojson', data: joinedReal });
     map.addSource('nc-counties', { type: 'geojson', data: counties });
+    map.addSource('us-counties', { type: 'geojson', data: usCounties || { type: 'FeatureCollection', features: [] } });
+    map.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addSource('pins', { type: 'geojson', data: pinFeatures(list) });
     map.addSource('count-labels', { type: 'geojson', data: labelPoints(joinedReal) });
     map.addSource('inset-names', { type: 'geojson', data: insetNamePoints(joinedOverview) });
@@ -534,6 +611,11 @@
       id: 'nc-counties-line', type: 'line', source: 'nc-counties',
       layout: { visibility: 'none' },
       paint: { 'line-color': '#5d7a90', 'line-width': 0.6, 'line-opacity': 0.85 }
+    });
+    map.addLayer({
+      id: 'us-counties-line', type: 'line', source: 'us-counties',
+      layout: { visibility: 'none' },
+      paint: { 'line-color': '#5d7a90', 'line-width': 0.55, 'line-opacity': 0.75 }
     });
     map.addLayer({
       id: 'count-labels', type: 'symbol', source: 'count-labels',
@@ -578,6 +660,57 @@
         'circle-stroke-width': 2
       }
     });
+    map.addLayer({
+      id: 'places', type: 'circle', source: 'places',
+      layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': 2.4,
+        'circle-color': '#7a8a96',
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 0.8
+      }
+    });
+    map.addLayer({
+      id: 'place-labels', type: 'symbol', source: 'places',
+      layout: {
+        visibility: 'none',
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': 11,
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom', 'top-left', 'top-right'],
+        'text-radial-offset': 0.7,
+        'text-justify': 'auto',
+        'text-padding': 2,
+        'text-optional': true,
+        'text-allow-overlap': false,
+        'symbol-sort-key': ['*', ['get', 'pop'], -1]
+      },
+      paint: {
+        'text-color': '#5d6b78',
+        'text-halo-color': '#f4f7f9',
+        'text-halo-width': 1.3
+      }
+    });
+    map.addLayer({
+      id: 'pin-labels', type: 'symbol', source: 'pins',
+      layout: {
+        'text-field': ['get', 'city'],
+        'text-font': ['Noto Sans Bold'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 13],
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom', 'top-left', 'top-right', 'bottom-left', 'bottom-right'],
+        'text-radial-offset': 1.15,
+        'text-justify': 'auto',
+        'text-padding': 4,
+        'text-optional': true,
+        'text-allow-overlap': false,
+        'symbol-sort-key': 0
+      },
+      paint: {
+        'text-color': '#102a43',
+        'text-halo-color': '#ffffff',
+        'text-halo-width': 1.6
+      }
+    });
 
     map.on('mousemove', 'states-fill', function (e) {
       if (!e.features.length) return;
@@ -594,6 +727,10 @@
       selectState(e.features[0].properties.abbr);
     });
     map.on('click', 'pins', function (e) {
+      if (!e.features.length) return;
+      selectState(e.features[0].properties.state);
+    });
+    map.on('click', 'pin-labels', function (e) {
       if (!e.features.length) return;
       selectState(e.features[0].properties.state);
     });

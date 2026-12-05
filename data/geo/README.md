@@ -7,14 +7,18 @@ They contain boundaries only — no voter, election, or demographic data.
 | --- | --- |
 | `us-states.json` | 50 states and the District of Columbia, in their real geographic positions. Properties: `abbr`, `name`, `label_lng`, `label_lat`, and a bounding box (`minx`, `miny`, `maxx`, `maxy`). Used when the map is focused on a single state. |
 | `us-states-overview.json` | The same states, with Alaska and Hawaii drawn as insets under the lower 48 so those chapters are visible in the national view. Clicking an inset zooms to the state's real location using `us-states.json`. |
-| `nc-counties.json` | North Carolina's 100 counties. Property: `name`. Shown when the map is focused on North Carolina. |
+| `nc-counties.json` | North Carolina's 100 counties. Property: `name`. Shown when the map is focused on North Carolina (more detailed than the national county file). |
+| `us-counties.json` | Counties for all 50 states and D.C., used as faint outlines when a state other than North Carolina is focused. Properties: `name`, `state`. |
+| `us-places.json` | A short list of major U.S. cities (state capitals plus the largest cities in each state) for orientation labels when a state is focused. Properties: `name`, `state`, `pop`. Chapter pin cities are omitted at runtime so labels do not pile up. |
 
 ## Sources
 
-Both layers start from U.S. Census Bureau Cartographic Boundary Files, 2024, which are public-domain U.S. government works.
+State and county layers start from public-domain cartography; the city list is from Natural Earth (public domain).
 
-- States: [cb_2024_us_state_5m](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_5m.zip), simplified for the web (about 20% of the vertices kept).
-- Counties: the same Census 2024 county file already used on the County Atlas and War Map (`war_map/counties.geojson`, originally [cb_2024_us_county_500k](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip), North Carolina only), with election fields removed and the shapes simplified.
+- States: U.S. Census Bureau Cartographic Boundary Files, 2024, [cb_2024_us_state_5m](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_5m.zip), simplified for the web (about 20% of the vertices kept).
+- North Carolina counties: the same Census 2024 county file already used on the County Atlas and War Map (`war_map/counties.geojson`, originally [cb_2024_us_county_500k](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip), North Carolina only), with election fields removed and the shapes simplified.
+- Other states' counties: [us-atlas](https://github.com/topojson/us-atlas) `counties-10m` (derived from Census cartographic boundaries), with only `name` and `state` kept.
+- Reference cities: [Natural Earth](https://www.naturalearthdata.com/) 10m populated places, U.S. only, limited to each state's capital and its largest cities (at most eight per state).
 
 ## Regenerating
 

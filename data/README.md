@@ -56,7 +56,7 @@ no active chapter, so in the default chapter coloring it stays neutral.
 | Key | What it is |
 | --- | --- |
 | `national` | The national account, shown as a badge above the map. Hidden if missing or not `active`. |
-| `regional` | Regional chapter cards under the map. Each card links to X. Tapping a card highlights the postal codes in that entry's `states` array. Leave `states` as `[]` until the owner supplies the list. |
+| `regional` | Regional chapter cards under the map. Each card links to X. Tapping a card highlights the postal codes in that entry's `states` array. Leave `states` as `[]` until the owner supplies the list. Set `featured: true` on the cards that should show by default (currently Dixie and The South, for North Carolina's area); the rest are behind a More / Less control. |
 | `regions` | The six sheet regions: `id`, `name`, `color`, and `states`. Drives the region color toggle. |
 | `chapters` | State and city chapters plotted on the map and listed on each state's info card. |
 
@@ -83,9 +83,14 @@ account.
 ## National and regional fields
 
 `national` and each `regional` entry use `name`, `x_handle`, `url`, `status`,
-and `verified`. Regional entries also have `states`, an array of two-letter
-postal codes to highlight when that card is selected. Keep `states` empty
-until the owner provides the list.
+and `verified`. Regional entries also have:
+
+- `states`: an array of two-letter postal codes to highlight when that card is
+  selected. Keep this empty until the owner provides the list.
+- `featured`: `true` for the cards shown in the default (collapsed) regional
+  row. Cards without this flag, or with `featured: false`, appear after the
+  visitor taps **More**. Set this in the JSON when you want a different
+  default pair; do not hard-code names in the page script.
 
 ## Rules for keeping it honest
 
