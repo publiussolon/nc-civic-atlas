@@ -29,42 +29,6 @@
       "status": "active",
       "verified": "2026-12-05",
       "featured": true
-    },
-    {
-      "name": "Pacific Northwest",
-      "x_handle": "YPsofPNW",
-      "url": "https://x.com/YPsofPNW",
-      "states": [],
-      "status": "active",
-      "verified": "2026-12-05",
-      "featured": false
-    },
-    {
-      "name": "The Pacific",
-      "x_handle": "YPsofthePacific",
-      "url": "https://x.com/YPsofthePacific",
-      "states": [],
-      "status": "active",
-      "verified": "2026-12-05",
-      "featured": false
-    },
-    {
-      "name": "Western Kansas",
-      "x_handle": "YPsofWesternKS",
-      "url": "https://x.com/YPsofWesternKS",
-      "states": [],
-      "status": "active",
-      "verified": "2026-12-05",
-      "featured": false
-    },
-    {
-      "name": "Northeast Ohio",
-      "x_handle": "YPsOfNEOhio",
-      "url": "https://x.com/YPsOfNEOhio",
-      "states": [],
-      "status": "active",
-      "verified": "2026-12-05",
-      "featured": false
     }
   ],
   "regions": [
