@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/nc-badge.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="atlas-navigation.css">
-  <link rel="stylesheet" href="atlas-app.css">
+  <link rel="stylesheet" href="atlas-app.css?v=20261205-nav">
   <script src="site-config.js"></script>
   <script>
     /* Old links pointed at the County Atlas on this page. Send them to its new home. */
@@ -27,7 +27,12 @@
         <img class="brand-badge" data-site-badge src="assets/nc-badge.png" alt="">
         <span data-site-brand-label>YOUNG PATRIOTS<br>OF NORTH CAROLINA</span>
       </a>
-      <nav aria-label="Main navigation" class="site-nav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation" hidden>
+      <div class="wrap">
         <a href="war_map/">War Map</a>
         <details>
           <summary>Initiatives</summary>
@@ -67,8 +72,8 @@
           </div>
         </details>
         <a href="county-atlas.html#counties">County Atlas</a>
-      </nav>
-    </div>
+      </div>
+    </nav>
   </header>
 
   <main id="main" class="hp">
@@ -280,7 +285,7 @@
       <div><a href="#top">Back to top</a></div>
     </div>
   </footer>
-  <script src="site-chrome.js"></script>
+  <script src="site-chrome.js?v=20261205-nav"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="home.js?v=20261205-map4"></script>
 </body>

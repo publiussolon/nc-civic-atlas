@@ -7,7 +7,7 @@
   <title>Historical public spending records in North Carolina | Young Patriots of North Carolina</title>
   <link rel="icon" type="image/png" href="assets/nc-badge.png">
   <link rel="stylesheet" href="atlas-navigation.css">
-  <link rel="stylesheet" href="atlas-app.css">
+  <link rel="stylesheet" href="atlas-app.css?v=20261205-nav">
   <link rel="stylesheet" href="research-pages.css">
   <script src="site-config.js"></script>
 </head>
@@ -19,7 +19,12 @@
         <img class="brand-badge" data-site-badge src="assets/nc-badge.png" alt="">
         <span data-site-brand-label>YOUNG PATRIOTS<br>OF NORTH CAROLINA</span>
       </a>
-            <nav aria-label="Main navigation" class="site-nav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation" hidden>
+      <div class="wrap">
         <a href="war_map/">War Map</a>
         <details>
           <summary>Initiatives</summary>
@@ -59,8 +64,8 @@
           </div>
         </details>
         <a href="county-atlas.html#counties">County Atlas</a>
-      </nav>
-    </div>
+      </div>
+    </nav>
   </header>
   <section class="page-hero" aria-labelledby="page-title">
     <div class="wrap">
@@ -99,7 +104,7 @@
       <div><a href="#top">Back to top</a></div>
     </div>
   </footer>
-  <script src="site-chrome.js"></script>
+  <script src="site-chrome.js?v=20261205-nav"></script>
 
 </body>
 </html>

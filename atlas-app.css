@@ -10,7 +10,7 @@
     .band{background:#e8f0f4;border-top:1px solid #d7e3e9;border-bottom:1px solid #d7e3e9}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{padding:22px}.card .number{font-family:Georgia,serif;font-size:1.65rem;color:#173d5b}.card h3{margin:10px 0 7px}.card p{color:#5b6a76}.card a{color:#14537c;font-weight:750}.link-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.link-list a{display:block;background:white;border:1px solid #dbe4e9;border-radius:8px;padding:17px;text-decoration:none}.link-list a:hover{border-color:#7395aa}.link-list strong{display:block;color:#173d5b}.link-list span{color:#5c6b78;font-size:.9rem}
     .method{display:grid;grid-template-columns:1fr 1fr;gap:30px}.method h3{font-size:1.08rem}.method ul{padding-left:20px;color:#526372}.method li{margin:9px 0}.footer{background:#102a43;color:#cfdee7;padding:38px 0}.footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer strong{color:white}.footer p{max-width:700px;margin:7px 0;color:#b9ccd8}.footer a{color:#e9c47c}
     .mapbox{background:#fff;border:1px solid #dbe4e9;border-radius:10px;padding:18px;margin-bottom:20px}.mapbar{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.mapbar h3{font-family:Georgia,serif;font-size:1.35rem;margin:0}.mapmodes{display:flex;gap:6px;flex-wrap:wrap}.mapmodes button{border:1px solid #bdccd6;border-radius:6px;background:#fff;padding:8px 12px;color:#25435a}.mapmodes button[aria-pressed="true"]{background:#173d5b;color:#fff;border-color:#173d5b}.mapcanvas{display:grid;place-items:center;min-height:250px;margin:12px 0}.mapcanvas svg{display:block;width:100%;height:auto;max-height:570px}.mapcanvas path{fill:#c9dce7;stroke:#fff;stroke-width:1.35;cursor:pointer;transition:fill .15s}.mapcanvas path:hover,.mapcanvas path:focus{fill:#d7a64f!important;outline:none}.mapcanvas path.selected{stroke:#12334f;stroke-width:3}.mapcanvas .map-label{pointer-events:none;text-anchor:middle;dominant-baseline:middle;font-size:9px;font-weight:800;fill:#102a43;stroke:#fff;stroke-width:2px;paint-order:stroke}.mapcanvas .map-label.small{font-size:7px}.maplegend{display:flex;gap:18px;flex-wrap:wrap;color:#526575;font-size:.86rem}.maplegend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:14px;height:14px;border-radius:3px;background:#c9dce7}.mapstatus{font-size:.9rem;color:#496075}
-    @media(max-width:800px){.finder{grid-template-columns:1fr}.sidebar{position:static}.county-list{max-height:220px}.stats,.three{grid-template-columns:1fr}.method,.link-list{grid-template-columns:1fr}.top .wrap{padding-top:12px;padding-bottom:12px;align-items:start;flex-direction:column}.top nav{gap:14px}.source-grid{grid-template-columns:1fr}.county-top{flex-direction:column}}
+    @media(max-width:800px){.finder{grid-template-columns:1fr}.sidebar{position:static}.county-list{max-height:220px}.stats,.three{grid-template-columns:1fr}.method,.link-list{grid-template-columns:1fr}.top .wrap{padding-top:8px;padding-bottom:8px}.top nav{gap:14px}.source-grid{grid-template-columns:1fr}.county-top{flex-direction:column}}
   #counties{padding-top:14px}.atlas-banner{background:linear-gradient(90deg,#102a43f5,#102a4370),url('assets/nc-banner.jpg') center 48%/cover;color:white;padding:14px 22px;border-radius:9px;margin-bottom:12px}.atlas-banner h1{font:700 clamp(1.65rem,4vw,2.35rem)/1.12 Georgia,serif;margin:0}.atlas-banner p{margin:5px 0 0}.mapbar h2{font:700 1.25rem Georgia,serif;margin:0}.drilldown{display:inline-block;background:#163f60;color:white;padding:9px 14px;border-radius:5px;margin:0 0 8px;text-decoration:none}.drilldown:hover{text-decoration:underline}
    .top .site-nav{align-items:center;gap:.25rem 1rem}.site-nav>a,.site-nav summary{display:block;padding:.65rem .3rem;color:white;font-size:.95rem;cursor:pointer}.site-nav details{position:relative}.site-nav summary{display:list-item}.site-nav details>div{position:absolute;right:0;z-index:5;min-width:14rem;padding:.4rem;background:#102a43;border:1px solid #8299a8;box-shadow:0 5px 14px #102a4330}.site-nav details a{display:block;padding:.55rem .7rem}.skip-link{position:absolute;left:1rem;top:-8rem;z-index:9;background:white;color:#173950;padding:.65rem}.skip-link:focus{top:.5rem}.map-search-link{display:inline-block;margin:.25rem 0 .5rem;color:#20577b}.tabs{flex-wrap:wrap}summary:focus-visible{outline:3px solid #d99a2b;outline-offset:2px}@media(max-width:800px){.top .site-nav{width:100%;align-items:start}.site-nav details>div{position:static;min-width:0;border:none;box-shadow:none}.site-nav details[open]{width:100%}}
 @media(max-width:800px){.finder,.source-grid,.three,.method,.link-list{grid-template-columns:minmax(0,1fr)}.finder>*,.searchbox,.tabs,.panel,.source-card,.mapbox{min-width:0}.finder input,.finder select{max-width:100%;box-sizing:border-box}.panel,.source-card,.card{overflow-wrap:anywhere}.top .wrap{gap:.2rem}.top .site-nav{gap:.1rem .65rem}.site-nav>a,.site-nav summary{padding:.4rem .1rem}}
@@ -185,3 +185,134 @@ body{background:#f4f7f9;color:#17324a}
 .map-regions-toggle:hover{border-color:#8ea0b0}
 .map-regions:not(.is-expanded) .map-region-card.is-extra{display:none}
 .map-regions:not(.is-expanded) .map-region-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+
+/* ==========================================================================
+   Hamburger site navigation (all screen widths).
+   War Map does not use this header.
+   ========================================================================== */
+.top > .wrap{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:76px;
+}
+.nav-toggle{
+  flex:0 0 auto;
+  width:44px;
+  height:44px;
+  margin-left:auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after{
+  display:block;
+  width:22px;
+  height:2px;
+  background:#fff;
+  border-radius:1px;
+  position:relative;
+  transition:transform .16s ease, top .16s ease, opacity .16s ease, background-color .16s ease;
+}
+.nav-toggle-icon::before,
+.nav-toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:0;
+}
+.nav-toggle-icon::before{top:-7px}
+.nav-toggle-icon::after{top:7px}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon{background:transparent}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after{top:0;transform:rotate(-45deg)}
+
+.site-nav[hidden]{display:none!important}
+.top .site-nav:not([hidden]){
+  display:block;
+  width:100%;
+  border-top:1px solid #2a4a66;
+}
+.top .site-nav .wrap{
+  display:block;
+  min-height:0;
+  padding-top:.35rem;
+  padding-bottom:1.15rem;
+}
+.top .site-nav > .wrap > a,
+.top .site-nav summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  max-width:22rem;
+  padding:.85rem 0;
+  color:#fff;
+  font-size:1.05rem;
+  font-weight:600;
+  text-decoration:none;
+  text-align:left;
+  cursor:pointer;
+  list-style:none;
+}
+.top .site-nav summary::-webkit-details-marker{display:none}
+.top .site-nav summary::marker{content:""}
+.top .site-nav > .wrap > a:hover,
+.top .site-nav summary:hover,
+.top .site-nav details a:hover{color:#e9c47c;text-decoration:none}
+.top .site-nav details{position:static;width:100%;border:0}
+.top .site-nav details > div{
+  position:static;
+  right:auto;
+  z-index:auto;
+  min-width:0;
+  width:100%;
+  max-width:22rem;
+  padding:0 0 .45rem 1.2rem;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.top .site-nav details a{
+  display:block;
+  padding:.55rem 0;
+  color:#e7eef5;
+  font-size:1rem;
+  font-weight:600;
+  text-decoration:none;
+  text-align:left;
+}
+.top .site-nav summary::after{
+  content:"";
+  width:.5rem;
+  height:.5rem;
+  margin-left:1rem;
+  border-right:2px solid #fff;
+  border-bottom:2px solid #fff;
+  transform:rotate(45deg);
+  flex:0 0 auto;
+  transition:transform .16s ease;
+}
+.top .site-nav details[open] > summary::after{
+  transform:rotate(-135deg);
+  margin-top:.25rem;
+}
+.top .site-nav a[aria-current="page"],
+.top .site-nav details.is-current > summary{
+  color:#e9c47c;
+  font-weight:700;
+}
+@media(max-width:800px){
+  .top > .wrap{flex-direction:row;align-items:center}
+  .top .site-nav > .wrap > a,
+  .top .site-nav summary{padding:.8rem 0}
+}
