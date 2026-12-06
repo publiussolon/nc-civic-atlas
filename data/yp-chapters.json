@@ -186,6 +186,17 @@
     },
     {
       "state": "OH",
+      "name": "Young Patriots of Ohio",
+      "scope": "state",
+      "region": "North",
+      "x_handle": "YPsofOH",
+      "url": "https://x.com/YPsofOH",
+      "status": "active",
+      "verified": "2026-12-05",
+      "note": "Official Ohio chapter account, confirmed by the project owner 2026-12-05."
+    },
+    {
+      "state": "OH",
       "name": "Young Patriots of Cincinnati",
       "scope": "local",
       "city": "Cincinnati",
@@ -196,7 +207,7 @@
       "url": "https://x.com/YPsofCincinnati",
       "status": "active",
       "verified": "2026-12-05",
-      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Ohio has no statewide chapter; the pin is at Cincinnati's published city center."
+      "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05. Pin at Cincinnati's published city center."
     },
     {
       "state": "SD",
