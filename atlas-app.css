@@ -161,6 +161,17 @@ body{background:#f4f7f9;color:#17324a}
 .map-national strong{font-family:Georgia,serif;font-size:1.2rem;color:#102a43}
 .map-national .map-national-handle{font-weight:700;color:#155578}
 .map-national:hover .map-national-handle{text-decoration:underline}
+.map-national-site{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;margin:-.35rem 0 0;max-width:48rem;font-size:1rem;line-height:1.4;color:#35495c}
+.map-national-site[hidden]{display:none}
+.map-national-site-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:#102a43}
+.map-national-site-icon{width:1.15em;height:1.15em;flex:0 0 auto;color:#8a5a1e}
+.map-national-site a{display:inline-flex;align-items:center;gap:.28rem;font-weight:700;color:#155578;text-decoration:none}
+.map-national-site a:hover{text-decoration:underline;color:#102a43}
+.map-national-site-ext{width:.9em;height:.9em;flex:0 0 auto}
+.map-national-site .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:500px){
+  .map-national-site{flex-direction:column;align-items:flex-start;gap:.2rem}
+}
 .map-regions{margin:.9rem 2px .15rem}
 .map-regions[hidden]{display:none}
 .map-regions h3{font-family:Georgia,serif;font-size:1.1rem;margin:0 0 .55rem;color:#102a43}

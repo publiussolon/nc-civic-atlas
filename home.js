@@ -28,6 +28,7 @@
   var cardEl = document.getElementById('chapter-card');
   var mapEl = document.getElementById('chapter-map');
   var nationalEl = document.getElementById('map-national');
+  var nationalSiteEl = document.getElementById('map-national-site');
   var regionalEl = document.getElementById('map-regions');
   var legendChapters = document.getElementById('legend-chapters');
   var legendRegions = document.getElementById('legend-regions');
@@ -38,6 +39,14 @@
     return d.innerHTML;
   }
   function safeUrl(u) { return /^https:\/\//i.test(u || '') ? u : '#'; }
+  function displayHost(u) {
+    try {
+      return new URL(u).hostname.replace(/^www\./, '');
+    } catch (e) {
+      return String(u || '').replace(/^https:\/\//i, '').replace(/\/$/, '');
+    }
+  }
+
   function safeColor(c, fallback) {
     return /^#[0-9A-Fa-f]{3,8}$/.test(c || '') ? c : (fallback || '#d0d7dd');
   }
@@ -433,6 +442,35 @@
     nationalEl.hidden = false;
   }
 
+  function renderNationalSite(nat) {
+    if (!nationalSiteEl) return;
+    var href = nat && nat.website ? safeUrl(nat.website) : '';
+    if (!href || href === '#') {
+      nationalSiteEl.hidden = true;
+      nationalSiteEl.innerHTML = '';
+      return;
+    }
+    var host = displayHost(href);
+    nationalSiteEl.innerHTML =
+      '<span class="map-national-site-label">' +
+        '<svg class="map-national-site-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/>' +
+          '<ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.75"/>' +
+          '<path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.75"/>' +
+        '</svg>' +
+        'National website' +
+      '</span>' +
+      '<a href="' + esc(href) + '" target="_blank" rel="noopener">' +
+        esc(host) +
+        '<svg class="map-national-site-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          '<path d="M14 5h5v5M19 5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+        '<span class="visually-hidden"> (opens in a new tab)</span>' +
+      '</a>';
+    nationalSiteEl.hidden = false;
+  }
+
   function setRegionalHighlight(states) {
     if (!map.getLayer('states-regional-fill')) return;
     if (!states || !states.length) {
@@ -563,6 +601,7 @@
     joinedOverview = decorate(overview, chaptersByState);
 
     renderNational(data.national);
+    renderNationalSite(data.national);
     renderRegional(data.regional);
     renderRegionLegend();
 

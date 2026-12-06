@@ -83,7 +83,10 @@ account.
 ## National and regional fields
 
 `national` and each `regional` entry use `name`, `x_handle`, `url`, `status`,
-and `verified`. Regional entries also have:
+and `verified`. The `national` object may also include `website`, the official
+national organization site (currently https://youngpatriotsofamerica.org/).
+That field is shown as a website link above the national X badge. It is not
+on the chapter sheet, so keep it when syncing handles. Regional entries also have:
 
 - `states`: an array of two-letter postal codes to highlight when that card is
   selected. Keep this empty until the owner provides the list.
