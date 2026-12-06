@@ -76,7 +76,7 @@ no active chapter, so in the default chapter coloring it stays neutral.
 | `verified` | yes | `YYYY-MM-DD` the date you last confirmed the account exists and is active. |
 | `note` | no | Internal note. Not shown on the page. |
 
-A state with only a city chapter (currently Ohio / Cincinnati) is still shaded
+A state with only a city chapter is still shaded
 as having a chapter, in a lighter gold than states that have a statewide
 account.
 
