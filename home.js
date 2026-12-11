@@ -60,19 +60,30 @@
     else if (el) el.textContent = 'See current and past Young Patriots campaigns.';
   }).catch(function () {});
 
-  // ---- 2027 county conventions and precinct elections
+  // ---- 2027 county conventions and precinct elections (compact rows + search)
   (function () {
     var listEl = document.getElementById('conventions-list');
     if (!listEl) return;
     var btnAlpha = document.getElementById('conv-sort-alpha');
     var btnDate = document.getElementById('conv-sort-date');
+    var searchEl = document.getElementById('conv-search');
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll('#conventions .conv-filter button'));
+    var moreWrap = document.getElementById('conventions-more-wrap');
+    var moreBtn = document.getElementById('conventions-more');
+    var countEl = document.getElementById('conventions-count');
     var metaEl = document.getElementById('conventions-meta');
     var windowEl = document.getElementById('conventions-window');
     var noteEl = document.getElementById('conventions-note');
     var titleEl = document.getElementById('conventions-h');
     var kickerEl = document.getElementById('conventions-kicker');
+    var ROW_CAP = 4;
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var data = null;
     var sortMode = 'alpha';
+    var statusFilter = 'all';
+    var query = '';
+    var showAll = false;
+    var openRows = {};
 
     function linkHtml(link) {
       var href = safeUrl(link && link.url);
@@ -85,6 +96,8 @@
       return dates[0] || '9999-99-99';
     }
 
+    function nameOf(c) { return (c.sort_name || c.county || '').toLowerCase(); }
+
     function sorted(counties) {
       var copy = counties.slice();
       copy.sort(function (a, b) {
@@ -92,13 +105,40 @@
           var da = earliest(a), db = earliest(b);
           if (da !== db) return da < db ? -1 : 1;
         }
-        var na = (a.sort_name || a.county || '').toLowerCase();
-        var nb = (b.sort_name || b.county || '').toLowerCase();
+        var na = nameOf(a), nb = nameOf(b);
         if (na < nb) return -1;
         if (na > nb) return 1;
         return 0;
       });
       return copy;
+    }
+
+    function shortDate(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+      if (!m) return '';
+      return MONTHS[parseInt(m[2], 10) - 1] + ' ' + parseInt(m[3], 10);
+    }
+
+    function isPrecinct(ev) { return /precinct/i.test(ev.kind || ''); }
+    function isConvention(ev) { return /convention/i.test(ev.kind || ''); }
+
+    // Compact one-line date summary for the collapsed row.
+    function dateSummary(c) {
+      var evs = c.events || [];
+      var combined = evs.filter(function (e) { return isPrecinct(e) && isConvention(e); });
+      var prec = evs.filter(function (e) { return isPrecinct(e) && !isConvention(e); });
+      var conv = evs.filter(function (e) { return isConvention(e) && !isPrecinct(e); });
+      if (combined.length && !prec.length && !conv.length) {
+        return 'Precinct & Conv.: ' + shortDate(combined[0].date);
+      }
+      if (prec.length && conv.length) {
+        if (prec[0].date && prec[0].date === conv[0].date) return 'Precinct & Conv.: ' + shortDate(prec[0].date);
+        return 'Precinct: ' + shortDate(prec[0].date) + ' · Convention: ' + shortDate(conv[0].date);
+      }
+      if (prec.length) return 'Precinct: ' + shortDate(prec[0].date);
+      if (conv.length) return 'Convention: ' + shortDate(conv[0].date);
+      if (evs.length) return esc(evs[0].kind || '') + ': ' + shortDate(evs[0].date);
+      return '';
     }
 
     function eventHtml(ev) {
@@ -114,29 +154,71 @@
       return html;
     }
 
-    function cardHtml(c) {
+    function rowKey(c) { return c.sort_name || c.county || ''; }
+
+    function rowHtml(c) {
       var reported = c.status === 'reported';
-      var badge = reported ? 'Reported (unverified)' : 'Official';
-      var html = '<article class="conv-card' + (reported ? ' is-reported' : '') + '">';
-      html += '<div class="conv-card-top"><h3>' + esc(c.county || '') + '</h3>';
-      html += '<span class="conv-badge ' + (reported ? 'reported' : 'official') + '">' + badge + '</span></div>';
+      var key = rowKey(c);
+      var html = '<details class="conv-row' + (reported ? ' is-reported' : '') + '" data-county="' + esc(key) + '"' + (openRows[key] ? ' open' : '') + '>';
+      html += '<summary class="conv-summary">';
+      html += '<span class="conv-county">' + esc(c.county || '') + '</span>';
+      html += '<span class="conv-dates">' + esc(dateSummary(c)) + '</span>';
+      html += '<span class="conv-badge ' + (reported ? 'reported' : 'official') + '">' + (reported ? 'Reported' : 'Official') + '</span>';
+      html += '<span class="conv-chevron" aria-hidden="true"></span>';
+      html += '</summary>';
+      html += '<div class="conv-body">';
       html += '<div class="conv-events">' + (c.events || []).map(eventHtml).join('') + '</div>';
       var links = (c.links || []).map(linkHtml).filter(Boolean);
       if (links.length) {
-        var prefix = reported ? 'Check ' : 'Source: ';
-        html += '<p class="conv-source">' + prefix + links.join(' · ');
+        html += '<p class="conv-source">' + (reported ? 'Check: ' : 'Source: ') + links.join(' · ');
         if (c.source_note) html += ' (' + esc(c.source_note) + ')';
         html += '</p>';
       }
-      html += '</article>';
+      html += '</div></details>';
       return html;
+    }
+
+    function matching() {
+      var q = query.trim().toLowerCase();
+      return sorted((data.counties || []).filter(function (c) {
+        if (statusFilter !== 'all' && (c.status === 'reported' ? 'reported' : 'official') !== statusFilter) return false;
+        if (!q) return true;
+        return nameOf(c).indexOf(q) !== -1 || String(c.county || '').toLowerCase().indexOf(q) !== -1;
+      }));
     }
 
     function render() {
       if (!data) return;
-      listEl.innerHTML = sorted(data.counties || []).map(cardHtml).join('');
+      var rows = matching();
+      var searching = query.trim() !== '';
+      var capped = !searching && !showAll && rows.length > ROW_CAP;
+      var visible = capped ? rows.slice(0, ROW_CAP) : rows;
+      if (!rows.length) {
+        var label = query.trim();
+        var msg;
+        if (label) {
+          msg = 'No 2027 date listed for “' + esc(label) + '” yet. County chairs have until March 1, 2027, to issue the official call.';
+        } else {
+          msg = 'No ' + esc(statusFilter) + ' counties are listed yet.';
+        }
+        listEl.innerHTML = '<p class="conv-empty">' + msg + '</p>';
+      } else {
+        listEl.innerHTML = visible.map(rowHtml).join('');
+      }
+      if (moreWrap && moreBtn) {
+        var canToggle = !searching && rows.length > ROW_CAP;
+        moreWrap.hidden = !canToggle;
+        moreBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+        moreBtn.textContent = showAll ? 'Show fewer' : 'Show all ' + rows.length + ' listed counties';
+      }
+      if (countEl) {
+        countEl.textContent = rows.length ? 'Showing ' + visible.length + ' of ' + rows.length + ' listed counties.' : 'No matching counties.';
+      }
       if (btnAlpha) btnAlpha.setAttribute('aria-pressed', sortMode === 'alpha' ? 'true' : 'false');
       if (btnDate) btnDate.setAttribute('aria-pressed', sortMode === 'date' ? 'true' : 'false');
+      filterBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-status') === statusFilter ? 'true' : 'false');
+      });
     }
 
     function fillIntro() {
@@ -158,6 +240,28 @@
 
     if (btnAlpha) btnAlpha.addEventListener('click', function () { sortMode = 'alpha'; render(); });
     if (btnDate) btnDate.addEventListener('click', function () { sortMode = 'date'; render(); });
+    filterBtns.forEach(function (b) {
+      b.addEventListener('click', function () { statusFilter = b.getAttribute('data-status') || 'all'; render(); });
+    });
+    if (searchEl) {
+      searchEl.addEventListener('input', function () { query = searchEl.value || ''; render(); });
+      searchEl.addEventListener('search', function () { query = searchEl.value || ''; render(); });
+    }
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        showAll = !showAll;
+        render();
+        if (!showAll) {
+          var sec = document.getElementById('conventions');
+          if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' });
+        }
+      });
+    }
+    // Remember which rows the visitor opened so re-sorting or filtering keeps them open.
+    listEl.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (d && d.classList && d.classList.contains('conv-row')) openRows[d.getAttribute('data-county')] = d.open;
+    }, true);
 
     fetch('data/nc-conventions-2027.json').then(function (r) {
       if (!r.ok) throw new Error(r.status);
