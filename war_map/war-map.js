@@ -21,7 +21,7 @@ const CHAMBERS = {
 };
 const CHAIR_FILLED = '#d9a826', CHAIR_COUNTY = '#7d6c2c', CHAIR_NONE = '#2e3a4d';
 const CHAIR_YPNC = '#22c55e', CHAIR_YPNC_COUNTY = '#2f7d4f';
-const CHALLENGE_NOTE = 'Filled means someone currently holds this seat. That does not mean you cannot run to challenge for it—every precinct chair is elected at the precinct meeting.';
+const CHALLENGE_NOTE = 'Filled means someone currently holds this seat. That does not mean you cannot run to challenge for it—every precinct chair is elected at the odd-year annual precinct meeting (2027).';
 /* 45-degree diagonal stripe tiles (16 CSS px, drawn at 2x so they stay sharp on Retina/mobile): base seat color + emerald YPNC stripes. */
 const YPNC_PATTERNS = {'ypnc-filled': () => CHAIR_FILLED, 'ypnc-open': () => NONE, 'ypnc-none': () => CHAIR_NONE};
 function stripeImage(base, stripe, pr = 2, tile = 16 * pr, band = 4 * pr) {
@@ -787,7 +787,7 @@ function viewCountyOnMap(name) {
 function convCard(name) {
   if (!conv) return null;
   const c = convFor(name);
-  if (!c) return h('p', {class: 'note cv-none', text: 'No 2027 convention or precinct election date is listed for ' + name + ' County yet. County chairs have until March 1, 2027, to issue the official call.'});
+  if (!c) return h('p', {class: 'note cv-none', text: 'No 2027 convention or precinct election date is listed for ' + name + ' County yet. County chairs have until March 1, 2027, to issue the official county convention call (Feb. 1 for standalone precinct meetings).'});
   return h('section', {class: 'cv-card' + (c.status === 'reported' ? ' is-reported' : ''), 'aria-label': name + ' County 2027 dates'},
     h('div', {class: 'cv-card-h'}, h('h3', {text: '2027 Dates'}), convBadge(c)),
     convBody(c, null),
@@ -806,7 +806,7 @@ function convExplorer() {
     let rows = (conv.counties || []).filter(c => (u.status === 'all' || (c.status === 'reported' ? 'reported' : 'official') === u.status) && (!q || convKey(c).toLowerCase().includes(q) || String(c.county || '').toLowerCase().includes(q)));
     rows = rows.sort((a, b) => (u.sort === 'date' ? convEarliest(a).localeCompare(convEarliest(b)) : 0) || convKey(a).toLowerCase().localeCompare(convKey(b).toLowerCase()));
     const capped = !q && !u.showAll && rows.length > CONV_CAP, shown = capped ? rows.slice(0, CONV_CAP) : rows;
-    if (!rows.length) list.replaceChildren(h('p', {class: 'cv-empty', text: q ? 'No 2027 date listed for “' + u.query.trim() + '” yet. County chairs have until March 1, 2027, to issue the official call.' : 'No ' + u.status + ' counties are listed yet.'}));
+    if (!rows.length) list.replaceChildren(h('p', {class: 'cv-empty', text: q ? 'No 2027 date listed for “' + u.query.trim() + '” yet. County chairs have until March 1, 2027, to issue the official county convention call (Feb. 1 for standalone precinct meetings).' : 'No ' + u.status + ' counties are listed yet.'}));
     else list.replaceChildren(...shown.map(c => {
       const key = convKey(c), reported = c.status === 'reported';
       const d = h('details', {class: 'cv-row' + (reported ? ' is-reported' : ''), 'data-county': key, open: u.open[key] || null},
@@ -1096,7 +1096,7 @@ function chairPrecinctBlock(county, id, name) {
   const statusBlock = !d
     ? h('div', {class: 'section'}, h('h3', {text: 'Precinct chair'}),
         h('p', {class: 'chair-status unpublished'}, h('i'), 'Status not published by county party'),
-        h('p', {class: 'note', text: 'This county party has not published an official precinct chair list online yet. Call the county party to confirm whether this seat is open or filled—either way, every precinct chair is elected at the precinct meeting.'}))
+        h('p', {class: 'note', text: 'This county party has not published an official precinct chair list online yet. Call the county party to confirm whether this seat is open or filled—either way, every precinct chair is elected at the odd-year annual precinct meeting (2027).'}))
     : h('div', {class: 'section'}, h('h3', {text: 'Precinct chair'}),
         h('p', {class: 'chair-status ' + (st || '')}, h('i'), st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : 'Not listed'),
         h('p', {class: 'note', text: st === 'filled' ? 'Listed as filled on the ' + county + ' County Republican Party website.' : st === 'open' ? 'Listed as open (no chair named) on the ' + county + ' County Republican Party website.' : 'This precinct does not appear on the county party’s list.'}),
