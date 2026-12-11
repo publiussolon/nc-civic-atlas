@@ -135,6 +135,14 @@
       "status": "official",
       "events": [
         {
+          "kind": "Regional Precinct Meetings",
+          "date": "2027-02",
+          "date_label": "February 2027",
+          "time": "Exact dates/times TBD",
+          "location": "Countywide.",
+          "detail": "Listed on Wake GOP Upcoming Events (“Annual Regional Precinct Meetings – Countywide”). RSVP at wakegop.org."
+        },
+        {
           "kind": "County Convention",
           "date": "2027-03-30",
           "date_label": "Tuesday, March 30, 2027",
