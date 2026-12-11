@@ -11,3 +11,19 @@ Do not infer vacancies from unofficial lists or from election results that do no
 Compiled county by county from each county party's own published leadership page, recording only **filled** or **open** per precinct (chair names are not republished). The Precinct Chairs layer shades filled precincts and leaves open precincts gray; counties not in this file stay "Not compiled" and no counts are estimated.
 
 - **Surry** (retrieved 2026-12-11): <https://surry.nc.gop/county_leadership>. 18 of 23 precincts filled; open: Marsh, Mt Airy 5, Mt Airy 8, Siloam, North Westfield. The page lists "Elkin Combined", matched to Surry's single Elkin precinct (30). The page carries no posting date.
+
+## YPNC confirmed candidates (`ypnc_candidates` in `chairs.json`)
+
+Precinct seats where a person has contacted Young Patriots NC (YPNC) and confirmed they are running for the seat. These precincts are shaded emerald green on the Precinct Chairs layer, get a **YPNC Candidate** badge in the county list, and show a **YPNC Confirmed Candidate** card with a "Connect to support" button. Every other precinct shows a "Run for this precinct" card instead.
+
+The object is keyed by county name, then by precinct id (the same id used in `counties.<County>.precincts`, for example `"11"`). Add an entry only after the candidate has confirmed with YPNC. Do not add names, phone numbers, emails, or addresses; `note` is optional public text.
+
+```json
+"ypnc_candidates": {
+  "Surry": {
+    "11": { "status": "confirmed", "note": "Optional public note" }
+  }
+}
+```
+
+It ships empty (`{}`). A county with at least one entry is tinted green on the statewide Precinct Chairs view even if its chair list is not compiled yet. A seat can be both "Filled" on the county website and have a YPNC candidate (a challenger); the panel keeps showing the listed chair status.

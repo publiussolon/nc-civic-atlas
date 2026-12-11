@@ -1,6 +1,7 @@
 {
  "status": "partial",
  "note": "Precinct chair status compiled county by county from each county party's own published leadership page. Only filled or open status is recorded; chair names are not republished here. Counties not listed are not compiled, and no counts are estimated.",
+ "ypnc_candidates": {},
  "counties": {
   "Surry": {
    "source_label": "Surry County Republican Party: County Leadership",

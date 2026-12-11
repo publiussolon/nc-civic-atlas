@@ -177,6 +177,26 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 .chair-status i { width: 14px; height: 14px; border-radius: 3px; background: #4b5568; display: inline-block; }
 .chair-status.filled i { background: #d9a826; }
 .rows .num.chair-filled { color: #e8c35a; } .rows .num.chair-open { color: #9aa7bb; }
+.legend .ypnc-swatches { display: inline-flex; align-items: center; gap: 3px; }
+.legend i.ypnc-solid { background: #22c55e; }
+.legend i.ypnc-stripe-filled { background: repeating-linear-gradient(-45deg, #22c55e 0 2.5px, #d9a826 2.5px 5px); }
+.legend i.ypnc-stripe-open { background: repeating-linear-gradient(-45deg, #22c55e 0 2.5px, #4b5568 2.5px 5px); }
+.chair-challenge { margin: 8px 0; padding-left: 9px; border-left: 2px solid #d9a826; color: #d6deea; }
+.ypnc-badge { display: inline-block; margin-left: 8px; vertical-align: 2px; border-radius: 999px; padding: 1px 8px; font: 800 .62rem var(--sans, inherit); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; background: #22c55e; color: #052e16; }
+.ypnc-cta { margin: 14px 0; padding: 14px 14px 16px; border: 1px solid #3a4c6a; border-radius: 12px; background: #0c1a2a; }
+.ypnc-cta h3 { margin: 0 0 6px; }
+.ypnc-cta.ypnc-on { border-color: #22c55e; background: linear-gradient(180deg, #0f2a1d, #0c1a2a); box-shadow: 0 0 0 1px #22c55e33; }
+.ypnc-flag { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 1.3rem var(--serif); color: #4ade80; }
+.ypnc-flag i { width: 14px; height: 14px; border-radius: 3px; background: #22c55e; display: inline-block; }
+.ypnc-copy, .ypnc-note { margin: 0 0 10px; font-size: .88rem; line-height: 1.45; color: #d6deea; }
+.ypnc-note { color: #b7e8c8; font-style: italic; }
+.ypnc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ypnc-cta .ypnc-btn { background: #16a34a; color: #fff; }
+.ypnc-cta:not(.ypnc-on) .ypnc-btn { background: var(--accent); }
+.ypnc-cta .ypnc-btn:hover, .ypnc-cta .ypnc-btn:focus-visible { filter: brightness(1.12); }
+.ypnc-dm { color: var(--accent-soft); font-size: .84rem; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.chair-status.ypnc i { background: #22c55e; }
+.ypnc-home-note { margin-top: 12px; }
 
 /* 2027 conventions and precinct elections (Precinct Chairs layer) */
 :root { --cv-bg: #0c1a2a; --cv-raise: #13263c; --cv-gold: #d9a826; --cv-amber: #f2c46d; }
