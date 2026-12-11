@@ -38,7 +38,7 @@ function stripeImage(base, stripe, pr = 2, tile = 16 * pr, band = 4 * pr) {
 function ensureYpncPatterns() {
   for (const [id, base] of Object.entries(YPNC_PATTERNS)) if (map && !map.hasImage(id)) map.addImage(id, stripeImage(base(), CHAIR_YPNC), {pixelRatio: 2});
 }
-const ypncPattern = f => { const st = chairStatus(f.properties.county, f.properties.id); return st === 'filled' ? 'ypnc-filled' : st === 'open' ? 'ypnc-open' : chairData(f.properties.county) ? 'ypnc-open' : 'ypnc-none'; };
+const ypncPattern = f => { const st = chairStatus(f.properties.county, f.properties.id); return st === 'filled' ? 'ypnc-filled' : 'ypnc-open'; };
 const YPNC_EMAIL = 'youngpatriotsNC@gmail.com', YPNC_X = 'https://x.com/YPsofNCarolina';
 const COUNTY_LAYERS = ['results', 'demographics', 'r2024', 'population', 'government', 'chairs'];
 
@@ -418,7 +418,7 @@ function paintCounties() {
   map.getSource('counties')?.setData({type: 'FeatureCollection', features: counties});
 }
 function precinctFill(f) {
-  if (state.layer === 'chairs') { const st = chairStatus(f.properties.county, f.properties.id); return st === 'filled' ? CHAIR_FILLED : st === 'open' || chairData(f.properties.county) ? NONE : CHAIR_NONE; }
+  if (state.layer === 'chairs') { const st = chairStatus(f.properties.county, f.properties.id); return st === 'filled' ? CHAIR_FILLED : NONE; }
   if (state.layer === 'demographics') return measureColor(measureValue(f._d, state.measure), state.measure, 'precinct');
   const [ck, votes] = precinctVotes(f, state.contest);
   return leanColor(ck ? leanOf(ck, votes) : null);
@@ -433,7 +433,6 @@ function paintPrecincts() {
     let feats = [];
     if (mode.precincts === '26') {
       for (const [name, c] of loaded26) {
-        if (state.layer === 'chairs' && !chairActive(name)) continue;
         const partial = state.layer === 'results' && c.share != null && c.share < .9;
         for (const f of c.features) {
           f.properties.fill = precinctFill(f);
@@ -486,11 +485,10 @@ function loadVisible() {
     const b = map.getBounds(), view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
     for (const f of counties) {
       const x = f.bbox;
-      if (state.layer === 'chairs' && !chairActive(f.properties.county)) continue;
       if (x[0] <= view[2] && x[2] >= view[0] && x[1] <= view[3] && x[3] >= view[1]) loader(f.properties.county).catch(() => {});
     }
   }
-  if (state.county && (state.layer !== 'chairs' || chairActive(state.county))) loader(state.county).catch(() => {});
+  if (state.county) loader(state.county).catch(() => {});
 }
 
 /* hover + popup */
@@ -517,7 +515,7 @@ function hoverText(f) {
   const p = f.properties, src = f.layer.id;
   if (src === 'precincts-fill') {
     if (state.layer === 'r2024') { const m = p.total ? (p.trump - p.harris) / p.total : null; return [p.county + ' · Precinct ' + p.name, m == null ? 'No votes' : (m > 0 ? 'Trump +' : 'Harris +') + (100 * Math.abs(m)).toFixed(1) + ' (2024)']; }
-    if (state.layer === 'chairs') { const st = chairStatus(p.county, p.id), y = ypncOf(p.county, p.id), t = st === 'filled' ? 'Precinct chair: filled' : st === 'open' ? 'Precinct chair: open' : 'Not compiled'; return [p.county + ' · ' + p.name, y ? 'YPNC confirmed candidate · ' + t : t]; }
+    if (state.layer === 'chairs') { const st = chairStatus(p.county, p.id), y = ypncOf(p.county, p.id), t = st === 'filled' ? 'Precinct chair: filled' : st === 'open' ? 'Precinct chair: open' : chairData(p.county) ? 'Not listed' : 'Status not published by county party'; return [p.county + ' · ' + p.name, y ? 'YPNC confirmed candidate · ' + t : t]; }
     const full = loaded26.get(p.county)?.byId.get(p.id);
     if (!full) return [p.county + ' · ' + p.name, ''];
     if (state.layer === 'demographics') return [p.county + ' · ' + p.name, MEASURES[state.measure].label + ': ' + measureText(measureValue(full._d, state.measure), state.measure)];
@@ -846,7 +844,7 @@ function renderChairsHome() {
     conv.window_note ? h('p', {class: 'cv-window'}, conv.window_note, win ? [' Source: ', h('a', {href: win, target: '_blank', rel: 'noopener', text: conv.window_source_label || 'Plan of Organization'}), '.'] : null) : null,
     convExplorer(),
     done.length ? h('div', {class: 'section cv-compiled'}, h('h3', {text: 'Compiled precinct maps'}),
-      h('p', {class: 'note', text: 'Gold precincts have a chair listed on the county party’s website; gray precincts are listed as open. Diagonal green stripes mark a YPNC confirmed candidate. Other counties are not compiled yet.'}),
+      h('p', {class: 'note', text: 'Gold precincts have a chair listed on the county party’s website; gray precincts are listed as open. Diagonal green stripes mark a YPNC confirmed candidate. Other counties are not compiled yet; their precincts are shown in gray so you can still pick one and reach out to run.'}),
       h('p', {class: 'note chair-challenge', text: CHALLENGE_NOTE}),
       done.map(n => { const c = chairCounts(n); return h('button', {type: 'button', class: 'cv-compiled-btn', onclick: () => selectCounty(n)}, h('span', {text: n + ' County · ' + c.filled + ' of ' + c.total + ' filled'}), h('span', {'aria-hidden': 'true', text: '→'})); })) : null,
     yc.length ? h('div', {class: 'section cv-compiled'}, h('h3', {text: 'YPNC confirmed candidates'}),
@@ -994,8 +992,15 @@ async function selectCounty(name, {fly = true} = {}) {
   if (state.layer === 'chairs') {
     const dates = convCard(name);
     if (!chairActive(name)) {
-      setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back}), dates,
-        h('div', {class: 'section'}, h('h3', {text: 'Precinct chairs'}), h('p', {class: 'note', text: 'Not compiled yet. No precinct chair counts are estimated for this county.'})), profile);
+      setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
+      const c = await county26(name);
+      if (token !== renderToken) return;
+      const items = c.features.map(fe => ({title: fe.properties.name + ' (' + fe.properties.id + ')', num: 'Not listed', cls: 'chair-open', onclick: () => selectPrecinct(name, fe.properties.id)}));
+      setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back,
+          lede: 'Official precinct chair roster not published on the county party website yet. Precincts are shown in the open style—select any precinct below to connect with YPNC and look into running.'}),
+        dates, profile,
+        h('div', {class: 'section'}, h('h3', {}, 'Precincts', h('small', {text: String(c.features.length)})),
+          ...controls([['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)]], items)));
       return;
     }
     setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
@@ -1068,7 +1073,7 @@ async function selectPrecinct(county, id, {fly = true} = {}) {
 
 function ypncCta(county, id, name, st, y) {
   const label = county + ' Precinct ' + id + ' (' + name + ')';
-  const statusText = st === 'filled' ? 'Listed as Filled' : st === 'open' ? 'Listed as Open' : 'Not compiled';
+  const statusText = st === 'filled' ? 'Listed as Filled' : st === 'open' ? 'Listed as Open' : chairData(county) ? 'Not listed' : 'Status not published by county party';
   const mail = (subject, lines) => 'mailto:' + YPNC_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
   const dm = h('a', {class: 'ypnc-dm', href: YPNC_X, target: '_blank', rel: 'noopener', text: 'DM @YPsofNCarolina on X'});
   if (y) {
@@ -1089,7 +1094,9 @@ function chairPrecinctBlock(county, id, name) {
   const st = chairStatus(county, id), d = chairData(county), y = ypncOf(county, id);
   const cta = ypncCta(county, id, name, st, y);
   const statusBlock = !d
-    ? h('p', {class: 'note', text: 'Precinct chairs are not compiled for this county.'})
+    ? h('div', {class: 'section'}, h('h3', {text: 'Precinct chair'}),
+        h('p', {class: 'chair-status unpublished'}, h('i'), 'Status not published by county party'),
+        h('p', {class: 'note', text: 'This county party has not published an official precinct chair list online yet. Call the county party to confirm whether this seat is open or filled—either way, every precinct chair is elected at the precinct meeting.'}))
     : h('div', {class: 'section'}, h('h3', {text: 'Precinct chair'}),
         h('p', {class: 'chair-status ' + (st || '')}, h('i'), st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : 'Not listed'),
         h('p', {class: 'note', text: st === 'filled' ? 'Listed as filled on the ' + county + ' County Republican Party website.' : st === 'open' ? 'Listed as open (no chair named) on the ' + county + ' County Republican Party website.' : 'This precinct does not appear on the county party’s list.'}),
