@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/nc-badge.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="atlas-navigation.css">
-  <link rel="stylesheet" href="atlas-app.css?v=20261205-web">
+  <link rel="stylesheet" href="atlas-app.css?v=20261211-conv">
   <script src="site-config.js"></script>
   <script>
     /* Old links pointed at the County Atlas on this page. Send them to its new home. */
@@ -93,7 +93,28 @@
       </div>
     </section>
 
-    <!-- 2. MISSION -->
+    <!-- 2. 2027 CONVENTIONS -->
+    <section class="hp-section alt" id="conventions" aria-labelledby="conventions-h">
+      <div class="wrap">
+        <div class="conv-head">
+          <div>
+            <p class="kicker" id="conventions-kicker">2027 calendar</p>
+            <h2 id="conventions-h">2027 County Conventions &amp; Precinct Elections</h2>
+          </div>
+          <div class="conv-sort" role="group" aria-label="Sort counties">
+            <span class="conv-sort-label" id="conv-sort-label">Sort</span>
+            <button type="button" id="conv-sort-alpha" aria-pressed="true" aria-labelledby="conv-sort-label conv-sort-alpha">A&ndash;Z</button>
+            <button type="button" id="conv-sort-date" aria-pressed="false" aria-labelledby="conv-sort-label conv-sort-date">By date</button>
+          </div>
+        </div>
+        <p class="conv-meta" id="conventions-meta">As of December 11, 2026 · <strong>5 official, 2 reported</strong> · Confirm with your county party</p>
+        <p class="conv-window" id="conventions-window">Plan of Organization window: after February 14 and before April 1, in the county, and at least 10 days before the district convention. The county chair must issue the call by March 1. Source: <a href="https://www.nc.gop/plan_of_organization" rel="noopener" target="_blank">2026 NCGOP Plan, Section 8-101</a>.</p>
+        <div class="conv-grid" id="conventions-list" aria-live="polite"></div>
+        <p class="fineprint" id="conventions-note">Macon (“March 6” with no year) and Chatham (Dec. 2026 newsletter lists “March 13 (tentatively)” in Pittsboro, no year) remain unconfirmed. No 2027 district or state convention dates have been announced. The other 91 counties are not yet announced. County chairs have until March 1, 2027, to issue the official call. Confirm dates, times, and locations with your county party before traveling.</p>
+      </div>
+    </section>
+
+    <!-- 3. MISSION -->
     <section class="hp-section" id="mission" aria-labelledby="mission-h">
       <div class="wrap">
         <p class="kicker">Our mission</p>
@@ -289,6 +310,6 @@
   </footer>
   <script src="site-chrome.js?v=20261205-nav"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="home.js?v=20261205-web"></script>
+  <script src="home.js?v=20261211-conv"></script>
 </body>
 </html>

@@ -1,0 +1,200 @@
+{
+  "_comment": "2027 county conventions and precinct elections shown on the home page, between the hero and Our Mission. Only list dates a source has stated. Do not invent dates, times, or locations.",
+  "as_of": "2026-12-11",
+  "as_of_label": "December 11, 2026",
+  "title": "2027 County Conventions & Precinct Elections",
+  "kicker": "2027 calendar",
+  "summary": "5 official, 2 reported",
+  "summary_note": "Confirm with your county party",
+  "window_note": "Plan of Organization window: after February 14 and before April 1, in the county, and at least 10 days before the district convention. The county chair must issue the call by March 1.",
+  "window_source_label": "2026 NCGOP Plan, Section 8-101",
+  "window_source_url": "https://www.nc.gop/plan_of_organization",
+  "default_sort": "alpha",
+  "counties": [
+    {
+      "county": "Surry County",
+      "sort_name": "Surry",
+      "status": "official",
+      "events": [
+        {
+          "kind": "Precinct Elections",
+          "date": "2027-02-13",
+          "date_label": "Saturday, February 13, 2027",
+          "time": "7:00–9:00 p.m.",
+          "location": "Surry County Government Services Center, 915 E. Atkins St., Dobson, NC 27017.",
+          "detail": "Meeting for all precincts to elect precinct officers and delegates for county, district, and state conventions.",
+          "links": [
+            {
+              "label": "Precinct elections listing",
+              "url": "https://surry.nc.gop/surry_county_gop_2027_precinct_elections_13_feb_2027"
+            }
+          ]
+        },
+        {
+          "kind": "County Convention",
+          "date": "2027-03-13",
+          "date_label": "Saturday, March 13, 2027",
+          "time": "Registration 7:15–8:15 a.m.; doors close 8:30 a.m.",
+          "location": "Surry County Government Services Center, 915 E. Atkins St., Dobson, NC 27017.",
+          "detail": "Credentialing required for officer elections and district/state convention delegates.",
+          "links": [
+            {
+              "label": "County convention listing",
+              "url": "https://surry.nc.gop/2027_surry_county_republican_party_convention"
+            }
+          ]
+        }
+      ],
+      "source_label": "surry.nc.gop",
+      "links": [
+        {
+          "label": "surry.nc.gop",
+          "url": "https://surry.nc.gop/"
+        }
+      ]
+    },
+    {
+      "county": "Orange County",
+      "sort_name": "Orange",
+      "status": "official",
+      "events": [
+        {
+          "kind": "Precinct Meetings",
+          "date": "2027-03-20",
+          "date_label": "Saturday, March 20, 2027",
+          "time": "Begins 9:30 a.m. (same day)",
+          "location": "",
+          "detail": ""
+        },
+        {
+          "kind": "County Convention",
+          "date": "2027-03-20",
+          "date_label": "Saturday, March 20, 2027",
+          "time": "Check-in opens 9:00 a.m.; convention begins 10:00 a.m. (9:00 a.m.–12:00 p.m.)",
+          "location": "Whitted Human Services Center, 300 W. Tryon St., Room 230, Hillsborough, NC 27278.",
+          "detail": ""
+        }
+      ],
+      "source_label": "orange.nc.gop/monthly_newsletters (Dec. 2026 newsletter)",
+      "links": [
+        {
+          "label": "orange.nc.gop/monthly_newsletters",
+          "url": "https://orange.nc.gop/monthly_newsletters"
+        }
+      ],
+      "source_note": "Dec. 2026 newsletter"
+    },
+    {
+      "county": "Pender County",
+      "sort_name": "Pender",
+      "status": "official",
+      "events": [
+        {
+          "kind": "County Convention",
+          "date": "2027-03-20",
+          "date_label": "Saturday, March 20, 2027",
+          "time": "Time not stated",
+          "location": "Pender County Annex Building, Hampstead.",
+          "detail": ""
+        }
+      ],
+      "source_label": "pender.nc.gop/pender_county_gop_newsletters (Dec. 2026 newsletter)",
+      "links": [
+        {
+          "label": "pender.nc.gop/pender_county_gop_newsletters",
+          "url": "https://pender.nc.gop/pender_county_gop_newsletters"
+        }
+      ],
+      "source_note": "Dec. 2026 newsletter"
+    },
+    {
+      "county": "Union County",
+      "sort_name": "Union",
+      "status": "official",
+      "events": [
+        {
+          "kind": "County Convention",
+          "date": "2027-03-20",
+          "date_label": "Saturday, March 20, 2027",
+          "time": "9:00 a.m.–12:00 p.m.",
+          "location": "Location not listed on party event page.",
+          "detail": "Register as a delegate by Feb. 11 to vote. RSVP at uniongop.com (opens union.nc.gop)."
+        }
+      ],
+      "source_label": "union.nc.gop/2027_county_convention",
+      "links": [
+        {
+          "label": "union.nc.gop/2027_county_convention",
+          "url": "https://union.nc.gop/2027_county_convention"
+        }
+      ]
+    },
+    {
+      "county": "Wake County",
+      "sort_name": "Wake",
+      "status": "official",
+      "events": [
+        {
+          "kind": "County Convention",
+          "date": "2027-03-30",
+          "date_label": "Tuesday, March 30, 2027",
+          "time": "7:00 p.m.",
+          "location": "Expo Center, Raleigh.",
+          "detail": "Confirmed by Wake GOP homepage “Save the Date” and “Upcoming Events”."
+        }
+      ],
+      "source_label": "wakegop.org",
+      "links": [
+        {
+          "label": "wakegop.org",
+          "url": "https://www.wakegop.org/"
+        }
+      ]
+    },
+    {
+      "county": "Onslow County",
+      "sort_name": "Onslow",
+      "status": "reported",
+      "events": [
+        {
+          "kind": "County Convention",
+          "date": "2027-03-06",
+          "date_label": "Saturday, March 6, 2027",
+          "time": "12:00 p.m. ET on listing (unverified)",
+          "location": "Jacksonville High School, Jacksonville, NC (street address not stated).",
+          "detail": "Third-party event listing hosted by “Sneads Ferry Precinct of the Onslow County GOP” (officer-election year, open to registered Republicans). Not posted on onslow.nc.gop (checked Dec. 11, 2026)."
+        }
+      ],
+      "source_label": "County party site, for confirmation",
+      "links": [
+        {
+          "label": "onslow.nc.gop",
+          "url": "https://onslow.nc.gop/"
+        }
+      ]
+    },
+    {
+      "county": "Durham County",
+      "sort_name": "Durham",
+      "status": "reported",
+      "events": [
+        {
+          "kind": "Precinct Meetings & County Convention",
+          "date": "2027-03-20",
+          "date_label": "Saturday, March 20, 2027",
+          "time": "Time TBD",
+          "location": "Location TBD.",
+          "detail": "Reported in a Nov. 2026 comment on the Union GOP Facebook “Save the Dates” post. Not posted on durham.nc.gop."
+        }
+      ],
+      "source_label": "County party site, for confirmation",
+      "links": [
+        {
+          "label": "durham.nc.gop",
+          "url": "https://durham.nc.gop/"
+        }
+      ]
+    }
+  ],
+  "footer_note": "Macon (“March 6” with no year) and Chatham (Dec. 2026 newsletter lists “March 13 (tentatively)” in Pittsboro, no year) remain unconfirmed. No 2027 district or state convention dates have been announced. The other 91 counties are not yet announced. County chairs have until March 1, 2027, to issue the official call. Confirm dates, times, and locations with your county party before traveling."
+}

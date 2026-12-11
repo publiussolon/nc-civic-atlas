@@ -60,6 +60,117 @@
     else if (el) el.textContent = 'See current and past Young Patriots campaigns.';
   }).catch(function () {});
 
+  // ---- 2027 county conventions and precinct elections
+  (function () {
+    var listEl = document.getElementById('conventions-list');
+    if (!listEl) return;
+    var btnAlpha = document.getElementById('conv-sort-alpha');
+    var btnDate = document.getElementById('conv-sort-date');
+    var metaEl = document.getElementById('conventions-meta');
+    var windowEl = document.getElementById('conventions-window');
+    var noteEl = document.getElementById('conventions-note');
+    var titleEl = document.getElementById('conventions-h');
+    var kickerEl = document.getElementById('conventions-kicker');
+    var data = null;
+    var sortMode = 'alpha';
+
+    function linkHtml(link) {
+      var href = safeUrl(link && link.url);
+      if (!href || href === '#') return '';
+      return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(link.label || href) + '</a>';
+    }
+
+    function earliest(c) {
+      var dates = (c.events || []).map(function (e) { return e.date || ''; }).filter(Boolean).sort();
+      return dates[0] || '9999-99-99';
+    }
+
+    function sorted(counties) {
+      var copy = counties.slice();
+      copy.sort(function (a, b) {
+        if (sortMode === 'date') {
+          var da = earliest(a), db = earliest(b);
+          if (da !== db) return da < db ? -1 : 1;
+        }
+        var na = (a.sort_name || a.county || '').toLowerCase();
+        var nb = (b.sort_name || b.county || '').toLowerCase();
+        if (na < nb) return -1;
+        if (na > nb) return 1;
+        return 0;
+      });
+      return copy;
+    }
+
+    function eventHtml(ev) {
+      var html = '<div class="conv-event">';
+      html += '<p class="conv-kind">' + esc(ev.kind || '') + '</p>';
+      if (ev.date_label) html += '<p class="conv-when">' + esc(ev.date_label) + '</p>';
+      if (ev.time) html += '<p class="conv-time">' + esc(ev.time) + '</p>';
+      if (ev.location) html += '<p class="conv-place">' + esc(ev.location) + '</p>';
+      if (ev.detail) html += '<p class="conv-detail">' + esc(ev.detail) + '</p>';
+      var links = (ev.links || []).map(linkHtml).filter(Boolean);
+      if (links.length) html += '<p class="conv-event-links">' + links.join(' · ') + '</p>';
+      html += '</div>';
+      return html;
+    }
+
+    function cardHtml(c) {
+      var reported = c.status === 'reported';
+      var badge = reported ? 'Reported (unverified)' : 'Official';
+      var html = '<article class="conv-card' + (reported ? ' is-reported' : '') + '">';
+      html += '<div class="conv-card-top"><h3>' + esc(c.county || '') + '</h3>';
+      html += '<span class="conv-badge ' + (reported ? 'reported' : 'official') + '">' + badge + '</span></div>';
+      html += '<div class="conv-events">' + (c.events || []).map(eventHtml).join('') + '</div>';
+      var links = (c.links || []).map(linkHtml).filter(Boolean);
+      if (links.length) {
+        var prefix = reported ? 'Check ' : 'Source: ';
+        html += '<p class="conv-source">' + prefix + links.join(' · ');
+        if (c.source_note) html += ' (' + esc(c.source_note) + ')';
+        html += '</p>';
+      }
+      html += '</article>';
+      return html;
+    }
+
+    function render() {
+      if (!data) return;
+      listEl.innerHTML = sorted(data.counties || []).map(cardHtml).join('');
+      if (btnAlpha) btnAlpha.setAttribute('aria-pressed', sortMode === 'alpha' ? 'true' : 'false');
+      if (btnDate) btnDate.setAttribute('aria-pressed', sortMode === 'date' ? 'true' : 'false');
+    }
+
+    function fillIntro() {
+      if (kickerEl && data.kicker) kickerEl.textContent = data.kicker;
+      if (titleEl && data.title) titleEl.textContent = data.title;
+      if (metaEl) {
+        metaEl.innerHTML = 'As of ' + esc(data.as_of_label || '') + ' · <strong>' + esc(data.summary || '') + '</strong> · ' + esc(data.summary_note || '');
+      }
+      if (windowEl) {
+        var src = '';
+        if (data.window_source_url && data.window_source_label) {
+          src = ' Source: <a href="' + esc(safeUrl(data.window_source_url)) + '" target="_blank" rel="noopener">' + esc(data.window_source_label) + '</a>.';
+        }
+        windowEl.innerHTML = esc(data.window_note || '') + src;
+      }
+      if (noteEl && data.footer_note) noteEl.textContent = data.footer_note;
+      if (data.default_sort === 'date') sortMode = 'date';
+    }
+
+    if (btnAlpha) btnAlpha.addEventListener('click', function () { sortMode = 'alpha'; render(); });
+    if (btnDate) btnDate.addEventListener('click', function () { sortMode = 'date'; render(); });
+
+    fetch('data/nc-conventions-2027.json').then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      data = d;
+      fillIntro();
+      render();
+    }).catch(function () {
+      listEl.innerHTML = '<p class="fineprint">The 2027 county list could not be loaded. Confirm dates with your county party.</p>';
+    });
+  })();
+
   if (typeof maplibregl === 'undefined') {
     if (statusEl) statusEl.textContent = 'The map could not load. Check your connection and refresh.';
     return;
