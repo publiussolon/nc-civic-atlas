@@ -113,6 +113,14 @@
       "status": "official",
       "events": [
         {
+          "kind": "Annual Precinct Meeting",
+          "date": "2027-02-11",
+          "date_label": "Thursday, February 11, 2027",
+          "time": "Time not listed on Save the Dates graphic",
+          "location": "Location TBD.",
+          "detail": "Open to all registered Republicans. Announced on Union County NC Republicans Save the Dates; RSVP at uniongop.com."
+        },
+        {
           "kind": "County Convention",
           "date": "2027-03-20",
           "date_label": "Saturday, March 20, 2027",
