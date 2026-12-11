@@ -19,6 +19,7 @@ const CHAMBERS = {
   senate: {label: 'NC Senate', noun: 'Senate District', seats: 50, prefix: 'senate'},
   congress: {label: 'U.S. House', noun: 'Congressional District', seats: 14, prefix: 'congress'}
 };
+const CHAIR_FILLED = '#d9a826', CHAIR_COUNTY = '#7d6c2c', CHAIR_NONE = '#2e3a4d';
 const COUNTY_LAYERS = ['results', 'demographics', 'r2024', 'population', 'government', 'chairs'];
 
 const $ = id => document.getElementById(id);
@@ -123,6 +124,10 @@ function pathToGeometry(d) {
 
 /* ---------- Data ---------- */
 let manifest = {}, contests = null, demo = null, meta = {}, committee = {total: {}, counties: {}};
+let chairs = {counties: {}};
+const chairData = name => chairs.counties?.[name] || null;
+const chairStatus = (name, id) => chairData(name)?.precincts?.[id] || null;
+const chairCounts = name => { const v = Object.values(chairData(name)?.precincts || {}); return {filled: v.filter(x => x === 'filled').length, total: v.length}; };
 let counties = [], countyByName = new Map();
 const state = {layer: 'results', contest: 'uss', measure: 'party_adv', county: null, precinct: null, district: null, sort: 'default', filter: ''};
 let map, popup, marker, hovered = null, renderToken = 0;
@@ -362,7 +367,7 @@ function layerMode() {
   const l = state.layer;
   if (CHAMBERS[l]) return {districts: l, precincts: false, counties: false};
   if (l === 'results' && isDistrictContest(state.contest)) return {districts: state.contest, precincts: '26', counties: false};
-  if (l === 'results' || l === 'demographics') return {districts: null, precincts: '26', counties: true};
+  if (l === 'results' || l === 'demographics' || l === 'chairs') return {districts: null, precincts: '26', counties: true};
   if (l === 'r2024') return {districts: null, precincts: '24', counties: true};
   return {districts: null, precincts: false, counties: true};
 }
@@ -376,7 +381,7 @@ function countyFill(p) {
   if (l === 'r2024') { const m = p.total ? (p.trump - p.harris) / p.total : null; return leanColor(m == null ? null : {m, kind: 'rd'}); }
   if (l === 'population') return POP_SHADES[POP_STEPS.filter(n => (p.population || 0) >= n).length];
   if (l === 'government') return PARTY_FILL[p.party_control] || '#455467';
-  if (l === 'chairs') return '#455467';
+  if (l === 'chairs') return chairData(name) ? CHAIR_COUNTY : CHAIR_NONE;
   return NONE;
 }
 function paintCounties() {
@@ -384,6 +389,7 @@ function paintCounties() {
   map.getSource('counties')?.setData({type: 'FeatureCollection', features: counties});
 }
 function precinctFill(f) {
+  if (state.layer === 'chairs') return chairStatus(f.properties.county, f.properties.id) === 'filled' ? CHAIR_FILLED : NONE;
   if (state.layer === 'demographics') return measureColor(measureValue(f._d, state.measure), state.measure, 'precinct');
   const [ck, votes] = precinctVotes(f, state.contest);
   return leanColor(ck ? leanOf(ck, votes) : null);
@@ -398,6 +404,7 @@ function paintPrecincts() {
     let feats = [];
     if (mode.precincts === '26') {
       for (const [name, c] of loaded26) {
+        if (state.layer === 'chairs' && !chairData(name)) continue;
         const partial = state.layer === 'results' && c.share != null && c.share < .9;
         for (const f of c.features) {
           f.properties.fill = precinctFill(f);
@@ -449,10 +456,11 @@ function loadVisible() {
     const b = map.getBounds(), view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
     for (const f of counties) {
       const x = f.bbox;
+      if (state.layer === 'chairs' && !chairData(f.properties.county)) continue;
       if (x[0] <= view[2] && x[2] >= view[0] && x[1] <= view[3] && x[3] >= view[1]) loader(f.properties.county).catch(() => {});
     }
   }
-  if (state.county) loader(state.county).catch(() => {});
+  if (state.county && (state.layer !== 'chairs' || chairData(state.county))) loader(state.county).catch(() => {});
 }
 
 /* hover + popup */
@@ -479,6 +487,7 @@ function hoverText(f) {
   const p = f.properties, src = f.layer.id;
   if (src === 'precincts-fill') {
     if (state.layer === 'r2024') { const m = p.total ? (p.trump - p.harris) / p.total : null; return [p.county + ' · Precinct ' + p.name, m == null ? 'No votes' : (m > 0 ? 'Trump +' : 'Harris +') + (100 * Math.abs(m)).toFixed(1) + ' (2024)']; }
+    if (state.layer === 'chairs') { const st = chairStatus(p.county, p.id); return [p.county + ' · ' + p.name, st === 'filled' ? 'Precinct chair: filled' : st === 'open' ? 'Precinct chair: open' : 'Not compiled']; }
     const full = loaded26.get(p.county)?.byId.get(p.id);
     if (!full) return [p.county + ' · ' + p.name, ''];
     if (state.layer === 'demographics') return [p.county + ' · ' + p.name, MEASURES[state.measure].label + ': ' + measureText(measureValue(full._d, state.measure), state.measure)];
@@ -494,7 +503,8 @@ function hoverText(f) {
   if (state.layer === 'demographics') return [name + ' County', MEASURES[state.measure].label + ': ' + measureText(measureValue(demoLevel('county', name), state.measure), state.measure)];
   if (state.layer === 'r2024') { const m = (p.trump - p.harris) / p.total; return [name + ' County', (m > 0 ? 'Trump +' : 'Harris +') + (100 * Math.abs(m)).toFixed(1) + ' (2024)']; }
   if (state.layer === 'population') return [name + ' County', fmt(p.population) + ' residents'];
-  return [name + ' County', state.layer === 'government' ? 'Governing majority: unverified' : 'Committee seats: not compiled'];
+  if (state.layer === 'chairs' && chairData(name)) { const n = chairCounts(name); return [name + ' County', 'Precinct chairs: ' + n.filled + ' of ' + n.total + ' filled'] }
+  return [name + ' County', state.layer === 'government' ? 'Governing majority: unverified' : 'Precinct chairs: not compiled'];
 }
 function onMove(e) {
   const f = pickFeature(e.point);
@@ -615,6 +625,8 @@ function legend() {
     el.replaceChildren(h('b', {text: '2024 President (historical, 2024 precinct lines)'}), h('span', {class: 'sw'}, h('span', {class: 'ramp'}, [...D].reverse().map(c => h('i', {style: 'background:' + c}))), 'Harris'), h('span', {class: 'sw'}, h('span', {class: 'ramp'}, R.map(c => h('i', {style: 'background:' + c}))), 'Trump'));
   } else if (l === 'population') {
     el.replaceChildren(h('b', {text: 'Residents, July 1, 2025'}), ...POP_SHADES.map((c, i) => item(c, i === 0 ? '< 50k' : i === 4 ? '500k+' : compact.format(POP_STEPS[i - 1]) + '+')));
+  } else if (l === 'chairs') {
+    el.replaceChildren(h('b', {text: 'Precinct chairs'}), item(CHAIR_FILLED, 'Filled'), item(NONE, 'Open'), item(CHAIR_NONE, 'County not compiled'), h('span', {class: 'hint', text: 'Source: county party websites'}));
   } else el.replaceChildren(item('#455467', l === 'government' ? 'Unverified' : 'Not compiled'));
 }
 
@@ -687,6 +699,15 @@ function controls(sorts, items) {
   draw();
   return [h('div', {class: 'controls'}, input, sel), holder];
 }
+function chairNote(name) {
+  const d = chairData(name);
+  if (!d) return null;
+  const src = new URL(d.source_url).host + new URL(d.source_url).pathname;
+  return h('p', {class: 'note chair-note'}, 'Information from the county party website (',
+    h('a', {href: d.source_url, target: '_blank', rel: 'noopener', text: src}),
+    '). Call to verify that this is up to date. If you find conflicting information, ',
+    h('a', {href: 'mailto:youngpatriotsNC@gmail.com', text: 'please reach out'}), ' so we can update it.');
+}
 function renderHome() {
   renderToken++;
   status('');
@@ -743,6 +764,15 @@ function renderHome() {
   if (l === 'government') {
     setPanel(...head({eyebrow: 'County government', title: 'County board party control is unverified',
       lede: 'TODO: official 2026 results cover only the commissioner seats on that ballot, not every sitting board member, so party control is not assigned for any county. See ../map-data.json.'}));
+    return;
+  }
+  const done = Object.keys(chairs.counties || {});
+  if (done.length) {
+    setPanel(...head({eyebrow: 'Precinct chairs', title: done.length === 1 ? done[0] + ' County is the first county compiled' : done.length + ' counties compiled',
+      lede: 'Gold precincts have a chair listed on the county party’s website. Gray precincts are listed as open. Every other county is not compiled yet, and no counts are estimated.'}),
+      h('div', {class: 'section'}, h('h3', {}, 'Compiled counties', h('small', {text: String(done.length)})),
+        rowList(done.sort().map(n => { const c = chairCounts(n); return {title: n + ' County', num: c.filled + ' of ' + c.total, sub: 'precinct chairs filled', onclick: () => selectCounty(n)}; }))),
+      chairNote(done[0]));
     return;
   }
   setPanel(...head({eyebrow: 'County committee seats', title: 'County committee vacancies are not yet compiled',
@@ -813,6 +843,24 @@ async function selectCounty(name, {fly = true} = {}) {
     }
     return;
   }
+  if (state.layer === 'chairs') {
+    if (!chairData(name)) {
+      setPanel(...head({eyebrow: 'Precinct chairs', title: name + ' County', back, lede: 'Not compiled yet. No precinct chair counts are estimated for this county.'}), profile);
+      return;
+    }
+    setPanel(...head({eyebrow: 'Precinct chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
+    const c = await county26(name);
+    if (token !== renderToken) return;
+    const n = chairCounts(name), d = chairData(name);
+    const items = c.features.map(fe => { const st = chairStatus(name, fe.properties.id); return {title: fe.properties.name + ' (' + fe.properties.id + ')', num: st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : '—', cls: st === 'filled' ? 'chair-filled' : 'chair-open', filled: st === 'filled' ? 1 : 0, onclick: () => selectPrecinct(name, fe.properties.id)}; });
+    setPanel(...head({eyebrow: 'Precinct chairs · as of ' + d.retrieved, title: name + ' County', back,
+        lede: n.filled + ' of ' + n.total + ' precinct chairs are listed as filled on the county party website. Open precincts are gray.'}),
+      chairNote(name), profile,
+      h('div', {class: 'section'}, h('h3', {}, 'Precincts', h('small', {text: String(n.total)})),
+        ...controls([['open', 'Open first', (a, b) => a.filled - b.filled || a.title.localeCompare(b.title)], ['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)]], items)),
+      d.note ? h('p', {class: 'note', text: d.note}) : null);
+    return;
+  }
   if (state.layer === 'r2024') {
     const c = await county24(name);
     if (token !== renderToken) return;
@@ -829,7 +877,7 @@ async function selectCounty(name, {fly = true} = {}) {
 
 async function selectPrecinct(county, id, {fly = true} = {}) {
   const token = ++renderToken;
-  if (state.layer !== 'results' && state.layer !== 'demographics') { state.layer = 'results'; setTabs(); paintCounties(); await paintDistricts(); legend(); }
+  if (state.layer !== 'results' && state.layer !== 'demographics' && state.layer !== 'chairs') { state.layer = 'results'; setTabs(); paintCounties(); await paintDistricts(); legend(); }
   state.county = county; state.precinct = id; state.district = null;
   markCounty(county);
   syncUrl();
@@ -856,8 +904,18 @@ async function selectPrecinct(county, id, {fly = true} = {}) {
     h('div', {class: 'actions'},
       contests ? h('button', {class: 'btn ' + (state.layer === 'results' ? '' : 'ghost'), type: 'button', onclick: () => { state.layer = 'results'; refresh(); }, text: '2026 results'}) : null,
       manifest.demographics ? h('button', {class: 'btn ' + (state.layer === 'demographics' ? '' : 'ghost'), type: 'button', onclick: () => { state.layer = 'demographics'; refresh(); }, text: 'Voters'}) : null),
+    state.layer === 'chairs' ? chairPrecinctBlock(county, id) : null,
     state.layer === 'demographics' ? demoBlock(f._d, 'precinct') : null,
     state.layer === 'results' && contests ? [h('p', {class: 'note', text: 'Votes reported on this precinct’s rows in the NCSBE file (Election Day plus any early, mail, and provisional ballots the county assigned to the precinct). ' + (share != null && share < .9 ? county + ' County reported most early votes by voting site, so these rows hold only ' + pct(share, 1, 0) + ' of its votes.' : '')}), ...resultsBlocks, demo ? demoBlock(f._d, 'precinct') : null] : null);
+}
+
+function chairPrecinctBlock(county, id) {
+  const st = chairStatus(county, id), d = chairData(county);
+  if (!d) return h('p', {class: 'note', text: 'Precinct chairs are not compiled for this county.'});
+  return h('div', {class: 'section'}, h('h3', {text: 'Precinct chair'}),
+    h('p', {class: 'chair-status ' + (st || '')}, h('i'), st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : 'Not listed'),
+    h('p', {class: 'note', text: st === 'filled' ? 'Listed as filled on the ' + county + ' County Republican Party website.' : st === 'open' ? 'Listed as open (no chair named) on the ' + county + ' County Republican Party website.' : 'This precinct does not appear on the county party’s list.'}),
+    chairNote(county));
 }
 
 async function selectPrecinct24(county, id, {fly = true} = {}) {
@@ -1007,6 +1065,7 @@ async function start() {
     manifest.results2026 ? loadContests() : Promise.resolve(null),
     manifest.demographics ? loadDemoSummary() : Promise.resolve(null)]);
   meta = m; contests = c; demo = d;
+  try { chairs = await json('committee/chairs.json'); } catch (e) { console.warn(e); }
   if (demo) { demo.voter_fields.forEach((k, i) => { VF[k] = i; }); demo.census_fields.forEach((k, i) => { CF[k] = i; }); }
   counties = geo.features;
   for (const f of counties) {

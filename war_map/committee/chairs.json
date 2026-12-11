@@ -1,0 +1,38 @@
+{
+ "status": "partial",
+ "note": "Precinct chair status compiled county by county from each county party's own published leadership page. Only filled or open status is recorded; chair names are not republished here. Counties not listed are not compiled, and no counts are estimated.",
+ "counties": {
+  "Surry": {
+   "source_label": "Surry County Republican Party: County Leadership",
+   "source_url": "https://surry.nc.gop/county_leadership",
+   "retrieved": "2026-12-11",
+   "page_date": null,
+   "note": "The page lists 23 entries under Executive Committee - Precinct Chairs, with no posting date. A blank entry after the dashes is treated as open. The page's \"Elkin Combined\" entry is matched to the county's single Elkin precinct (30); Dobson Combined (29) and Mt Airy Combined (34) match by name.",
+   "precincts": {
+    "01": "filled",
+    "04": "filled",
+    "05": "filled",
+    "09": "filled",
+    "10": "filled",
+    "11": "open",
+    "12": "filled",
+    "15": "open",
+    "16": "filled",
+    "17": "filled",
+    "18": "open",
+    "19": "filled",
+    "22": "filled",
+    "23": "filled",
+    "24": "open",
+    "25": "filled",
+    "26": "filled",
+    "27": "open",
+    "28": "filled",
+    "29": "filled",
+    "30": "filled",
+    "32": "filled",
+    "34": "filled"
+   }
+  }
+ }
+}
