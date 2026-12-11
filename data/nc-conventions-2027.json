@@ -4,7 +4,7 @@
   "as_of_label": "December 11, 2026",
   "title": "2027 County Conventions & Precinct Elections",
   "kicker": "2027 calendar",
-  "summary": "5 official, 2 reported",
+  "summary": "5 official, 3 reported",
   "summary_note": "Confirm with your county party",
   "window_note": "Plan of Organization window: after February 14 and before April 1, in the county, and at least 10 days before the district convention. The county chair must issue the call by March 1.",
   "window_source_label": "2026 NCGOP Plan, Section 8-101",
@@ -210,7 +210,29 @@
           "url": "https://durham.nc.gop/"
         }
       ]
+    },
+    {
+      "county": "Buncombe County",
+      "sort_name": "Buncombe",
+      "status": "reported",
+      "events": [
+        {
+          "kind": "County Convention",
+          "date": "2027-02-27",
+          "date_label": "Saturday, February 27, 2027",
+          "time": "Time TBD",
+          "location": "A-B Tech Ferguson Auditorium, Asheville.",
+          "detail": "Reported date and venue; confirm official call and start time with Buncombe County GOP."
+        }
+      ],
+      "source_label": "County party site, for confirmation",
+      "links": [
+        {
+          "label": "buncombe.nc.gop",
+          "url": "https://buncombe.nc.gop/"
+        }
+      ]
     }
   ],
-  "footer_note": "Macon (“March 6” with no year) and Chatham (Dec. 2026 newsletter lists “March 13 (tentatively)” in Pittsboro, no year) remain unconfirmed. No 2027 district or state convention dates have been announced. The other 91 counties are not yet announced. County chairs have until March 1, 2027, to issue the official call. Confirm dates, times, and locations with your county party before traveling."
+  "footer_note": "Macon (“March 6” with no year) and Chatham (Dec. 2026 newsletter lists “March 13 (tentatively)” in Pittsboro, no year) remain unconfirmed. No 2027 district or state convention dates have been announced. The other 90 counties are not yet announced. County chairs have until March 1, 2027, to issue the official call. Confirm dates, times, and locations with your county party before traveling."
 }
