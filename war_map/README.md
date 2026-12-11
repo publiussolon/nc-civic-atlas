@@ -13,7 +13,7 @@ An interactive map of North Carolina on the geography used for the November 3, 2
 | NC House / NC Senate / U.S. House | Plans in effect for 2026 ([districts/](districts/)) | 2026 winners (members-elect) and sitting members |
 | 2024 President | 2024 precincts (NYT, [data/](data/)) | 2024 presidential results, historical |
 | Population | Counties | Census Vintage 2025 estimates (`../map-data.json`) |
-| County government, Empty chairs | Counties | TODO placeholders (see below) |
+| County government, Precinct Chairs | Counties | TODO placeholders (see below) |
 
 ## Sources
 

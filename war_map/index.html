@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400..800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="war-map.css?v=20261211-chairs2">
+  <link rel="stylesheet" href="war-map.css?v=20261211-chairs3">
   <script src="../site-config.js"></script>
 </head>
 <body data-page-title="North Carolina War Map">
@@ -21,6 +21,7 @@
 <main class="stage">
   <div id="map" role="region" aria-label="North Carolina map"></div>
   <nav class="tabs" aria-label="Map layer">
+    <button type="button" data-layer="chairs" aria-pressed="false">Precinct Chairs</button>
     <button type="button" data-layer="results" aria-pressed="true">2026 results</button>
     <button type="button" data-layer="demographics" aria-pressed="false" hidden>Voters</button>
     <button type="button" data-layer="house" aria-pressed="false">NC House</button>
@@ -29,7 +30,6 @@
     <button type="button" data-layer="r2024" aria-pressed="false">2024 President</button>
     <button type="button" data-layer="population" aria-pressed="false">Population</button>
     <button type="button" data-layer="government" aria-pressed="false">County government</button>
-    <button type="button" data-layer="chairs" aria-pressed="false">Empty chairs</button>
   </nav>
   <aside class="panel" aria-label="Map details">
     <form class="search" id="search" role="search" autocomplete="off">
@@ -52,7 +52,7 @@
         <p><b>2024 President (historical).</b> Shown on the 2024 precinct lines from <a href="https://www.nytimes.com/interactive/2025/us/elections/2024-election-map-precinct-results.html">2024 Precinct-Level Election Results, The New York Times</a> · <a href="data/NYT-LICENSE.txt">NYT C-UDA terms</a> · <a href="data/">2024 sources and matching</a>. 2,512 precinct codes appear on both maps with unchanged boundaries; 143 2024 precincts no longer exist and 113 precincts are new for 2026 (<a href="data2026/precinct-compare-2024-2026.json">list</a>).</p>
         <p>County outlines: Census 2024 cartographic county file. Population estimates as of July 1, 2025 · <a href="../map-data.json">County data and sources</a>.</p>
         <p>District matches use simplified boundaries. Near a line, confirm with the <a href="https://www.ncleg.gov/FindYourLegislators">N.C. General Assembly district finder</a>.</p>
-        <p>TODO: municipal outlines are not included in this release. <b>Empty chairs.</b> Precinct chair status is compiled county by county from each county party’s own website; so far only Surry County (<a href="https://surry.nc.gop/county_leadership">surry.nc.gop/county_leadership</a>, retrieved December 11, 2026). Only filled or open is recorded, no names. TODO: all other counties are not compiled. County board party control remains unverified.</p>
+        <p>TODO: municipal outlines are not included in this release. <b>Precinct Chairs.</b> Precinct chair status is compiled county by county from each county party’s own website; so far only Surry County (<a href="https://surry.nc.gop/county_leadership">surry.nc.gop/county_leadership</a>, retrieved December 11, 2026). Only filled or open is recorded, no names. TODO: all other counties are not compiled. The 2027 county convention and precinct election dates on this layer come from <a href="../data/nc-conventions-2027.json">the same list as the home page</a>; each entry names its source, and “reported” dates are unconfirmed. County board party control remains unverified.</p>
       </details>
     </footer>
   </aside>
@@ -60,6 +60,6 @@
 </main>
 <script src="../site-chrome.js?v=20261205-nav"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="war-map.js?v=20261211-chairs2"></script>
+<script src="war-map.js?v=20261211-chairs3"></script>
 </body>
 </html>

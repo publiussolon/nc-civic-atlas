@@ -124,7 +124,7 @@ function pathToGeometry(d) {
 
 /* ---------- Data ---------- */
 let manifest = {}, contests = null, demo = null, meta = {}, committee = {total: {}, counties: {}};
-let chairs = {counties: {}};
+let chairs = {counties: {}}, conv = null;
 const chairData = name => chairs.counties?.[name] || null;
 const chairStatus = (name, id) => chairData(name)?.precincts?.[id] || null;
 const chairCounts = name => { const v = Object.values(chairData(name)?.precincts || {}); return {filled: v.filter(x => x === 'filled').length, total: v.length}; };
@@ -626,7 +626,7 @@ function legend() {
   } else if (l === 'population') {
     el.replaceChildren(h('b', {text: 'Residents, July 1, 2025'}), ...POP_SHADES.map((c, i) => item(c, i === 0 ? '< 50k' : i === 4 ? '500k+' : compact.format(POP_STEPS[i - 1]) + '+')));
   } else if (l === 'chairs') {
-    el.replaceChildren(h('b', {text: 'Precinct chairs'}), item(CHAIR_FILLED, 'Filled'), item(NONE, 'Open'), item(CHAIR_NONE, 'County not compiled'), h('span', {class: 'hint', text: 'Source: county party websites'}));
+    el.replaceChildren(h('b', {text: 'Precinct Chairs'}), item(CHAIR_FILLED, 'Filled'), item(NONE, 'Open'), item(CHAIR_NONE, 'County not compiled'), h('span', {class: 'hint', text: 'Source: county party websites'}));
   } else el.replaceChildren(item('#455467', l === 'government' ? 'Unverified' : 'Not compiled'));
 }
 
@@ -708,6 +708,117 @@ function chairNote(name) {
     '). Call to verify that this is up to date. If you find conflicting information, ',
     h('a', {href: 'mailto:youngpatriotsNC@gmail.com', text: 'please reach out'}), ' so we can update it.');
 }
+
+/* ---------- 2027 conventions and precinct elections (shared list: ../data/nc-conventions-2027.json) ---------- */
+const CONV_CAP = 4;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const convUi = {query: '', status: 'all', sort: 'alpha', showAll: false, open: {}, sorted: false};
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : null;
+const convKey = c => c.sort_name || String(c.county || '').replace(/ County$/, '');
+const convFor = name => conv?.counties?.find(c => convKey(c) === name) || null;
+const shortDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) : ''; };
+const isPrecinctEv = e => /precinct/i.test(e.kind || '');
+const isConvEv = e => /convention/i.test(e.kind || '');
+function convDateSummary(c) {
+  const ev = c.events || [], both = ev.filter(e => isPrecinctEv(e) && isConvEv(e));
+  const prec = ev.filter(e => isPrecinctEv(e) && !isConvEv(e)), cv = ev.filter(e => isConvEv(e) && !isPrecinctEv(e));
+  if (both.length && !prec.length && !cv.length) return 'Precinct & Conv.: ' + shortDate(both[0].date);
+  if (prec.length && cv.length) return prec[0].date === cv[0].date ? 'Precinct & Conv.: ' + shortDate(prec[0].date) : 'Precinct: ' + shortDate(prec[0].date) + ' · Convention: ' + shortDate(cv[0].date);
+  if (prec.length) return 'Precinct: ' + shortDate(prec[0].date);
+  if (cv.length) return 'Convention: ' + shortDate(cv[0].date);
+  return ev.length ? (ev[0].kind || '') + ': ' + shortDate(ev[0].date) : '';
+}
+const convEarliest = c => (c.events || []).map(e => e.date || '').filter(Boolean).sort()[0] || '9999-99-99';
+function convLinks(links) {
+  const out = [];
+  (links || []).forEach(l => { const href = safeUrl(l.url); if (href) { if (out.length) out.push(' · '); out.push(h('a', {href, target: '_blank', rel: 'noopener', text: l.label || href})); } });
+  return out;
+}
+const convBadge = c => h('span', {class: 'cv-badge ' + (c.status === 'reported' ? 'reported' : 'official'), text: c.status === 'reported' ? 'Reported' : 'Official'});
+function convBody(c, mapBtn) {
+  const reported = c.status === 'reported', src = convLinks(c.links);
+  return h('div', {class: 'cv-body'},
+    h('div', {class: 'cv-events'}, (c.events || []).map(ev => {
+      const evl = convLinks(ev.links);
+      return h('div', {class: 'cv-event'},
+        h('p', {class: 'cv-kind', text: ev.kind || ''}),
+        ev.date_label ? h('p', {class: 'cv-when', text: ev.date_label}) : null,
+        ev.time ? h('p', {class: 'cv-time', text: ev.time}) : null,
+        ev.location ? h('p', {class: 'cv-place', text: ev.location}) : null,
+        ev.detail ? h('p', {class: 'cv-detail', text: ev.detail}) : null,
+        evl.length ? h('p', {class: 'cv-links'}, evl) : null);
+    })),
+    src.length ? h('p', {class: 'cv-source'}, reported ? 'Check: ' : 'Source: ', src, c.source_note ? ' (' + c.source_note + ')' : '') : null,
+    mapBtn ? h('button', {type: 'button', class: 'cv-map', onclick: mapBtn, text: 'View on map →'}) : null);
+}
+function viewCountyOnMap(name) {
+  selectCounty(name);
+  if (!desktop.matches) $('map')?.scrollIntoView({block: 'start', behavior: 'smooth'});
+}
+/* "2027 Dates" card for a selected county, or a short not-listed note */
+function convCard(name) {
+  if (!conv) return null;
+  const c = convFor(name);
+  if (!c) return h('p', {class: 'note cv-none', text: 'No 2027 convention or precinct election date is listed for ' + name + ' County yet. County chairs have until March 1, 2027, to issue the official call.'});
+  return h('section', {class: 'cv-card' + (c.status === 'reported' ? ' is-reported' : ''), 'aria-label': name + ' County 2027 dates'},
+    h('div', {class: 'cv-card-h'}, h('h3', {text: '2027 Dates'}), convBadge(c)),
+    convBody(c, null),
+    h('p', {class: 'cv-confirm', text: c.status === 'reported' ? 'Reported, not yet confirmed by the county party. Check before you plan around it.' : 'Confirm dates, times, and locations with your county party.'}));
+}
+function convExplorer() {
+  const u = convUi;
+  const search = h('input', {type: 'search', class: 'cv-search', placeholder: 'Find your county…', 'aria-label': 'Find your county', autocomplete: 'off', value: u.query});
+  const list = h('div', {class: 'cv-list'}), moreWrap = h('div', {class: 'cv-more-wrap'});
+  const more = h('button', {type: 'button', class: 'cv-more'});
+  moreWrap.append(more);
+  const filterBtns = [['all', 'All'], ['official', 'Official'], ['reported', 'Reported']].map(([k, label]) => h('button', {type: 'button', text: label, 'data-v': k, onclick: () => { u.status = k; draw(); }}));
+  const sortBtns = [['alpha', 'A–Z'], ['date', 'By date']].map(([k, label]) => h('button', {type: 'button', text: label, 'data-v': k, onclick: () => { u.sort = k; draw(); }}));
+  function draw() {
+    const q = u.query.trim().toLowerCase();
+    let rows = (conv.counties || []).filter(c => (u.status === 'all' || (c.status === 'reported' ? 'reported' : 'official') === u.status) && (!q || convKey(c).toLowerCase().includes(q) || String(c.county || '').toLowerCase().includes(q)));
+    rows = rows.sort((a, b) => (u.sort === 'date' ? convEarliest(a).localeCompare(convEarliest(b)) : 0) || convKey(a).toLowerCase().localeCompare(convKey(b).toLowerCase()));
+    const capped = !q && !u.showAll && rows.length > CONV_CAP, shown = capped ? rows.slice(0, CONV_CAP) : rows;
+    if (!rows.length) list.replaceChildren(h('p', {class: 'cv-empty', text: q ? 'No 2027 date listed for “' + u.query.trim() + '” yet. County chairs have until March 1, 2027, to issue the official call.' : 'No ' + u.status + ' counties are listed yet.'}));
+    else list.replaceChildren(...shown.map(c => {
+      const key = convKey(c), reported = c.status === 'reported';
+      const d = h('details', {class: 'cv-row' + (reported ? ' is-reported' : ''), 'data-county': key, open: u.open[key] || null},
+        h('summary', {class: 'cv-sum'},
+          h('span', {class: 'cv-county', text: c.county || key}), convBadge(c),
+          h('span', {class: 'cv-chev', 'aria-hidden': 'true'}), h('span', {class: 'cv-dates', text: convDateSummary(c)})),
+        convBody(c, countyByName.has(key) ? () => viewCountyOnMap(key) : null));
+      d.addEventListener('toggle', () => { u.open[key] = d.open; });
+      return d;
+    }));
+    moreWrap.hidden = !(!q && rows.length > CONV_CAP);
+    more.setAttribute('aria-expanded', String(u.showAll));
+    more.textContent = u.showAll ? 'Show fewer' : 'Show all ' + rows.length + ' listed counties';
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === u.status)));
+    sortBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === u.sort)));
+  }
+  if (!u.sorted) { u.sorted = true; if (conv.default_sort === 'date') u.sort = 'date'; }
+  search.oninput = () => { u.query = search.value; draw(); };
+  more.onclick = () => { u.showAll = !u.showAll; draw(); };
+  draw();
+  return h('div', {class: 'cv'},
+    h('div', {class: 'cv-search-wrap'}, search),
+    h('div', {class: 'cv-tools'}, h('div', {class: 'cv-pills', role: 'group', 'aria-label': 'Filter by status'}, filterBtns),
+      h('div', {class: 'cv-pills cv-sort', role: 'group', 'aria-label': 'Sort'}, sortBtns)),
+    list, moreWrap);
+}
+function renderChairsHome() {
+  const done = Object.keys(chairs.counties || {}).sort();
+  const hd = head({eyebrow: 'Precinct Chairs', title: conv.title || '2027 County Conventions & Precinct Elections'});
+  hd[0].classList.add('cv-title');
+  const win = safeUrl(conv.window_source_url);
+  setPanel(hd,
+    h('p', {class: 'cv-meta'}, 'As of ' + (conv.as_of_label || '') + ' · ', h('strong', {text: conv.summary || ''}), ' · ' + (conv.summary_note || '')),
+    conv.window_note ? h('p', {class: 'cv-window'}, conv.window_note, win ? [' Source: ', h('a', {href: win, target: '_blank', rel: 'noopener', text: conv.window_source_label || 'Plan of Organization'}), '.'] : null) : null,
+    convExplorer(),
+    done.length ? h('div', {class: 'section cv-compiled'}, h('h3', {text: 'Compiled precinct maps'}),
+      h('p', {class: 'note', text: 'Gold precincts have a chair listed on the county party’s website; gray precincts are listed as open. Other counties are not compiled yet.'}),
+      done.map(n => { const c = chairCounts(n); return h('button', {type: 'button', class: 'cv-compiled-btn', onclick: () => selectCounty(n)}, h('span', {text: n + ' County · ' + c.filled + ' of ' + c.total + ' filled'}), h('span', {'aria-hidden': 'true', text: '→'})); })) : null,
+    conv.footer_note ? h('p', {class: 'note cv-foot', text: conv.footer_note}) : null);
+}
 function renderHome() {
   renderToken++;
   status('');
@@ -766,9 +877,10 @@ function renderHome() {
       lede: 'TODO: official 2026 results cover only the commissioner seats on that ballot, not every sitting board member, so party control is not assigned for any county. See ../map-data.json.'}));
     return;
   }
+  if (conv) return renderChairsHome();
   const done = Object.keys(chairs.counties || {});
   if (done.length) {
-    setPanel(...head({eyebrow: 'Precinct chairs', title: done.length === 1 ? done[0] + ' County is the first county compiled' : done.length + ' counties compiled',
+    setPanel(...head({eyebrow: 'Precinct Chairs', title: done.length === 1 ? done[0] + ' County is the first county compiled' : done.length + ' counties compiled',
       lede: 'Gold precincts have a chair listed on the county party’s website. Gray precincts are listed as open. Every other county is not compiled yet, and no counts are estimated.'}),
       h('div', {class: 'section'}, h('h3', {}, 'Compiled counties', h('small', {text: String(done.length)})),
         rowList(done.sort().map(n => { const c = chairCounts(n); return {title: n + ' County', num: c.filled + ' of ' + c.total, sub: 'precinct chairs filled', onclick: () => selectCounty(n)}; }))),
@@ -844,17 +956,20 @@ async function selectCounty(name, {fly = true} = {}) {
     return;
   }
   if (state.layer === 'chairs') {
+    const dates = convCard(name);
     if (!chairData(name)) {
-      setPanel(...head({eyebrow: 'Precinct chairs', title: name + ' County', back, lede: 'Not compiled yet. No precinct chair counts are estimated for this county.'}), profile);
+      setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back}), dates,
+        h('div', {class: 'section'}, h('h3', {text: 'Precinct chairs'}), h('p', {class: 'note', text: 'Not compiled yet. No precinct chair counts are estimated for this county.'})), profile);
       return;
     }
-    setPanel(...head({eyebrow: 'Precinct chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
+    setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
     const c = await county26(name);
     if (token !== renderToken) return;
     const n = chairCounts(name), d = chairData(name);
     const items = c.features.map(fe => { const st = chairStatus(name, fe.properties.id); return {title: fe.properties.name + ' (' + fe.properties.id + ')', num: st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : '—', cls: st === 'filled' ? 'chair-filled' : 'chair-open', filled: st === 'filled' ? 1 : 0, onclick: () => selectPrecinct(name, fe.properties.id)}; });
-    setPanel(...head({eyebrow: 'Precinct chairs · as of ' + d.retrieved, title: name + ' County', back,
+    setPanel(...head({eyebrow: 'Precinct Chairs · as of ' + d.retrieved, title: name + ' County', back,
         lede: n.filled + ' of ' + n.total + ' precinct chairs are listed as filled on the county party website. Open precincts are gray.'}),
+      dates,
       chairNote(name), profile,
       h('div', {class: 'section'}, h('h3', {}, 'Precincts', h('small', {text: String(n.total)})),
         ...controls([['open', 'Open first', (a, b) => a.filled - b.filled || a.title.localeCompare(b.title)], ['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)]], items)),
@@ -1066,6 +1181,7 @@ async function start() {
     manifest.demographics ? loadDemoSummary() : Promise.resolve(null)]);
   meta = m; contests = c; demo = d;
   try { chairs = await json('committee/chairs.json'); } catch (e) { console.warn(e); }
+  try { conv = await json('../data/nc-conventions-2027.json'); } catch (e) { console.warn(e); }
   if (demo) { demo.voter_fields.forEach((k, i) => { VF[k] = i; }); demo.census_fields.forEach((k, i) => { CF[k] = i; }); }
   counties = geo.features;
   for (const f of counties) {
