@@ -11,6 +11,7 @@ Do not infer vacancies from unofficial lists or from election results that do no
 Compiled county by county from each county party's own published leadership page, recording only **filled** or **open** per precinct (chair names are not republished). The Precinct Chairs layer shades filled precincts and leaves open precincts gray; counties not in this file stay "Not compiled" and no counts are estimated.
 
 - **Surry** (retrieved 2026-12-11): <https://surry.nc.gop/county_leadership>. 18 of 23 precincts filled; open: Marsh, Mt Airy 5, Mt Airy 8, Siloam, North Westfield. The page lists "Elkin Combined", matched to Surry's single Elkin precinct (30). The page carries no posting date.
+- **Stokes** (retrieved 2026-12-11): <https://stokes.nc.gop/county_gop_executive_committee_members>. 18 of 18 precincts filled; none open. The page lists 18 precincts, each with a chair named, and shows a publish date of November 17, 2026. The page's "Wilson Store" entry is matched to the 2026 precinct "Wilson St." (140). Francisco (0506), East Walnut Cove (1618), and Pine Hall (1819) are combined precincts on the 2026 map and match by name.
 
 ## YPNC confirmed candidates (`ypnc_candidates` in `chairs.json`)
 

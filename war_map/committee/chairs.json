@@ -34,6 +34,33 @@
     "32": "filled",
     "34": "filled"
    }
+  },
+  "Stokes": {
+   "source_label": "Stokes County Republican Party: County GOP Executive Committee Members",
+   "source_url": "https://stokes.nc.gop/county_gop_executive_committee_members",
+   "retrieved": "2026-12-11",
+   "page_date": "2026-11-17",
+   "note": "The page lists 18 precincts under Precinct Chairs, each with a chair named, and shows a publish date of November 17, 2026. All 18 match the county's 18 precincts on the 2026 map. The page's \"Wilson Store\" entry is matched to the 2026 precinct \"Wilson St.\" (140). Francisco (0506), East Walnut Cove (1618), and Pine Hall (1819) are combined precincts on the 2026 map and match by name.",
+   "precincts": {
+    "01": "filled",
+    "02": "filled",
+    "03": "filled",
+    "04": "filled",
+    "0506": "filled",
+    "07": "filled",
+    "08": "filled",
+    "09": "filled",
+    "10": "filled",
+    "11": "filled",
+    "12": "filled",
+    "13": "filled",
+    "140": "filled",
+    "150": "filled",
+    "1618": "filled",
+    "17": "filled",
+    "1819": "filled",
+    "20": "filled"
+   }
   }
  }
 }
