@@ -658,6 +658,215 @@ function legend() {
   } else el.replaceChildren(item('#455467', l === 'government' ? 'Unverified' : 'Not compiled'));
 }
 
+/* ---------- Share (copy link, PNG card, native share) ---------- */
+const SHARE_SITE = 'youngpatriotsnc.com/war_map/', SHARE_X = '@YPsofNCarolina';
+const niceDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : iso || ''; };
+function shareLink(county, id) {
+  const q = new URLSearchParams({county});
+  if (id) q.set('precinct', id);
+  return location.origin + location.pathname + '?' + q;
+}
+/* the honest status text for a card: never implies a seat is open when the county party has not published status */
+function shareInfo(county, id, pname) {
+  const d = chairData(county), y = id ? ypncOf(county, id) : null;
+  const src = d ? 'Source: ' + county + ' County GOP website, retrieved ' + niceDate(d.retrieved) : null;
+  if (!id) {
+    if (!d) return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: 'Precinct chair status not published \u2014 find your precinct', tone: 'unknown', details: ['The county party has not published its list online.']};
+    const v = Object.values(d.precincts || {}), open = v.filter(x => x === 'open').length, filled = v.filter(x => x === 'filled').length;
+    return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: open + ' of ' + v.length + ' seats open', tone: open ? 'open' : 'filled',
+      details: [filled ? 'Filled seats can still be challenged' : null, src].filter(Boolean)};
+  }
+  const st = chairStatus(county, id);
+  const status = !d ? 'Precinct chair status not published' : st === 'filled' ? 'Precinct chair seat: Filled' : st === 'open' ? 'Precinct chair seat: Open' : 'Not on the county party\u2019s list';
+  return {county, id, eyebrow: 'Precinct Chairs \u00b7 ' + county + ' County', title: pname && pname !== id ? pname : 'Precinct ' + id, sub: pname && pname !== id ? 'Precinct ' + id : null,
+    status, tone: !d ? 'unknown' : st === 'filled' ? 'filled' : st === 'open' ? 'open' : 'unknown',
+    details: [y ? 'YPNC confirmed candidate running here' : null, st === 'filled' ? 'Filled seats can still be challenged' : null, !d ? 'The county party has not published its list online.' : src].filter(Boolean)};
+}
+const fontsReady = once(async () => {
+  try { await Promise.all(['400 64px "DM Serif Display"', '800 24px Manrope', '600 24px Manrope'].map(f => document.fonts.load(f))); } catch (e) { /* system fonts */ }
+});
+const badgeImage = once(() => new Promise(resolve => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => resolve(null); im.src = '../assets/nc-badge.png'; }));
+function wrapText(g, text, maxW, maxLines = 3) {
+  const words = text.split(' '), lines = [];
+  let line = '';
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, maxLines);
+}
+/* fit a serif headline: shrink until it fits in maxLines */
+function fitFont(g, text, maxW, size, min, maxLines, weight = '400', family = '"DM Serif Display", Georgia, serif') {
+  for (let s = size; s >= min; s -= 2) {
+    g.font = weight + ' ' + s + 'px ' + family;
+    const words = text.split(' ');
+    if (wrapText(g, text, maxW, 99).length <= maxLines && words.every(w => g.measureText(w).width <= maxW)) return s;
+  }
+  g.font = weight + ' ' + min + 'px ' + family;
+  return min;
+}
+function drawShape(g, info, [x0, y0, x1, y1]) {
+  const cf = countyByName.get(info.county);
+  if (!cf) return;
+  const c = loaded26.get(info.county);
+  const b = cf.bbox, k = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180);
+  const sw = (b[2] - b[0]) * k, shh = b[3] - b[1];
+  const s = Math.min((x1 - x0) / sw, (y1 - y0) / shh);
+  const ox = x0 + ((x1 - x0) - sw * s) / 2, oy = y0 + ((y1 - y0) - shh * s) / 2;
+  const P = ([lon, lat]) => [ox + (lon - b[0]) * k * s, oy + (b[3] - lat) * s];
+  const path = geom => { g.beginPath(); for (const poly of polygonsOf(geom)) for (const ring of poly) ring.forEach((pt, i) => { const [x, y] = P(pt); i ? g.lineTo(x, y) : g.moveTo(x, y); }); };
+  const compiled = !!chairData(info.county);
+  if (c) {
+    for (const f of c.features) {
+      const st = chairStatus(info.county, f.properties.id), mine = info.id && f.properties.id === info.id;
+      path(f.geometry);
+      g.fillStyle = info.id ? (mine ? (st === 'filled' ? CHAIR_FILLED : compiled ? '#8592a8' : '#5d6a80') : '#17253d') : (st === 'filled' ? CHAIR_FILLED : st === 'open' ? '#8592a8' : '#2a3a55');
+      g.fill('evenodd');
+      g.strokeStyle = '#0a1424'; g.lineWidth = 1; g.stroke();
+    }
+    const pf = info.id && c.byId.get(info.id);
+    if (pf) {
+      path(pf.geometry); g.strokeStyle = '#ffd166'; g.lineWidth = 3; g.stroke();
+      const [ax, ay] = P([pf.bbox[0], pf.bbox[3]]), [bx, by] = P([pf.bbox[2], pf.bbox[1]]);
+      if (Math.max(bx - ax, by - ay) < 28) { g.beginPath(); g.arc((ax + bx) / 2, (ay + by) / 2, 24, 0, 2 * Math.PI); g.lineWidth = 3; g.stroke(); }
+    }
+  } else { path(cf.geometry); g.fillStyle = '#2a3a55'; g.fill('evenodd'); }
+  path(cf.geometry); g.strokeStyle = '#c8d3e3'; g.lineWidth = 2; g.stroke();
+}
+async function drawShareCard(info, W, H) {
+  await fontsReady();
+  try { await county26(info.county); } catch (e) { /* outline only */ }
+  const badge = await badgeImage();
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), portrait = H > W, pad = portrait ? 80 : 64;
+  const spacing = v => { if ('letterSpacing' in g) g.letterSpacing = v; };
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#13223b'); bg.addColorStop(1, '#0a1424');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#c8323b'; g.fillRect(0, 0, W, 10);
+  g.textBaseline = 'alphabetic';
+  // wordmark
+  let tx = pad;
+  if (badge) { g.drawImage(badge, pad, pad - 18, 64, 64); tx = pad + 80; }
+  g.fillStyle = '#eef2f8'; g.font = '800 22px Manrope, system-ui, sans-serif'; spacing('3px');
+  g.fillText('YOUNG PATRIOTS OF NORTH CAROLINA', tx, pad + 8);
+  g.fillStyle = '#f07a80'; g.font = '800 18px Manrope, system-ui, sans-serif'; spacing('4px');
+  g.fillText('WAR MAP', tx, pad + 38);
+  spacing('0px');
+  // shape
+  const box = portrait ? [pad, 700, W - pad, H - 200] : [770, 120, W - 56, H - 110];
+  drawShape(g, info, box);
+  // text column
+  const tw = portrait ? W - 2 * pad : 650;
+  let y = portrait ? pad + 150 : pad + 120;
+  g.fillStyle = '#f07a80'; g.font = '800 20px Manrope, system-ui, sans-serif'; spacing('3px');
+  g.fillText(info.eyebrow.toUpperCase(), pad, y); spacing('0px');
+  y += portrait ? 26 : 18;
+  let fs = fitFont(g, info.title, tw, portrait ? 104 : 76, 40, 2);
+  g.fillStyle = '#ffffff';
+  for (const line of wrapText(g, info.title, tw, 2)) { y += fs * 1.02; g.fillText(line, pad, y); }
+  if (info.sub) { y += portrait ? 48 : 38; g.fillStyle = '#a4b2c8'; g.font = '600 ' + (portrait ? 32 : 26) + 'px Manrope, system-ui, sans-serif'; g.fillText(info.sub, pad, y); }
+  y += portrait ? 34 : 22;
+  g.fillStyle = '#c8323b'; g.fillRect(pad, y, 56, 4);
+  y += 8;
+  fs = fitFont(g, info.status, tw, portrait ? 64 : 48, 30, portrait ? 3 : 2);
+  g.fillStyle = info.tone === 'open' ? '#f07a80' : info.tone === 'filled' ? '#e8c35a' : '#eef2f8';
+  for (const line of wrapText(g, info.status, tw, portrait ? 3 : 2)) { y += fs * 1.1; g.fillText(line, pad, y); }
+  g.font = '600 ' + (portrait ? 28 : 22) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = '#c3cede';
+  y += portrait ? 18 : 8;
+  const fy = H - (portrait ? 80 : 52), limit = fy - (portrait ? 56 : 44) - 14;
+  for (const d of info.details) for (const line of wrapText(g, d, tw, 2)) { if (y + (portrait ? 42 : 32) > limit) break; y += portrait ? 42 : 32; g.fillText(line, pad, y); }
+  // footer
+  g.fillStyle = '#2a3a55'; g.fillRect(pad, fy - (portrait ? 56 : 44), W - 2 * pad, 2);
+  g.fillStyle = '#ffffff'; g.font = '800 ' + (portrait ? 32 : 26) + 'px Manrope, system-ui, sans-serif';
+  g.fillText(SHARE_SITE, pad, fy);
+  g.fillStyle = '#f07a80'; g.textAlign = 'right'; g.fillText(SHARE_X, W - pad, fy); g.textAlign = 'left';
+  return cv;
+}
+const cardBlob = cv => new Promise((resolve, reject) => cv.toBlob(b => b ? resolve(b) : reject(Error('png')), 'image/png'));
+const cardName = (info, W, H) => 'ypnc-war-map-' + slug(info.county) + (info.id ? '-precinct-' + info.id : '') + (H > W ? '-portrait' : '') + '.png';
+async function downloadCard(info, W, H) {
+  const blob = await cardBlob(await drawShareCard(info, W, H));
+  const url = URL.createObjectURL(blob);
+  const a = h('a', {href: url, download: cardName(info, W, H)});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall back */ }
+  const ta = h('textarea', {style: 'position:fixed;top:-1000px;opacity:0', readonly: true}); ta.value = text;
+  document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+const shareText = info => info.title + (info.id ? ' (' + info.county + ' County)' : '') + ': ' + info.status + '. ' + SHARE_X;
+async function nativeShare(info, link) {
+  try {
+    const file = new File([await cardBlob(await drawShareCard(info, 1200, 630))], cardName(info, 1200, 630), {type: 'image/png'});
+    const data = {title: 'War Map \u00b7 ' + info.title, text: shareText(info), url: link};
+    if (navigator.canShare?.({...data, files: [file]})) await navigator.share({...data, files: [file]});
+    else await navigator.share(data);
+    return 'Shared';
+  } catch (e) { return e.name === 'AbortError' ? '' : 'Sharing is not available here. Use Copy link.'; }
+}
+let shareOpen = null;
+document.addEventListener('click', e => { if (shareOpen && !shareOpen.contains(e.target)) shareOpen.close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareOpen) shareOpen.close(); });
+function shareControl(county, id, pname) {
+  const info = shareInfo(county, id, pname), link = shareLink(county, id);
+  const msg = h('span', {class: 'share-msg', role: 'status'});
+  const say = t => { msg.textContent = t || ''; };
+  const run = fn => async () => { wrap.close(); try { say(await fn()); } catch (e) { console.warn(e); say('Something went wrong. Try again.'); } };
+  const items = [
+    ['Copy link', run(async () => (await copyText(link)) ? 'Link copied' : 'Copy this link: ' + link)],
+    ['Download image (1200 \u00d7 630)', run(async () => { await downloadCard(info, 1200, 630); return 'Image downloaded'; })],
+    ['Download portrait (1080 \u00d7 1350)', run(async () => { await downloadCard(info, 1080, 1350); return 'Image downloaded'; })],
+    typeof navigator.share === 'function' ? ['Share\u2026', run(() => nativeShare(info, link))] : null
+  ].filter(Boolean);
+  const menu = h('div', {class: 'share-menu', role: 'menu', hidden: true}, items.map(([label, fn]) => h('button', {type: 'button', role: 'menuitem', onclick: fn, text: label})));
+  const btn = h('button', {type: 'button', class: 'btn ghost share-btn', 'aria-haspopup': 'menu', 'aria-expanded': 'false', text: 'Share'});
+  const wrap = h('div', {class: 'share'}, btn, menu, msg);
+  wrap.close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (shareOpen === wrap) shareOpen = null; };
+  btn.onclick = e => {
+    e.stopPropagation();
+    if (!menu.hidden) return wrap.close();
+    shareOpen?.close(); say('');
+    menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); shareOpen = wrap;
+    menu.querySelector('button')?.focus();
+  };
+  return wrap;
+}
+
+/* ---------- Address result: district winners (2026 results data only) ---------- */
+let addressHit = null;
+function winnersBlock(dists, address) {
+  const party = p => PARTY_SHORT[p] || p || '';
+  const rows = [['house', 'NC House'], ['senate', 'NC Senate'], ['congress', 'U.S. House']].flatMap(([kind, label]) => {
+    const list = dists?.[kind] || [];
+    if (!list.length) return [h('li', {}, h('strong', {text: label}), h('span', {class: 'w-res', text: 'District not found for this precinct in our data'}))];
+    return list.map(([d, s]) => {
+      const c = contests?.districts?.[kind]?.[String(d)];
+      const name = label + ' District ' + d + (list.length > 1 ? ' \u00b7 ' + Math.round(100 * s) + '% of this precinct\u2019s voters' : '');
+      let res, cls = '';
+      if (!c || !c.winner) res = 'No 2026 result for this district in our data';
+      else {
+        const wv = c.candidates?.find(x => x.name === c.winner)?.votes, tot = c.total || sum((c.candidates || []).map(x => x.votes));
+        const share = wv != null && tot ? (100 * wv / tot).toFixed(1) + '%' : null;
+        const who = c.winner + (c.winner_party ? ' (' + party(c.winner_party) + ')' : '');
+        cls = c.winner_party === 'Republican' ? 'r' : c.winner_party === 'Democratic' ? 'd' : '';
+        if (c.pending) res = who + ' leads' + (share ? ' with ' + share : '') + ' after a recount \u2014 not certified yet';
+        else if (c.uncontested) res = who + ' won unopposed (uncontested)';
+        else res = who + ' won' + (share ? ' with ' + share + ' of the vote' : '');
+      }
+      return h('li', {}, h('strong', {text: name}), h('span', {class: 'w-res ' + cls, text: res}));
+    });
+  });
+  return h('div', {class: 'section winners'}, h('h3', {text: 'Your districts \u00b7 2026 winners'}),
+    h('ul', {class: 'winner-rows'}, rows),
+    h('p', {class: 'note', text: (address ? 'For ' + address + '. ' : '') + 'District-wide totals from the NCSBE November 3, 2026 results file. District lines are simplified, so near a boundary confirm with the N.C. General Assembly district finder.'}));
+}
+
 /* ---------- Views ---------- */
 function setTabs() {
   document.querySelectorAll('[data-layer]').forEach(b => {
@@ -726,6 +935,16 @@ function controls(sorts, items) {
   sel.value = state.sort;
   draw();
   return [h('div', {class: 'controls'}, input, sel), holder];
+}
+/* registered voters (aggregate count from demographics/) for the Largest first sort */
+const regOf = fe => { const v = vget(fe._d, 'reg'); return Number.isFinite(v) ? v : null; };
+const regLabel = reg => reg == null ? 'Registered voters: no data' : fmt(reg) + ' registered voter' + (reg === 1 ? '' : 's');
+const SORT_SIZE = (a, b) => a.ypnc - b.ypnc || b.reg - a.reg || a.title.localeCompare(b.title);
+function helpFillMail(county) {
+  return 'mailto:' + YPNC_EMAIL + '?subject=' + encodeURIComponent('Precinct chair list — ' + county + ' County') + '&body=' + encodeURIComponent([
+    'County: ' + county + ' County', '',
+    'Here is a link to the ' + county + ' County Republican Party’s published precinct chair list:', '',
+    '(Link:)', '', 'Thanks for helping fill in the War Map.'].join('\n'));
 }
 function chairNote(name) {
   const d = chairData(name);
@@ -995,12 +1214,14 @@ async function selectCounty(name, {fly = true} = {}) {
       setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
       const c = await county26(name);
       if (token !== renderToken) return;
-      const items = c.features.map(fe => ({title: fe.properties.name + ' (' + fe.properties.id + ')', num: 'Not listed', cls: 'chair-open', onclick: () => selectPrecinct(name, fe.properties.id)}));
+      const items = c.features.map(fe => { const reg = regOf(fe); return {title: fe.properties.name + ' (' + fe.properties.id + ')', num: 'Not published', cls: 'chair-open', reg: reg ?? -1, ypnc: ypncOf(name, fe.properties.id) ? 0 : 1, sub: regLabel(reg), onclick: () => selectPrecinct(name, fe.properties.id)}; });
       setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back,
           lede: 'Official precinct chair roster not published on the county party website yet. Precincts are shown in the open style—select any precinct below to connect with YPNC and look into running.'}),
-        dates, profile,
+        shareControl(name), dates,
+        h('p', {class: 'note help-fill'}, h('a', {href: helpFillMail(name), text: 'Know your county’s precinct chair list? Help us fill this in →'})),
+        profile,
         h('div', {class: 'section'}, h('h3', {}, 'Precincts', h('small', {text: String(c.features.length)})),
-          ...controls([['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)]], items)));
+          ...controls([['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)], ['size', 'Largest first', SORT_SIZE]], items)));
       return;
     }
     setPanel(...head({eyebrow: 'Precinct Chairs', title: name + ' County', back, lede: 'Loading precincts…'}));
@@ -1009,16 +1230,18 @@ async function selectCounty(name, {fly = true} = {}) {
     const d = chairData(name), n = chairCounts(name), y = ypncCount(name);
     const items = c.features.map(fe => {
       const id = fe.properties.id, st = chairStatus(name, id), yp = !!ypncOf(name, id);
-      return {title: fe.properties.name + ' (' + id + ')', num: st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : '—', cls: st === 'filled' ? 'chair-filled' : 'chair-open', filled: st === 'filled' ? 1 : 0, ypnc: yp ? 0 : 1, badge: yp ? 'YPNC Candidate' : null, onclick: () => selectPrecinct(name, id)};
+      const reg = regOf(fe);
+      return {title: fe.properties.name + ' (' + id + ')', num: st === 'filled' ? 'Filled' : st === 'open' ? 'Open' : '—', cls: st === 'filled' ? 'chair-filled' : 'chair-open', filled: st === 'filled' ? 1 : 0, ypnc: yp ? 0 : 1, reg: reg ?? -1, sub: regLabel(reg), badge: yp ? 'YPNC Candidate' : null, onclick: () => selectPrecinct(name, id)};
     });
     const lede = [y ? y + ' YPNC confirmed candidate' + (y > 1 ? 's' : '') : null, d ? n.filled + ' of ' + n.total + ' precinct chairs filled' : 'Precinct chairs not compiled yet'].filter(Boolean).join(' · ');
     setPanel(...head({eyebrow: 'Precinct Chairs' + (d ? ' · as of ' + d.retrieved : ''), title: name + ' County', back,
         lede: lede + (d ? '. Filled and open status is from the county party website. Open precincts are gray' + (y ? '; YPNC candidates are shown with diagonal green stripes.' : '.') : '.')}),
+      shareControl(name),
       d ? h('p', {class: 'note chair-challenge', text: CHALLENGE_NOTE}) : null,
       dates,
       chairNote(name), profile,
       h('div', {class: 'section'}, h('h3', {}, 'Precincts', h('small', {text: String(c.features.length)})),
-        ...controls([['ypnc', 'YPNC candidates, then open', (a, b) => a.ypnc - b.ypnc || a.filled - b.filled || a.title.localeCompare(b.title)], ['open', 'Open first', (a, b) => a.filled - b.filled || a.title.localeCompare(b.title)], ['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)]], items)),
+        ...controls([['ypnc', 'YPNC candidates, then open', (a, b) => a.ypnc - b.ypnc || a.filled - b.filled || a.title.localeCompare(b.title)], ['open', 'Open first', (a, b) => a.ypnc - b.ypnc || a.filled - b.filled || a.title.localeCompare(b.title)], ['size', 'Largest first', SORT_SIZE], ['name', 'A–Z', (a, b) => a.title.localeCompare(b.title)]], items)),
       d?.note ? h('p', {class: 'note', text: d.note}) : null);
     return;
   }
@@ -1062,6 +1285,8 @@ async function selectPrecinct(county, id, {fly = true} = {}) {
   const resultsBlocks = contestsHere.map(ck => h('div', {class: 'section'}, h('h3', {text: contestLabel(ck)}), voteTable(ck, f._r[ck], {hideZero: true})));
   setPanel(
     ...head({eyebrow: county + ' County · Precinct ' + id, title: f.properties.name, back, lede: dLine + (dists.house?.length > 1 || dists.senate?.length > 1 || dists.congress?.length > 1 ? ' (split precinct: shares are of registered voters)' : '')}),
+    shareControl(county, id, f.properties.name),
+    addressHit?.key === county + '|' + id ? winnersBlock(dists, addressHit.address) : null,
     h('div', {class: 'actions'},
       h('button', {class: 'btn ' + (state.layer === 'chairs' ? '' : 'ghost'), type: 'button', onclick: () => { state.layer = 'chairs'; refresh(); }, text: 'Precinct Chairs'}),
       contests ? h('button', {class: 'btn ' + (state.layer === 'results' ? '' : 'ghost'), type: 'button', onclick: () => { state.layer = 'results'; refresh(); }, text: '2026 results'}) : null,
@@ -1082,13 +1307,20 @@ function ypncCta(county, id, name, st, y) {
       h('p', {class: 'ypnc-flag'}, h('i'), 'YPNC Confirmed Candidate'),
       h('p', {class: 'ypnc-copy', text: 'A Young Patriots NC-backed Patriot is running for this seat. Want to connect and show up to support them?'}),
       y.note ? h('p', {class: 'ypnc-note', text: y.note}) : null,
-      h('div', {class: 'ypnc-actions'}, h('a', {class: 'btn ypnc-btn', href, text: 'Connect to support →'}), dm));
+      h('div', {class: 'ypnc-actions'}, h('a', {class: 'btn ypnc-btn', href, text: 'Connect to support →'}), dm), ctaMore(county));
   }
   const href = mail('Precinct Chair Interest \u2014 ' + label, ['County: ' + county, 'Precinct: ' + id + ' (' + name + ')', 'Current status on the map: ' + statusText, '', 'My name:', 'My phone:', 'I am interested in (running for this seat / connecting with other Patriots here):', '']);
   return h('div', {class: 'section ypnc-cta'},
     h('h3', {text: 'Run for this precinct'}),
     h('p', {class: 'ypnc-copy', text: 'No YPNC candidate is listed for this precinct yet. Interested in running for precinct chair or connecting with other Patriots here?'}),
-    h('div', {class: 'ypnc-actions'}, h('a', {class: 'btn ypnc-btn', href, text: 'Reach out to run →'}), dm));
+    h('div', {class: 'ypnc-actions'}, h('a', {class: 'btn ypnc-btn', href, text: 'Reach out to run →'}), dm), ctaMore(county));
+}
+/* compiled counties: link to the county party page we cite; others: ask for the county party's published list */
+function ctaMore(county) {
+  const d = chairData(county);
+  return h('p', {class: 'ypnc-more'}, d
+    ? h('a', {class: 'ypnc-gop', href: d.source_url, target: '_blank', rel: 'noopener', text: 'Contact your county GOP →'})
+    : h('a', {class: 'ypnc-gop', href: helpFillMail(county), text: 'Know your county’s precinct chair list? Help us fill this in →'}));
 }
 function chairPrecinctBlock(county, id, name) {
   const st = chairStatus(county, id), d = chairData(county), y = ypncOf(county, id);
@@ -1183,6 +1415,7 @@ async function suggest() {
 }
 async function choose(r) {
   closeList();
+  addressHit = null;
   searchInput.value = r.name;
   status('');
   if (r.type === 'County') return selectCounty(r.county);
@@ -1215,6 +1448,7 @@ async function geocode(text) {
     if (controller !== geocoding) return;
     if (hits.length !== 1) { map.flyTo({center: point, zoom: 13, padding: padding()}); status('Matched ' + best.address + ', but no single 2026 precinct contains it.'); return; }
     if (state.layer !== 'results' && state.layer !== 'demographics' && state.layer !== 'chairs') state.layer = 'chairs';
+    addressHit = {key: hits[0].county + '|' + hits[0].id, address: best.address};
     await selectPrecinct(hits[0].county, hits[0].id, {fly: false});
     map.flyTo({center: point, zoom: Math.max(map.getZoom(), 13.5), padding: padding()});
     status(best.address + (best.attributes.Addr_type === 'StreetAddress' ? ' · position estimated along the street' : ''));

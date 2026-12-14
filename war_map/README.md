@@ -8,12 +8,25 @@ An interactive map of North Carolina on the geography used for the November 3, 2
 
 | Tab | Geography | Data |
 |---|---|---|
+| Precinct Chairs (default) | 2026 precincts and counties | Filled/Open precinct chair status compiled county by county from each county party's own website ([committee/chairs.json](committee/chairs.json)); 2027 precinct meeting and county convention dates from [../data/nc-conventions-2027.json](../data/nc-conventions-2027.json) |
 | 2026 results | 2026 precincts ([data2026/](data2026/)) and districts | November 3, 2026 NCSBE results, certified November 24, 2026 ([results2026/](results2026/)) |
 | Voters | 2026 precincts, counties, districts | NCSBE registration and 2026 turnout aggregates; Census 2020 P.L. 94-171 ([demographics/](demographics/)) |
 | NC House / NC Senate / U.S. House | Plans in effect for 2026 ([districts/](districts/)) | 2026 winners (members-elect) and sitting members |
 | 2024 President | 2024 precincts (NYT, [data/](data/)) | 2024 presidential results, historical |
 | Population | Counties | Census Vintage 2025 estimates (`../map-data.json`) |
-| County government, Precinct Chairs | Counties | TODO placeholders (see below) |
+| County government | Counties | County board party control is not assigned yet (TODO) |
+
+## Precinct Chairs layer
+
+- **Coverage.** 15 counties are compiled (Brunswick, Caldwell, Carteret, Cherokee, Craven, Currituck, Dare, Harnett, Haywood, Pender, Polk, Randolph, Stokes, Surry, Yadkin), each with its source URL and retrieval date in `committee/chairs.json`. Only Filled or Open is recorded, never names or contact details. The other 85 counties draw every precinct in the open style, labeled "Status not published by county party", which is not a verified vacancy.
+- **YPNC candidates.** Confirmed candidates (`ypnc_candidates` in `chairs.json`) are drawn with green diagonal stripes and pinned to the top of precinct lists.
+- **County panel.** Precinct list with sorts: YPNC candidates then open, Open first, **Largest first** (by registered voters from `demographics/`), and A–Z. Each row shows the precinct's registered-voter count. Uncompiled counties offer A–Z and Largest first.
+- **Precinct panel.** Tabs for Precinct Chairs, 2026 results, and Voters. The Precinct Chairs tab shows the status and a "Reach out to run →" CTA (mailto youngpatriotsNC@gmail.com, plus "DM @YPsofNCarolina on X"). Compiled counties also get "Contact your county GOP →", linking to the county party page cited as the source. Uncompiled counties get "Know your county's precinct chair list? Help us fill this in →", a prefilled email asking for a link to the county party's published list.
+- **Share.** County and precinct panels have a Share menu: Copy link (permalink such as `?county=Surry&precinct=11`), Download image (a 1200×630 PNG drawn client-side on a canvas), Download portrait (1080×1350), and the browser's native share sheet where `navigator.share` exists. Cards show the county or precinct shape and an honest status line: "N of M seats open" for compiled counties, "Precinct chair status not published — find your precinct" for the rest, and Filled/Open/not published for a precinct, with "Filled seats can still be challenged" where it applies.
+
+## Address search
+
+Street addresses and ZIP codes go to Esri's public geocoder, biased to North Carolina. When an address falls inside exactly one 2026 precinct, the precinct panel opens with **Your districts · 2026 winners**: the NC House, NC Senate, and U.S. House districts, each with its 2026 winner and district-wide vote share from `results2026/contests.json`. Uncontested races say "won unopposed". House District 62 is shown as leading, not certified, because it was still under recount. A district with no result in the data says so rather than guessing. Split precincts list each district with its share of the precinct's registered voters.
 
 ## Sources
 
@@ -28,8 +41,7 @@ An interactive map of North Carolina on the geography used for the November 3, 2
 ## TODO
 
 - ACS 5-year age and income by precinct are not built yet.
-
-- County party committee seat vacancies are not compiled. See [committee/README.md](committee/README.md).
+- Precinct chair status is compiled for 15 of 100 counties. See [committee/README.md](committee/README.md).
 - Municipal outlines are not included.
 - County board of commissioners party control is not assigned. See `../map-data.json`.
 
