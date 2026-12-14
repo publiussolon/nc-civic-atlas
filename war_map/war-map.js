@@ -734,6 +734,71 @@ function drawShape(g, info, [x0, y0, x1, y1]) {
   } else { path(cf.geometry); g.fillStyle = '#2a3a55'; g.fill('evenodd'); }
   path(cf.geometry); g.strokeStyle = '#c8d3e3'; g.lineWidth = 2; g.stroke();
 }
+/* 2027 precinct election / county convention dates for a card (data/nc-conventions-2027.json).
+   Unknown dates show the window the 2026 NCGOP Plan of Organization allows:
+   Section 3-301 (Annual Precinct Meeting "during the month of February" or, if held with the County Convention, "after February 14th and before April 1st")
+   Section 8-101 (County Convention "after February 14th and before April 1st"). */
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function cardDateText(ev) {
+  const full = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ev?.date || ''), month = /^(\d{4})-(\d{2})$/.exec(ev?.date || '');
+  if (full) { const dt = new Date(Date.UTC(+full[1], +full[2] - 1, +full[3])); return {value: WEEKDAYS[dt.getUTCDay()] + ', ' + MONTHS[+full[2] - 1] + ' ' + (+full[3]) + ', ' + full[1]}; }
+  if (month) return {value: MONTHS[+month[2] - 1] + ' ' + month[1], note: 'exact dates TBD'};
+  return null;
+}
+function cardDates(county) {
+  const c = convFor(county), ev = c?.events || [], reported = c?.status === 'reported';
+  const both = ev.filter(e => isPrecinctEv(e) && isConvEv(e)), prec = ev.filter(e => isPrecinctEv(e) && !isConvEv(e)), cv = ev.filter(e => isConvEv(e) && !isPrecinctEv(e));
+  const row = (label, e, tbdNote) => { const t = e && cardDateText(e); return t ? {label, value: t.value, note: t.note || null, reported} : {label, value: 'TBD', note: tbdNote, tbd: true}; };
+  let rows;
+  if (both.length && !prec.length && !cv.length) rows = [row('Precinct meetings & convention', both[0], 'window Feb 15 \u2013 Mar 31, 2027')];
+  else if (prec[0] && cv[0] && prec[0].date === cv[0].date) rows = [row('Precinct meetings & convention', cv[0], 'window Feb 15 \u2013 Mar 31, 2027')];
+  else rows = [row('Precinct elections', prec[0], 'window: during Feb 2027, or with the convention'), row('County convention', cv[0], 'window Feb 15 \u2013 Mar 31, 2027')];
+  const foot = ['Confirm with your county party.'];
+  if (rows.some(r => r.reported)) foot.push('Reported = not yet confirmed.');
+  if (rows.some(r => r.tbd)) foot.push('Windows: 2026 NCGOP Plan \u00a73-301, \u00a78-101.');
+  return {rows, foot: foot.join(' ')};
+}
+/* draws (or, with draw = false, measures) the dates panel; returns its height */
+function datesPanel(g, d, x0, y0, w, S, draw) {
+  const spacing = v => { if ('letterSpacing' in g) g.letterSpacing = v; };
+  const P = Math.round(18 * S), iw = w - 2 * P;
+  let y = y0 + P;
+  const ops = [];
+  ops.push(['cap', '2027 DATES', x0 + P, y + 15 * S, '#f07a80', 15 * S]); y += 15 * S + 6 * S;
+  for (const r of d.rows) {
+    y += 18 * S;
+    ops.push(['cap', r.label.toUpperCase(), x0 + P, y + 14 * S, '#a4b2c8', 14 * S]); y += 14 * S;
+    g.font = '400 ' + Math.round(30 * S) + 'px "DM Serif Display", Georgia, serif';
+    y += 34 * S;
+    ops.push(['serif', r.value, x0 + P, y, r.tbd ? '#eef2f8' : '#ffffff', 30 * S]);
+    if (r.reported) { const vw = g.measureText(r.value).width; ops.push(['pill', 'REPORTED', x0 + P + vw + 12 * S, y, 0, 12 * S]); }
+    if (r.note) {
+      g.font = '600 ' + Math.round(17 * S) + 'px Manrope, system-ui, sans-serif';
+      for (const line of wrapText(g, r.note, iw, 2)) { y += 23 * S; ops.push(['sans', line, x0 + P, y, '#c3cede', 17 * S]); }
+    }
+  }
+  y += 10 * S;
+  g.font = '600 ' + Math.round(14 * S) + 'px Manrope, system-ui, sans-serif';
+  for (const line of wrapText(g, d.foot, iw, 3)) { y += 19 * S; ops.push(['sans', line, x0 + P, y, '#8fa0b8', 14 * S]); }
+  y += P;
+  const height = y - y0;
+  if (!draw) return height;
+  g.fillStyle = '#101d33'; g.strokeStyle = '#2a3a55'; g.lineWidth = 2;
+  g.beginPath(); g.roundRect ? g.roundRect(x0, y0, w, height, 14 * S) : g.rect(x0, y0, w, height); g.fill(); g.stroke();
+  for (const [kind, text, x, yy, color, size] of ops) {
+    if (kind === 'cap') { g.font = '800 ' + Math.round(size) + 'px Manrope, system-ui, sans-serif'; spacing(Math.round(size / 6) + 'px'); g.fillStyle = color; g.fillText(text, x, yy); spacing('0px'); }
+    else if (kind === 'serif') { g.font = '400 ' + Math.round(size) + 'px "DM Serif Display", Georgia, serif'; g.fillStyle = color; g.fillText(text, x, yy); }
+    else if (kind === 'sans') { g.font = '600 ' + Math.round(size) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = color; g.fillText(text, x, yy); }
+    else if (kind === 'pill') {
+      g.font = '800 ' + Math.round(size) + 'px Manrope, system-ui, sans-serif'; spacing('1px');
+      const tw = g.measureText(text).width + 14 * S, ph = size + 10 * S;
+      g.fillStyle = '#3a2f10'; g.strokeStyle = '#e8c35a'; g.lineWidth = 1.5;
+      g.beginPath(); g.roundRect ? g.roundRect(x, yy - ph + 4 * S, tw, ph, ph / 2) : g.rect(x, yy - ph + 4 * S, tw, ph); g.fill(); g.stroke();
+      g.fillStyle = '#e8c35a'; g.fillText(text, x + 7 * S, yy - 2 * S); spacing('0px');
+    }
+  }
+  return height;
+}
 async function drawShareCard(info, W, H) {
   await fontsReady();
   try { await county26(info.county); } catch (e) { /* outline only */ }
@@ -753,31 +818,42 @@ async function drawShareCard(info, W, H) {
   g.fillStyle = '#f07a80'; g.font = '800 18px Manrope, system-ui, sans-serif'; spacing('4px');
   g.fillText('WAR MAP', tx, pad + 38);
   spacing('0px');
-  // shape
-  const box = portrait ? [pad, 700, W - pad, H - 200] : [770, 120, W - 56, H - 110];
-  drawShape(g, info, box);
+  const fy = H - (portrait ? 80 : 52), ruleY = fy - (portrait ? 56 : 44), limit = ruleY - 14;
+  const dates = cardDates(info.county);
   // text column
-  const tw = portrait ? W - 2 * pad : 650;
-  let y = portrait ? pad + 150 : pad + 120;
+  const tw = portrait ? W - 2 * pad : 620;
+  let y = portrait ? pad + 140 : pad + 110;
   g.fillStyle = '#f07a80'; g.font = '800 20px Manrope, system-ui, sans-serif'; spacing('3px');
   g.fillText(info.eyebrow.toUpperCase(), pad, y); spacing('0px');
-  y += portrait ? 26 : 18;
-  let fs = fitFont(g, info.title, tw, portrait ? 104 : 76, 40, 2);
+  y += portrait ? 22 : 16;
+  let fs = fitFont(g, info.title, tw, portrait ? 96 : 72, 40, 2);
   g.fillStyle = '#ffffff';
   for (const line of wrapText(g, info.title, tw, 2)) { y += fs * 1.02; g.fillText(line, pad, y); }
-  if (info.sub) { y += portrait ? 48 : 38; g.fillStyle = '#a4b2c8'; g.font = '600 ' + (portrait ? 32 : 26) + 'px Manrope, system-ui, sans-serif'; g.fillText(info.sub, pad, y); }
-  y += portrait ? 34 : 22;
+  if (info.sub) { y += portrait ? 44 : 36; g.fillStyle = '#a4b2c8'; g.font = '600 ' + (portrait ? 30 : 26) + 'px Manrope, system-ui, sans-serif'; g.fillText(info.sub, pad, y); }
+  y += portrait ? 30 : 22;
   g.fillStyle = '#c8323b'; g.fillRect(pad, y, 56, 4);
   y += 8;
-  fs = fitFont(g, info.status, tw, portrait ? 64 : 48, 30, portrait ? 3 : 2);
+  fs = fitFont(g, info.status, tw, portrait ? 58 : 46, 30, portrait ? 3 : 2);
   g.fillStyle = info.tone === 'open' ? '#f07a80' : info.tone === 'filled' ? '#e8c35a' : '#eef2f8';
   for (const line of wrapText(g, info.status, tw, portrait ? 3 : 2)) { y += fs * 1.1; g.fillText(line, pad, y); }
-  g.font = '600 ' + (portrait ? 28 : 22) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = '#c3cede';
-  y += portrait ? 18 : 8;
-  const fy = H - (portrait ? 80 : 52), limit = fy - (portrait ? 56 : 44) - 14;
-  for (const d of info.details) for (const line of wrapText(g, d, tw, 2)) { if (y + (portrait ? 42 : 32) > limit) break; y += portrait ? 42 : 32; g.fillText(line, pad, y); }
+  g.font = '600 ' + (portrait ? 26 : 21) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = '#c3cede';
+  y += portrait ? 14 : 8;
+  for (const d of info.details) for (const line of wrapText(g, d, tw, 2)) { if (y + (portrait ? 38 : 30) > limit) break; y += portrait ? 38 : 30; g.fillText(line, pad, y); }
+  if (portrait) {
+    // dates panel full width under the text, county shape in the space left
+    const S = 1.35, pw = W - 2 * pad, ph = datesPanel(g, dates, pad, 0, pw, S, false);
+    const py = Math.min(y + 36, limit - 10 - ph - 150);
+    datesPanel(g, dates, pad, py, pw, S, true);
+    drawShape(g, info, [pad + 40, py + ph + 30, W - pad - 40, limit - 6]);
+  } else {
+    // right column: smaller shape on top, dates panel under it
+    const x0 = 724, pw = W - 56 - x0, ph = datesPanel(g, dates, x0, 0, pw, 1, false);
+    const py = limit - ph;
+    datesPanel(g, dates, x0, py, pw, 1, true);
+    drawShape(g, info, [x0 + 20, 70, W - 76, py - 18]);
+  }
   // footer
-  g.fillStyle = '#2a3a55'; g.fillRect(pad, fy - (portrait ? 56 : 44), W - 2 * pad, 2);
+  g.fillStyle = '#2a3a55'; g.fillRect(pad, ruleY, W - 2 * pad, 2);
   g.fillStyle = '#ffffff'; g.font = '800 ' + (portrait ? 32 : 26) + 'px Manrope, system-ui, sans-serif';
   g.fillText(SHARE_SITE, pad, fy);
   g.fillStyle = '#f07a80'; g.textAlign = 'right'; g.fillText(SHARE_X, W - pad, fy); g.textAlign = 'left';
