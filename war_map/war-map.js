@@ -1456,7 +1456,9 @@ async function selectDistrict(kind, d, {fly = true} = {}) {
 
 /* ---------- Search ---------- */
 const searchInput = $('search-input'), list = $('suggestions');
-let suggestions = [], active = -1, geocoding;
+let suggestions = [], localSug = [], remoteSug = [], active = -1, geocoding, remoteTimer, remoteCtl, remoteHint = '';
+const ESRI = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/';
+const NC_EXTENT = '-84.4,33.8,-75.4,36.6';
 const normalize = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 let placeRows = null;
 async function placeIndex() {
@@ -1469,37 +1471,90 @@ async function placeIndex() {
   return placeRows = rows;
 }
 const looksLikeAddress = q => /^\d+[\w-]*\s+\S/.test(q) || /^\d{5}(-\d{4})?$/.test(q);
-function closeList() { list.hidden = true; searchInput.setAttribute('aria-expanded', 'false'); searchInput.removeAttribute('aria-activedescendant'); active = -1; }
+function closeList() { clearTimeout(remoteTimer); remoteCtl?.abort(); list.hidden = true; searchInput.setAttribute('aria-expanded', 'false'); searchInput.removeAttribute('aria-activedescendant'); active = -1; }
 function highlight(i) {
   active = i;
   [...list.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
   if (i >= 0) { searchInput.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({block: 'nearest'}); }
 }
+function renderList() {
+  suggestions = [...localSug, ...remoteSug];
+  const kids = suggestions.map((r, i) => h('li', {id: 'sg-' + i, role: 'option', 'aria-selected': 'false', onmousedown: e => { e.preventDefault(); choose(r); }}, r.name, h('small', {text: r.type + ' \u00b7 ' + r.context})));
+  if (remoteHint) kids.push(h('li', {class: 'sg-hint', role: 'presentation', text: remoteHint}));
+  list.replaceChildren(...kids);
+  const open = kids.length > 0;
+  list.hidden = !open;
+  searchInput.setAttribute('aria-expanded', String(open));
+  searchInput.removeAttribute('aria-activedescendant');
+  active = -1;
+  if (open) requestAnimationFrame(keepListVisible);
+}
+function keepListVisible() {
+  if (list.hidden) return;
+  const vv = window.visualViewport, bottom = vv ? vv.offsetTop + vv.height : innerHeight;
+  const over = list.getBoundingClientRect().bottom - bottom + 12;
+  if (over > 0) window.scrollBy({top: over, behavior: 'smooth'});
+}
 async function suggest() {
   const raw = searchInput.value.trim(), q = normalize(raw);
-  if (q.length < 2 || looksLikeAddress(raw)) { suggestions = []; closeList(); return; }
-  let rows;
-  try { rows = await placeIndex(); } catch { return; }
-  if (normalize(searchInput.value) !== q) return;
-  const words = q.split(' ');
-  const rank = r => (r.key === q ? 0 : r.key.startsWith(q) ? 1 : r.key.includes(q) ? 2 : 3) + (r.type === 'County' ? 0 : r.type === 'District' ? .1 : .2);
-  suggestions = rows.filter(r => words.every(w => r.text.includes(w))).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, 8);
-  list.replaceChildren(...suggestions.map((r, i) => h('li', {id: 'sg-' + i, role: 'option', 'aria-selected': 'false', onmousedown: e => { e.preventDefault(); choose(r); }}, r.name, h('small', {text: r.type + ' · ' + r.context}))));
-  list.hidden = !suggestions.length;
-  searchInput.setAttribute('aria-expanded', String(!!suggestions.length));
-  active = -1;
+  clearTimeout(remoteTimer); remoteCtl?.abort();
+  remoteSug = []; remoteHint = '';
+  if (q.length < 2) { localSug = []; suggestions = []; closeList(); return; }
+  if (looksLikeAddress(raw)) localSug = [];
+  else {
+    let rows;
+    try { rows = await placeIndex(); } catch { rows = null; }
+    if (normalize(searchInput.value) !== q) return;
+    if (rows) {
+      const words = q.split(' ');
+      const rank = r => (r.key === q ? 0 : r.key.startsWith(q) ? 1 : r.key.includes(q) ? 2 : 3) + (r.type === 'County' ? 0 : r.type === 'District' ? .1 : .2);
+      localSug = rows.filter(r => words.every(w => r.text.includes(w))).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, 8);
+    }
+  }
+  renderList();
+  if (raw.length >= 4) remoteTimer = setTimeout(() => addressSuggest(raw), 300);
+}
+/* Type-ahead addresses from Esri's /suggest (same service as the lookup below), limited to a North Carolina extent. */
+async function addressSuggest(raw) {
+  remoteCtl?.abort();
+  const ctl = remoteCtl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  const addr = looksLikeAddress(raw);
+  try {
+    const query = new URLSearchParams({text: raw, countryCode: 'USA', searchExtent: NC_EXTENT, category: 'Address,Postal,Populated Place',
+      location: '-79.8,35.5', maxSuggestions: '10', f: 'json'});
+    const r = await fetch(ESRI + 'suggest?' + query, {signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+    if (!r.ok) throw Error('suggest');
+    const data = await r.json();
+    if (ctl !== remoteCtl || searchInput.value.trim() !== raw) return;
+    const seen = new Set();
+    const rows = (data.suggestions || []).filter(x => x.magicKey && !x.isCollection && /,\s*NC\b/.test(x.text)).map(x => {
+      const t = x.text.replace(/,\s*USA/, '');
+      const street = /^\d/.test(t);
+      const place = t.split(', ').length <= 3;
+      return {type: street ? 'Address' : place ? 'Place' : 'Street', name: t, magicKey: x.magicKey, context: street ? 'Tap to find your precinct' : place ? 'Show on the map' : 'Add your house number'};
+    }).filter(x => !seen.has(x.name) && seen.add(x.name)).slice(0, addr ? 6 : 4);
+    remoteSug = rows;
+    remoteHint = !rows.length && addr ? 'Keep typing your full street address' : '';
+    renderList();
+  } catch (e) {
+    if (ctl !== remoteCtl || searchInput.value.trim() !== raw) return;
+    remoteSug = []; remoteHint = addr ? 'Keep typing your full street address, then press Find' : '';
+    renderList();
+  } finally { clearTimeout(timer); }
 }
 async function choose(r) {
   closeList();
   addressHit = null;
   searchInput.value = r.name;
   status('');
+  if (r.magicKey) return geocode(r.name, r.magicKey);
   if (r.type === 'County') return selectCounty(r.county);
   if (r.type === 'Precinct') return selectPrecinct(r.county, r.id);
   if (r.type === 'District') { state.layer = r.kind; state.county = null; await refresh(); return selectDistrict(r.kind, r.d); }
 }
 function clearMarker() { marker?.remove(); marker = null; }
-async function geocode(text) {
+async function geocode(text, magicKey) {
   geocoding?.abort();
   const controller = geocoding = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
@@ -1507,7 +1562,8 @@ async function geocode(text) {
   try {
     const query = new URLSearchParams({SingleLine: /\bNC\b|north carolina/i.test(text) ? text : text + ', NC', sourceCountry: 'USA',
       searchExtent: '-87.5,31.5,-72.5,38.8', outFields: 'Addr_type,RegionAbbr', outSR: '4326', maxLocations: '6', f: 'json'});
-    const r = await fetch('https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?' + query, {signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+    if (magicKey) query.set('magicKey', magicKey);
+    const r = await fetch(ESRI + 'findAddressCandidates?' + query, {signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
     if (!r.ok) throw Error('geocode');
     const result = await r.json();
     if (controller !== geocoding) return;
@@ -1540,7 +1596,7 @@ function wireSearch() {
     if (list.hidden) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); highlight(Math.min(active + 1, suggestions.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(Math.max(active - 1, -1)); }
-    else if (e.key === 'Escape') closeList();
+    else if (e.key === 'Escape') { e.preventDefault(); closeList(); }
   });
   $('search').addEventListener('submit', async e => {
     e.preventDefault();
