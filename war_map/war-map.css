@@ -282,11 +282,7 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 /* Share menu */
 .share { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 4px; }
 .share-btn { padding: 8px 14px; color: var(--text); }
-.share-btn::before { content: "\2197"; margin-right: 6px; font-weight: 800; }
-.share-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 6; min-width: 250px; padding: 6px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 30px #000a; }
-.share-menu[hidden] { display: none; }
-.share-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--text); font: 600 .88rem var(--sans); padding: 10px 12px; border-radius: 8px; cursor: pointer; }
-.share-menu button:hover, .share-menu button:focus-visible { background: var(--raise); outline: none; }
+.share .btn:disabled { opacity: .6; cursor: progress; }
 .share-msg { font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
 /* District winners for an address */
 .winner-rows { list-style: none; margin: 8px 0 0; padding: 0; }

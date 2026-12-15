@@ -671,19 +671,20 @@ function shareInfo(county, id, pname) {
   const d = chairData(county), y = id ? ypncOf(county, id) : null;
   const src = d ? 'Source: ' + county + ' County GOP website, retrieved ' + niceDate(d.retrieved) : null;
   if (!id) {
-    if (!d) return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: 'Precinct chair status not published \u2014 find your precinct', tone: 'unknown', details: ['The county party has not published its list online.']};
+    if (!d) return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: 'Precinct chair status not published \u2014 find your precinct', tone: 'unknown', explain: 'A precinct chair leads the local Republican Party in one voting precinct. Every precinct elects its chair in 2027.', details: ['The county party has not published its list online.']};
     const v = Object.values(d.precincts || {}), open = v.filter(x => x === 'open').length, filled = v.filter(x => x === 'filled').length;
-    return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: open + ' of ' + v.length + ' seats open', tone: open ? 'open' : 'filled',
-      details: [filled ? 'Filled seats can still be challenged' : null, src].filter(Boolean)};
+    return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: open + ' of ' + v.length + ' precinct chair seats open', tone: open ? 'open' : 'filled', explain: 'A precinct chair leads the local Republican Party in one voting precinct. Open = no chair listed. Filled = one is listed, but every seat is up for election in 2027.',
+      details: [src].filter(Boolean)};
   }
   const st = chairStatus(county, id);
   const status = !d ? 'Precinct chair status not published' : st === 'filled' ? 'Precinct chair seat: Filled' : st === 'open' ? 'Precinct chair seat: Open' : 'Not on the county party\u2019s list';
   return {county, id, eyebrow: 'Precinct Chairs \u00b7 ' + county + ' County', title: pname && pname !== id ? pname : 'Precinct ' + id, sub: pname && pname !== id ? 'Precinct ' + id : null,
+    explain: !d ? 'A precinct chair leads the local Republican Party in one voting precinct. Every precinct elects its chair in 2027.' : st === 'open' ? 'A precinct chair leads the local Republican Party in one voting precinct. Open = the county party lists no chair. The seat is up for election in 2027.' : st === 'filled' ? 'A precinct chair leads the local Republican Party in one voting precinct. Filled = a chair is listed, but the seat is up for election in 2027.' : 'A precinct chair leads the local Republican Party in one voting precinct.',
     status, tone: !d ? 'unknown' : st === 'filled' ? 'filled' : st === 'open' ? 'open' : 'unknown',
-    details: [y ? 'YPNC confirmed candidate running here' : null, st === 'filled' ? 'Filled seats can still be challenged' : null, !d ? 'The county party has not published its list online.' : src].filter(Boolean)};
+    details: [y ? 'YPNC confirmed candidate running here' : null, !d ? 'The county party has not published its list online.' : src].filter(Boolean)};
 }
 const fontsReady = once(async () => {
-  try { await Promise.all(['400 64px "DM Serif Display"', '800 24px Manrope', '600 24px Manrope'].map(f => document.fonts.load(f))); } catch (e) { /* system fonts */ }
+  try { await Promise.all(['400 64px "DM Serif Display"', '800 24px Manrope', '700 24px Manrope', '600 24px Manrope'].map(f => document.fonts.load(f))); await document.fonts.ready; } catch (e) { /* system fonts */ }
 });
 const badgeImage = once(() => new Promise(resolve => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => resolve(null); im.src = '../assets/nc-badge.png'; }));
 function wrapText(g, text, maxW, maxLines = 3) {
@@ -752,7 +753,7 @@ function cardDates(county) {
   let rows;
   if (both.length && !prec.length && !cv.length) rows = [row('Precinct meetings & convention', both[0], 'window Feb 15 \u2013 Mar 31, 2027')];
   else if (prec[0] && cv[0] && prec[0].date === cv[0].date) rows = [row('Precinct meetings & convention', cv[0], 'window Feb 15 \u2013 Mar 31, 2027')];
-  else rows = [row('Precinct elections', prec[0], 'window: during Feb 2027, or with the convention'), row('County convention', cv[0], 'window Feb 15 \u2013 Mar 31, 2027')];
+  else rows = [row('Precinct meeting', prec[0], 'window: during Feb 2027, or with the convention'), row('County convention', cv[0], 'window Feb 15 \u2013 Mar 31, 2027')];
   const foot = ['Confirm with your county party.'];
   if (rows.some(r => r.reported)) foot.push('Reported = not yet confirmed.');
   if (rows.some(r => r.tbd)) foot.push('Windows: 2026 NCGOP Plan \u00a73-301, \u00a78-101.');
@@ -799,7 +800,7 @@ function datesPanel(g, d, x0, y0, w, S, draw) {
   }
   return height;
 }
-async function drawShareCard(info, W, H) {
+async function drawShareCard(info, W, H, tag) {
   await fontsReady();
   try { await county26(info.county); } catch (e) { /* outline only */ }
   const badge = await badgeImage();
@@ -836,9 +837,10 @@ async function drawShareCard(info, W, H) {
   fs = fitFont(g, info.status, tw, portrait ? 58 : 46, 30, portrait ? 3 : 2);
   g.fillStyle = info.tone === 'open' ? '#f07a80' : info.tone === 'filled' ? '#e8c35a' : '#eef2f8';
   for (const line of wrapText(g, info.status, tw, portrait ? 3 : 2)) { y += fs * 1.1; g.fillText(line, pad, y); }
-  g.font = '600 ' + (portrait ? 26 : 21) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = '#c3cede';
-  y += portrait ? 14 : 8;
-  for (const d of info.details) for (const line of wrapText(g, d, tw, 2)) { if (y + (portrait ? 38 : 30) > limit) break; y += portrait ? 38 : 30; g.fillText(line, pad, y); }
+  if (info.explain) { const ef = '600 ' + (portrait ? 27 : 19) + 'px Manrope, system-ui, sans-serif'; g.font = ef; g.fillStyle = '#eef2f8'; y += portrait ? 16 : 10; for (const line of wrapText(g, info.explain, tw, 5)) { y += portrait ? 38 : 27; g.fillText(line, pad, y); } y += portrait ? 6 : 2; }
+  g.font = '600 ' + (portrait ? 24 : 18) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = '#a4b2c8';
+  y += portrait ? 10 : 6;
+  for (const d of info.details) for (const line of wrapText(g, d, tw, 2)) { if (y + (portrait ? 38 : 30) > limit) break; y += portrait ? 34 : 26; g.fillText(line, pad, y); }
   if (portrait) {
     // dates panel full width under the text, county shape in the space left
     const S = 1.35, pw = W - 2 * pad, ph = datesPanel(g, dates, pad, 0, pw, S, false);
@@ -857,16 +859,138 @@ async function drawShareCard(info, W, H) {
   g.fillStyle = '#ffffff'; g.font = '800 ' + (portrait ? 32 : 26) + 'px Manrope, system-ui, sans-serif';
   g.fillText(SHARE_SITE, pad, fy);
   g.fillStyle = '#f07a80'; g.textAlign = 'right'; g.fillText(SHARE_X, W - pad, fy); g.textAlign = 'left';
+  if (tag) drawPageTag(g, W, tag, portrait);
   return cv;
 }
+const SANS = (wt, s) => wt + ' ' + Math.round(s) + 'px Manrope, system-ui, sans-serif', SERIF = s => '400 ' + Math.round(s) + 'px "DM Serif Display", Georgia, serif';
+function drawPageTag(g, W, text, portrait) {
+  const pad = portrait ? 80 : 64;
+  g.font = '800 ' + (portrait ? 24 : 20) + 'px Manrope, system-ui, sans-serif';
+  const tw = g.measureText(text).width + (portrait ? 30 : 26), th = portrait ? 40 : 34, x = W - pad - tw, y = pad - 24;
+  g.fillStyle = '#1b2b47'; g.strokeStyle = '#3a4c6a'; g.lineWidth = 1.5;
+  g.beginPath(); g.roundRect(x, y, tw, th, th / 2); g.fill(); g.stroke();
+  g.fillStyle = '#eef2f8'; g.textAlign = 'center'; g.fillText(text, x + tw / 2, y + th / 2 + (portrait ? 8 : 7)); g.textAlign = 'left';
+}
+function wrapAll(g, text, maxW) { const words = text.split(' '), lines = []; let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
+
+/* ---------- Card 2 of 2: how to run for precinct leadership ----------
+   Every rule below is stated in the 2026 NCGOP Plan of Organization (sections cited on the card). Dates come from cardDates();
+   a time shows only when the event carries a time_source URL (the county party's own listing); a venue shows only when the event carries a location_source URL. */
+const cardTimeText = (e, c) => { const t = e?.time || ''; return e?.time_source && c?.status !== 'reported' && /\d{1,2}(:\d{2})?\s*[ap]\.?m/i.test(t) && !/unverified|not |tbd/i.test(t) ? t : null; };
+const cardLocText = e => e?.location && e.location_source ? e.location.replace(/\.(?=\s|,|$)/g, '').replace(/,?\s+\d{5}(-\d{4})?$/, '').trim() : null;
+function runBoxes(county) {
+  const c = convFor(county), ev = c?.events || [], d = cardDates(county);
+  const prec = d.rows.find(r => /^Precinct/.test(r.label)) || d.rows[0], cv = d.rows.find(r => /convention/i.test(r.label) && !/^Precinct meetings/.test(r.label)) || d.rows[d.rows.length - 1];
+  const precEv = ev.find(isPrecinctEv), convEv = ev.find(e => isConvEv(e) && !isPrecinctEv(e)) || ev.find(isConvEv);
+  const box = (label, row, e) => ({label, tbd: !!row.tbd, value: row.tbd ? 'TBD' : row.value + (row.reported ? ' (reported)' : ''),
+    note: row.tbd ? row.note : [row.tbd ? null : cardTimeText(e, c), row.note].filter(Boolean).join('; ') || null, loc: cardLocText(e)});
+  return {prec: box('Precinct meeting', prec, precEv), conv: box('County convention', cv, convEv)};
+}
+function runContent(info) {
+  const where = info.id ? (info.sub ? info.title + ' \u00b7 Precinct ' + info.id : 'Precinct ' + info.id) + ' \u00b7 ' + info.county + ' County' : info.county + ' County';
+  const B = runBoxes(info.county);
+  return {
+    cap: 'Run for your precinct \u00b7 ' + where, head: 'How to run for precinct leadership', why: 'These seats are filled by the people who show up. Precinct leadership is the foundation of the party.',
+    steps: [
+      {title: 'Know your precinct.', body: 'Not sure? Enter your address on the War Map at youngpatriotsNC.com/war_map to find it.'},
+      {title: 'Go to your precinct meeting.', body: 'Currently scheduled for the date and time below. Always confirm with your county GOP. If no date is posted, it will show as TBD.', chip: B.prec},
+      {title: 'Show up and sign in.', body: 'You must be a registered Republican living in the precinct. Register by Jan\u00a031, or by the meeting if you moved in or turned 18 this year.'},
+      {title: 'Nominate yourself.', body: 'Anyone there can nominate anyone, even themselves. Positions: Chair, Vice Chair, or Secretary. You can also be elected as a Delegate (or Alternate) to the county convention.'},
+      {title: 'County convention.', body: 'If you\u2019re elected Chair, Vice Chair, Secretary, or as a Delegate, you may go on to the county convention. Delegates are chosen at the precinct meeting, so ask to be one.', chip: B.conv}
+    ],
+    ctaHead: 'Want help running?', ctaBody: 'Reach out and we\u2019ll mark your precinct as backed by YPNC on the War Map and help you coordinate people who can show up and vote for you.',
+    ctaLine: 'youngpatriotsNC@gmail.com  \u00b7  DM @YPsofNCarolina on X',
+    src: 'Rules: 2026 NCGOP Plan \u00a71-202, \u00a73-101, \u00a73-301\u20133-306, \u00a78-101, \u00a79-602. Confirm with your county party.'
+  };
+}
+async function drawRunCard(info, W, H, tag) {
+  await fontsReady();
+  const badge = await badgeImage();
+  const C = runContent(info);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), pad = 72;
+  const spacing = v => { if ('letterSpacing' in g) g.letterSpacing = v; };
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#13223b'); bg.addColorStop(1, '#0a1424');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#c8323b'; g.fillRect(0, 0, W, 10);
+  g.textBaseline = 'alphabetic';
+  let tx = pad;
+  if (badge) { g.drawImage(badge, pad, pad - 18, 64, 64); tx = pad + 80; }
+  g.fillStyle = '#eef2f8'; g.font = '800 22px Manrope, system-ui, sans-serif'; spacing('3px');
+  g.fillText('YOUNG PATRIOTS OF NORTH CAROLINA', tx, pad + 8);
+  g.fillStyle = '#f07a80'; g.font = '800 18px Manrope, system-ui, sans-serif'; spacing('4px');
+  g.fillText('WAR MAP', tx, pad + 38); spacing('0px');
+  drawPageTag(g, W, tag, true);
+  const fy = H - 72, ruleY = fy - 50, limit = ruleY - 8;
+  const Z = {det: 23, why: 22, cap: 19, head: 48, title: 34, body: 28, num: 46, gap: 18, chipL: 17, chipV: 28, cta: 28, ctaCap: 19, src: 18};
+  function layout(k, draw) {
+    const ops = [], O = f => ops.push(f), FL = {body: .9, title: .88, chipV: .85, cta: .88, det: .92, cap: .95, why: .95, chipL: .95, ctaCap: .95, src: .95, gap: .6, head: .88, num: .85}, z = key => Z[key] * (FL[key] ? Math.max(k, FL[key]) : k);
+    const capT = (t, x, y, s, color) => O(() => { g.font = SANS(800, s); spacing(Math.round(s / 6) + 'px'); g.fillStyle = color; g.fillText(t.toUpperCase(), x, y); spacing('0px'); });
+    const txt = (t, x, y, font, color) => O(() => { g.font = font; g.fillStyle = color; g.fillText(t, x, y); });
+    const lines = (arr, x, y, font, color, lh) => { for (const l of arr) { y += lh; txt(l, x, y, font, color); } return y; };
+    let y = pad + 92;
+    capT(C.cap, pad, y, z('cap'), '#f07a80');
+    g.font = SERIF(z('head'));
+    y = lines(wrapAll(g, C.head, W - 2 * pad), pad, y + 8 * k, SERIF(z('head')), '#ffffff', z('head') * 1.1);
+    g.font = SANS(600, z('why')); y = lines(C.why.split(/(?<=\.) /), pad, y + 2 * k, SANS(600, z('why')), '#8fa0b8', z('why') * 1.3);
+    const tops = [];
+    for (let i = 0; i < C.steps.length; i++) {
+      const s = C.steps[i]; y += z('gap') * (i ? 1 : .8);
+      const num = z('num'), ix = pad + num + 22 * k, iw = W - pad - ix, top = y; tops.push(top);
+      O(() => { g.fillStyle = '#c8323b'; g.beginPath(); g.arc(pad + num / 2, top + num / 2, num / 2, 0, 2 * Math.PI); g.fill(); g.font = SANS(800, num * .55); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(String(i + 1), pad + num / 2, top + num * .7); g.textAlign = 'left'; });
+      let yy = top + z('title') * .8;
+      txt(s.title, ix, yy, SANS(800, z('title')), '#ffffff');
+      g.font = SANS(800, z('title')); const tw0 = g.measureText(s.title).width; g.font = SANS(600, z('body')); const bw0 = g.measureText(s.body).width;
+      if (s.inline && tw0 + 16 * k + bw0 <= iw) { txt(s.body, ix + tw0 + 16 * k, yy, SANS(600, z('body')), '#d6deea'); y = Math.max(yy + 6 * k, top + z('num')); continue; }
+      const bl = wrapAll(g, s.body, iw - 8 * k); for (const l of bl) { yy += z('body') * 1.22; const ly = yy; O(() => { const f = SANS(600, z('body')), j = l.indexOf('Jan\u00a031'); g.font = f; g.fillStyle = '#d6deea'; if (j < 0) { g.fillText(l, ix, ly); return; } const pre = l.slice(0, j); g.fillText(pre, ix, ly); const w1 = g.measureText(pre).width; g.font = SANS(800, z('body')); g.fillStyle = '#ffffff'; g.fillText('Jan 31', ix + w1, ly); const w2 = g.measureText('Jan 31').width; g.font = f; g.fillStyle = '#d6deea'; g.fillText(l.slice(j + 6), ix + w1 + w2, ly); }); }
+      if (s.chip) {
+        yy += 12 * k;
+        const tbd = !!s.chip.tbd; let val = tbd ? 'TBD' : s.chip.value, note = s.chip.note || null; const inl = !tbd && note && note.length <= 20; if (inl) { val = val + ' \u00b7 ' + note; note = null; }
+        g.font = SANS(600, z('det')); const nl = note ? wrapAll(g, note, iw - 40 * k) : []; const locT = s.chip.loc ? 'Location: ' + s.chip.loc : 'Location: TBD'; const ll = wrapAll(g, locT, iw - 40 * k);
+        const ch = 10 * k + z('chipL') + 6 * k + (tbd ? z('chipV') * 1.15 : z('chipV') * 1.2) + (nl.length + ll.length) * z('det') * 1.2 + 12 * k, cy = yy;
+        O(() => { g.fillStyle = '#101d33'; g.strokeStyle = '#3a4c6a'; g.lineWidth = 2; g.beginPath(); g.roundRect(ix, cy, iw, ch, 12); g.fill(); g.stroke(); g.fillStyle = '#e8c35a'; g.fillRect(ix, cy + 10, 5, ch - 20); });
+        let cy2 = cy + 10 * k + z('chipL'); capT(s.chip.label, ix + 22 * k, cy2, z('chipL'), '#e8c35a');
+        cy2 += z('chipV') * 1.2; O(() => { g.font = SERIF(z('chipV') * 1.25); g.fillStyle = '#ffffff'; g.fillText(val, ix + 22 * k, cy2); });
+        let ly2 = cy2 - 4 * k; if (nl.length) ly2 = lines(nl, ix + 22 * k, ly2, SANS(600, z('det')), '#c3cede', z('det') * 1.2); lines(ll, ix + 22 * k, ly2, SANS(600, z('det')), s.chip.loc ? '#c3cede' : '#8fa0b8', z('det') * 1.2);
+        yy = cy + ch;
+      }
+      y = Math.max(yy, top + num);
+    }
+    // dotted connector between step badges
+    for (let i = 0; i < tops.length - 1; i++) { const a = tops[i] + z('num') + 4 * k, b = tops[i + 1] - 4 * k, x = pad + z('num') / 2; if (b - a > 6) O(() => { g.strokeStyle = '#3a4c6a'; g.lineWidth = 3; g.setLineDash([2, 8]); g.beginPath(); g.moveTo(x, a); g.lineTo(x, b); g.stroke(); g.setLineDash([]); }); }
+    // contact box
+    const pw = W - 2 * pad; g.font = SANS(600, z('cta') * .95); const cbl = wrapAll(g, C.ctaBody, pw - 52); const c0 = y + z('gap'), ch = z('ctaCap') + cbl.length * z('cta') * .95 * 1.3 + 10 * k + z('cta') * 1.4 + 28 * k;
+    ops.unshift(() => { g.fillStyle = '#2a1520'; g.strokeStyle = '#c8323b'; g.lineWidth = 2; g.beginPath(); g.roundRect(pad, c0, pw, ch, 14); g.fill(); g.stroke(); });
+    capT(C.ctaHead, pad + 26, c0 + 18 * k + z('ctaCap'), z('ctaCap'), '#f07a80');
+    const cby = lines(cbl, pad + 26, c0 + 18 * k + z('ctaCap') + 4 * k, SANS(600, z('cta') * .95), '#e6d3d6', z('cta') * .95 * 1.3); txt(C.ctaLine, pad + 26, cby + 6 * k + z('cta') * 1.2, SANS(800, z('cta')), '#ffffff');
+    let bottom = c0 + ch;
+    g.font = SANS(600, z('src')); const sl = wrapAll(g, C.src, pw);
+    lines(sl, pad, bottom + 6 * k, SANS(600, z('src')), '#8fa0b8', z('src') * 1.3);
+    bottom += 10 * k + sl.length * z('src') * 1.3;
+    if (draw) ops.forEach(f => f());
+    return {need: bottom, limit};
+  }
+  let k = 1.0;
+  for (; k > .45; k -= .01) { const r = layout(k, false); if (r.need <= r.limit) break; }
+  layout(k, true);
+  g.fillStyle = '#2a3a55'; g.fillRect(pad, ruleY, W - 2 * pad, 2);
+  g.fillStyle = '#ffffff'; g.font = SANS(800, 32); g.fillText(SHARE_SITE, pad, fy);
+  g.fillStyle = '#f07a80'; g.textAlign = 'right'; g.fillText(SHARE_X, W - pad, fy); g.textAlign = 'left';
+  cv.__scale = k; cv.__bodyPx = Z.body * Math.max(k, .9); cv.__need = layout(k, false);
+  return cv;
+}
+
 const cardBlob = cv => new Promise((resolve, reject) => cv.toBlob(b => b ? resolve(b) : reject(Error('png')), 'image/png'));
-const cardName = (info, W, H) => 'ypnc-war-map-' + slug(info.county) + (info.id ? '-precinct-' + info.id : '') + (H > W ? '-portrait' : '') + '.png';
-async function downloadCard(info, W, H) {
-  const blob = await cardBlob(await drawShareCard(info, W, H));
-  const url = URL.createObjectURL(blob);
-  const a = h('a', {href: url, download: cardName(info, W, H)});
+const cardName = (info, n) => 'ypnc-' + slug(info.county) + (info.id ? '-precinct-' + info.id : '') + '-' + n + 'of2.png';
+/* the two share cards, portrait 1080 x 1350: 1/2 county or precinct info, 2/2 how to run */
+async function makeCards(info) {
+  const cards = [await drawShareCard(info, 1080, 1350, '1/2'), await drawRunCard(info, 1080, 1350, '2/2')];
+  return Promise.all(cards.map(async (cv, i) => new File([await cardBlob(cv)], cardName(info, i + 1), {type: 'image/png'})));
+}
+function downloadFile(file) {
+  const url = URL.createObjectURL(file), a = h('a', {href: url, download: file.name});
   document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  setTimeout(() => URL.revokeObjectURL(url), 8000);
 }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall back */ }
@@ -877,41 +1001,27 @@ async function copyText(text) {
   return ok;
 }
 const shareText = info => info.title + (info.id ? ' (' + info.county + ' County)' : '') + ': ' + info.status + '. ' + SHARE_X;
-async function nativeShare(info, link) {
-  try {
-    const file = new File([await cardBlob(await drawShareCard(info, 1200, 630))], cardName(info, 1200, 630), {type: 'image/png'});
-    const data = {title: 'War Map \u00b7 ' + info.title, text: shareText(info), url: link};
-    if (navigator.canShare?.({...data, files: [file]})) await navigator.share({...data, files: [file]});
-    else await navigator.share(data);
-    return 'Shared';
-  } catch (e) { return e.name === 'AbortError' ? '' : 'Sharing is not available here. Use Copy link.'; }
+/* phones: the native share sheet with both cards; everywhere else (or if sharing fails): download both files */
+async function shareCards(info, link) {
+  const files = await makeCards(info);
+  const data = {title: 'War Map \u00b7 ' + info.title, text: shareText(info), url: link};
+  if (window.matchMedia?.('(pointer: coarse)').matches && navigator.canShare?.({files})) {
+    try { await navigator.share({...data, files}); return 'Shared'; }
+    catch (e) { if (e.name === 'AbortError') return ''; /* otherwise fall through to download */ }
+  }
+  for (const f of files) { downloadFile(f); await new Promise(r => setTimeout(r, 400)); }
+  return 'Downloaded 2 images (1 of 2 and 2 of 2)';
 }
-let shareOpen = null;
-document.addEventListener('click', e => { if (shareOpen && !shareOpen.contains(e.target)) shareOpen.close(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && shareOpen) shareOpen.close(); });
 function shareControl(county, id, pname) {
   const info = shareInfo(county, id, pname), link = shareLink(county, id);
   const msg = h('span', {class: 'share-msg', role: 'status'});
   const say = t => { msg.textContent = t || ''; };
-  const run = fn => async () => { wrap.close(); try { say(await fn()); } catch (e) { console.warn(e); say('Something went wrong. Try again.'); } };
-  const items = [
-    ['Copy link', run(async () => (await copyText(link)) ? 'Link copied' : 'Copy this link: ' + link)],
-    ['Download image (1200 \u00d7 630)', run(async () => { await downloadCard(info, 1200, 630); return 'Image downloaded'; })],
-    ['Download portrait (1080 \u00d7 1350)', run(async () => { await downloadCard(info, 1080, 1350); return 'Image downloaded'; })],
-    typeof navigator.share === 'function' ? ['Share\u2026', run(() => nativeShare(info, link))] : null
-  ].filter(Boolean);
-  const menu = h('div', {class: 'share-menu', role: 'menu', hidden: true}, items.map(([label, fn]) => h('button', {type: 'button', role: 'menuitem', onclick: fn, text: label})));
-  const btn = h('button', {type: 'button', class: 'btn ghost share-btn', 'aria-haspopup': 'menu', 'aria-expanded': 'false', text: 'Share'});
-  const wrap = h('div', {class: 'share'}, btn, menu, msg);
-  wrap.close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (shareOpen === wrap) shareOpen = null; };
-  btn.onclick = e => {
-    e.stopPropagation();
-    if (!menu.hidden) return wrap.close();
-    shareOpen?.close(); say('');
-    menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); shareOpen = wrap;
-    menu.querySelector('button')?.focus();
-  };
-  return wrap;
+  const run = (btn, label, fn) => async () => { btn.disabled = true; say(label); try { say(await fn()); } catch (e) { console.warn(e); say('Something went wrong. Try again.'); } btn.disabled = false; };
+  const share = h('button', {type: 'button', class: 'btn ghost share-btn', text: 'Share cards'});
+  const copy = h('button', {type: 'button', class: 'btn ghost', text: 'Copy link'});
+  share.onclick = run(share, 'Making cards\u2026', () => shareCards(info, link));
+  copy.onclick = run(copy, '', async () => (await copyText(link)) ? 'Link copied' : 'Copy this link: ' + link);
+  return h('div', {class: 'share'}, share, copy, msg);
 }
 
 /* ---------- Address result: district winners (2026 results data only) ---------- */

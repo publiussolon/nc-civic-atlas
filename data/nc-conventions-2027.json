@@ -1,6 +1,7 @@
 {
   "_comment": "2027 county conventions and precinct elections shown on the home page, between the hero and Our Mission. Only list dates a source has stated. Do not invent dates, times, or locations.",
   "as_of": "2026-12-11",
+  "locations_note": "A venue appears on the share cards only when the event has a location_source (an official county party page or newsletter). Likewise a time appears only when the event has a time_source. Venues and times without one, such as Wake, Onslow and Buncombe, are reported or unverified and are not shown on the cards. Locations checked December 14, 2026.",
   "as_of_label": "December 11, 2026",
   "title": "2027 County Conventions & Precinct Elections",
   "kicker": "2027 calendar",
@@ -21,7 +22,9 @@
           "date": "2027-02-13",
           "date_label": "Saturday, February 13, 2027",
           "time": "7:00–9:00 p.m.",
+          "time_source": "https://surry.nc.gop/surry_county_gop_2027_precinct_elections_13_feb_2027",
           "location": "Surry County Government Services Center, 915 E. Atkins St., Dobson, NC 27017.",
+          "location_source": "https://surry.nc.gop/surry_county_gop_2027_precinct_elections_13_feb_2027",
           "detail": "Meeting for all precincts to elect precinct officers and delegates for county, district, and state conventions.",
           "links": [
             {
@@ -35,7 +38,9 @@
           "date": "2027-03-13",
           "date_label": "Saturday, March 13, 2027",
           "time": "Registration 7:15–8:15 a.m.; doors close 8:30 a.m.",
+          "time_source": "https://surry.nc.gop/surry_county_convention_2026_3_14_26",
           "location": "Surry County Government Services Center, 915 E. Atkins St., Dobson, NC 27017.",
+          "location_source": "https://surry.nc.gop/surry_county_convention_2026_3_14_26",
           "detail": "Credentialing required for officer elections and district/state convention delegates.",
           "links": [
             {
@@ -63,7 +68,10 @@
           "date": "2027-03-20",
           "date_label": "Saturday, March 20, 2027",
           "time": "Begins 9:30 a.m. (same day)",
-          "location": "",
+          "time_source": "https://orange.nc.gop/county_convention",
+          "location": "Whitted Human Services Center, 300 W. Tryon St., Room 230, Hillsborough, NC 27278.",
+          "location_source": "https://orange.nc.gop/county_convention",
+          "location_note": "Precinct meetings are listed at 9:30 a.m. in the convention-day schedule on the county party's convention page, which gives this single venue.",
           "detail": ""
         },
         {
@@ -71,7 +79,9 @@
           "date": "2027-03-20",
           "date_label": "Saturday, March 20, 2027",
           "time": "Check-in opens 9:00 a.m.; convention begins 10:00 a.m. (9:00 a.m.–12:00 p.m.)",
+          "time_source": "https://orange.nc.gop/county_convention",
           "location": "Whitted Human Services Center, 300 W. Tryon St., Room 230, Hillsborough, NC 27278.",
+          "location_source": "https://orange.nc.gop/county_convention",
           "detail": ""
         }
       ],
@@ -95,6 +105,7 @@
           "date_label": "Saturday, March 20, 2027",
           "time": "Time not stated",
           "location": "Pender County Annex Building, Hampstead.",
+          "location_source": "https://assets.nationbuilder.com/district7ncgop/pages/937/attachments/original/1796142866/PGOP_Newsletter_December_2026_v2.pdf?1796142866",
           "detail": ""
         }
       ],
@@ -125,6 +136,7 @@
           "date": "2027-03-20",
           "date_label": "Saturday, March 20, 2027",
           "time": "9:00 a.m.–12:00 p.m.",
+          "time_source": "https://union.nc.gop/2027_county_convention",
           "location": "Location not listed on party event page.",
           "detail": "Register as a delegate by Feb. 11 to vote. RSVP at uniongop.com (opens union.nc.gop)."
         }
