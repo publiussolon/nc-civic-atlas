@@ -19,8 +19,14 @@
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 var(--sans); }
 a { color: #a9d2ff; }
-button, input, select { font: inherit; color: inherit; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* One typeface everywhere: form controls must not fall back to the browser/system UI font (Mobile Safari does this by default). */
+button, input, select, textarea { font: inherit; font-family: inherit; letter-spacing: inherit; color: inherit; }
+button, input:not([type="search"]), textarea { -webkit-appearance: none; appearance: none; }
+input::placeholder, textarea::placeholder { font-family: inherit; }
 button { cursor: pointer; }
+/* MapLibre ships Helvetica Neue/Arial for its controls and attribution; use the site sans there too. */
+.maplibregl-map, .maplibregl-map * { font-family: var(--sans); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.01em; }
 
