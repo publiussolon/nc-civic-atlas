@@ -892,7 +892,7 @@ function runContent(info) {
   return {
     cap: 'Run for your precinct \u00b7 ' + where, head: 'How to run for precinct leadership', why: 'These seats are filled by the people who show up. Precinct leadership is the foundation of the party.',
     steps: [
-      {title: 'Know your precinct.', body: 'Not sure? Enter your address on the War Map at youngpatriotsNC.com/war_map to find it.'},
+      {title: 'Know your precinct.', body: 'Not sure? Enter your address on the War Map at youngpatriotsnc.com/war_map/ to find it.'},
       {title: 'Go to your precinct meeting.', body: 'Currently scheduled for the date and time below. Always confirm with your county GOP. If no date is posted, it will show as TBD.', chip: B.prec},
       {title: 'Show up and sign in.', body: 'You must be a registered Republican living in the precinct. Register by Jan\u00a031, or by the meeting if you moved in or turned 18 this year.'},
       {title: 'Nominate yourself.', body: 'Anyone there can nominate anyone, even themselves. Positions: Chair, Vice Chair, or Secretary. You can also be elected as a Delegate (or Alternate) to the county convention.'},
@@ -1017,7 +1017,7 @@ function shareControl(county, id, pname) {
   const msg = h('span', {class: 'share-msg', role: 'status'});
   const say = t => { msg.textContent = t || ''; };
   const run = (btn, label, fn) => async () => { btn.disabled = true; say(label); try { say(await fn()); } catch (e) { console.warn(e); say('Something went wrong. Try again.'); } btn.disabled = false; };
-  const share = h('button', {type: 'button', class: 'btn ghost share-btn', text: 'Share cards'});
+  const share = h('button', {type: 'button', class: 'btn ghost share-btn', text: 'Share'});
   const copy = h('button', {type: 'button', class: 'btn ghost', text: 'Copy link'});
   share.onclick = run(share, 'Making cards\u2026', () => shareCards(info, link));
   copy.onclick = run(copy, '', async () => (await copyText(link)) ? 'Link copied' : 'Copy this link: ' + link);
@@ -1250,13 +1250,12 @@ function renderChairsHome() {
     convExplorer(),
     done.length ? h('div', {class: 'section cv-compiled'}, h('h3', {text: 'Compiled precinct maps'}),
       h('p', {class: 'note', text: 'Gold precincts have a chair listed on the county party’s website; gray precincts are listed as open. Diagonal green stripes mark a YPNC confirmed candidate. Other counties are not compiled yet; their precincts are shown in gray so you can still pick one and reach out to run.'}),
-      h('p', {class: 'note chair-challenge', text: CHALLENGE_NOTE}),
-      done.map(n => { const c = chairCounts(n); return h('button', {type: 'button', class: 'cv-compiled-btn', onclick: () => selectCounty(n)}, h('span', {text: n + ' County · ' + c.filled + ' of ' + c.total + ' filled'}), h('span', {'aria-hidden': 'true', text: '→'})); })) : null,
+      h('p', {class: 'note chair-challenge', text: CHALLENGE_NOTE})) : null,
     yc.length ? h('div', {class: 'section cv-compiled'}, h('h3', {text: 'YPNC confirmed candidates'}),
       h('p', {class: 'note', text: 'Diagonal green stripes mark precincts with a Young Patriots NC-backed candidate running for the precinct seat; the gold or gray underneath still shows whether the seat is listed as filled or open.'}),
       yc.map(n => { const k = ypncCount(n); return h('button', {type: 'button', class: 'cv-compiled-btn', onclick: () => selectCounty(n)}, h('span', {text: n + ' County · ' + k + ' confirmed candidate' + (k > 1 ? 's' : '')}), h('span', {'aria-hidden': 'true', text: '→'})); })) : null,
     h('p', {class: 'note ypnc-home-note'}, 'Interested in running for precinct chair? Select your county on the map, pick your precinct, and tap ', h('strong', {text: 'Reach out to run'}), '.'),
-    conv.footer_note ? h('p', {class: 'note cv-foot', text: conv.footer_note}) : null);
+    conv.footer_note ? h('p', {class: 'note cv-foot', text: conv.footer_note.replace(/^.*?(?=County chairs have until)/s, '')}) : null); /* home panel shows only the call-deadline and confirm-with-county sentences; the full note stays in the data and the conventions list */
 }
 function renderHome() {
   renderToken++;

@@ -99,8 +99,9 @@ h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing:
 .bar-key b { color: var(--text); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
-.btn { display: inline-block; border: 0; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; padding: 11px 16px; border-radius: 9px; }
-.btn.ghost { background: none; border: 1px solid #3a4c6a; }
+/* same height for every .btn: 1px border (transparent when solid), min-height 44px, centered text; widths stay natural */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; line-height: 1.2; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; padding: 11px 16px; border-radius: 9px; }
+.btn.ghost { background: none; border-color: #3a4c6a; }
 .link { display: inline-block; margin: 6px 0; font-weight: 600; font-size: .86rem; color: var(--text); }
 
 .section { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
