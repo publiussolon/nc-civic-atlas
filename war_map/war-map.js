@@ -376,7 +376,25 @@ function addLayers() {
   map.addLayer({id: 'precincts-hover', type: 'line', source: 'precincts', paint: {'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': hover(.95, 0)}}, before);
   map.addLayer({id: 'districts-fill', type: 'fill', source: 'districts', paint: {'fill-color': ['coalesce', ['get', 'fill'], NONE],
     'fill-opacity': ['interpolate', ['linear'], ['zoom'], PRECINCT_ZOOM - .6, hover(.85, ['coalesce', ['get', 'op'], .58]), PRECINCT_ZOOM + .2, hover(.5, ['coalesce', ['get', 'op2'], .58])]}}, before);
-  map.addLayer({id: 'districts-line', type: 'line', source: 'districts', paint: {'line-color': ['coalesce', ['get', 'line'], '#0a1424'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, .7, 11, 2]}}, before);
+  // district outlines: on the NC House / NC Senate / U.S. House tabs, a light line over a dark casing; elsewhere (2026 results) the original line
+  const chamber = ['==', ['coalesce', ['get', 'chamber'], 0], 1];
+  const dsel = ['boolean', ['feature-state', 'selected'], false];
+  map.addLayer({id: 'districts-casing', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
+    'line-color': '#050b14', 'line-opacity': ['case', chamber, .85, 0],
+    'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.6, 9, 3.6, 12, 5]
+  }}, before);
+  map.addLayer({id: 'districts-line', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
+    'line-color': ['case', chamber, '#eef3fa', ['coalesce', ['get', 'line'], '#0a1424']],
+    'line-width': ['interpolate', ['linear'], ['zoom'], 6, ['case', chamber, 1.1, .7], 9, ['case', chamber, 1.6, 1.5], 11, ['case', chamber, 2.2, 2], 13, ['case', chamber, 2.6, 2]]
+  }}, before);
+  map.addLayer({id: 'districts-hover', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
+    'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.8, 11, 3],
+    'line-opacity': ['case', ['all', chamber, ['boolean', ['feature-state', 'hover'], false], ['!', dsel]], .95, 0]
+  }}, before);
+  map.addLayer({id: 'districts-selected', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
+    'line-color': '#ffd166', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.6, 11, 3.6],
+    'line-opacity': ['case', ['all', chamber, dsel], 1, 0]
+  }}, before);
   map.addLayer({id: 'counties-line', type: 'line', source: 'counties', paint: {
     'line-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#ffffff', '#c8d3e3'],
     'line-width': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['boolean', ['feature-state', 'selected'], false], 2.4, .5], 10, ['case', ['boolean', ['feature-state', 'selected'], false], 2.8, 1.4]],
@@ -467,10 +485,10 @@ async function paintDistricts() {
     const p = f.properties;
     if (asResults) {
       const l = c ? leanOf(kind + ':' + d, c.candidates.map(x => x.votes)) : null;
-      p.fill = leanColor(l); p.op = .72; p.op2 = 0; p.line = '#ffffff';
+      p.fill = leanColor(l); p.op = .72; p.op2 = 0; p.line = '#ffffff'; p.chamber = 0;
     } else {
       p.fill = PARTY_FILL[c?.winner_party] || '#59687a';
-      p.op = c?.pending ? .35 : .58; p.op2 = p.op; p.line = '#0a1424';
+      p.op = c?.pending ? .35 : .58; p.op2 = p.op; p.line = '#0a1424'; p.chamber = 1;
     }
     p.label = String(d);
   }
@@ -1186,6 +1204,7 @@ function syncUrl() {
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
 }
 async function refresh(fly = false) {
+  clearSelectedDistrict();
   setTabs();
   paintCounties();
   paintPrecincts();
@@ -1208,6 +1227,9 @@ function goHome() {
   map.fitBounds(NC_BOUNDS, {padding: padding(), duration: 700});
   refresh();
 }
+let selectedDistrict = null;
+function clearSelectedDistrict() { if (selectedDistrict != null) map.setFeatureState({source: 'districts', id: selectedDistrict}, {selected: false}); selectedDistrict = null; }
+function markDistrict(d) { clearSelectedDistrict(); if (d != null && CHAMBERS[state.layer]) { selectedDistrict = Number(d); map.setFeatureState({source: 'districts', id: selectedDistrict}, {selected: true}); } }
 let selectedCounty = null;
 function clearSelectedCounty() { if (selectedCounty) map.setFeatureState({source: 'counties', id: selectedCounty}, {selected: false}); selectedCounty = null; }
 function markCounty(name) { clearSelectedCounty(); if (name) { selectedCounty = name; map.setFeatureState({source: 'counties', id: name}, {selected: true}); } }
@@ -1651,6 +1673,7 @@ async function selectDistrict(kind, d, {fly = true} = {}) {
   if (!kind) return;
   const token = ++renderToken;
   state.district = String(d); state.precinct = null;
+  markDistrict(d);
   syncUrl();
   const g = await districtGeo(kind);
   if (token !== renderToken) return;
@@ -1659,7 +1682,7 @@ async function selectDistrict(kind, d, {fly = true} = {}) {
   if (fly) fit(f.bbox, 11);
   const c = contests?.districts?.[kind]?.[d];
   const ch = CHAMBERS[kind];
-  const back = () => { state.district = null; syncUrl(); renderHome(); };
+  const back = () => { state.district = null; clearSelectedDistrict(); syncUrl(); renderHome(); };
   const flip = c && isFlip(c);
   setPanel(
     ...head({eyebrow: ch.label + ' · ' + g.plan.split(' (')[0], title: ch.noun + ' ' + d, back,
