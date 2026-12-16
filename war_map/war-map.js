@@ -855,12 +855,13 @@ function card1Art(g, info, [x0, y0, x1, y1]) {
     for (const f of c.features) {
       const st = chairStatus(info.county, f.properties.id);
       path(f.geometry); g.fillStyle = st === 'filled' ? CHAIR_FILLED : st === 'open' ? '#8592a8' : '#2a3a55'; g.fill('evenodd');
-      g.strokeStyle = '#0a1424'; g.lineWidth = 1; g.stroke();
     }
   }
   if (picked) { path(picked.geometry); g.fillStyle = '#ffd166'; g.fill('evenodd'); }
-  if (c) { g.strokeStyle = 'rgba(231,237,246,.55)'; g.lineWidth = .9; for (const f of c.features) { path(f.geometry); g.stroke(); } }
-  path(cf.geometry); g.strokeStyle = '#eef2f8'; g.lineWidth = 2.5; g.stroke();
+  // county cards: interior precinct lines and county border as on eae66d1 (dark '#0a1424' 1px lines, '#c8d3e3' 2px border);
+  // precinct cards keep the national-style light lines
+  if (c) { g.strokeStyle = info.id ? 'rgba(231,237,246,.55)' : '#0a1424'; g.lineWidth = info.id ? .9 : 1; for (const f of c.features) { path(f.geometry); g.stroke(); } }
+  path(cf.geometry); g.strokeStyle = info.id ? '#eef2f8' : '#c8d3e3'; g.lineWidth = info.id ? 2.5 : 2; g.stroke();
   if (picked) {
     path(picked.geometry); g.strokeStyle = '#ffd166'; g.lineWidth = 3; g.stroke();
     const [ax, ay] = P([picked.bbox[0], picked.bbox[3]]), [bx, by] = P([picked.bbox[2], picked.bbox[1]]);
