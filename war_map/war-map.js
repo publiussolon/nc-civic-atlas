@@ -671,7 +671,7 @@ function shareInfo(county, id, pname) {
   const d = chairData(county), y = id ? ypncOf(county, id) : null;
   const src = d ? 'Source: ' + county + ' County GOP website, retrieved ' + niceDate(d.retrieved) : null;
   if (!id) {
-    if (!d) return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: 'Precinct chair status not published \u2014 find your precinct', tone: 'unknown', explain: 'A precinct chair leads the local Republican Party in one voting precinct. Every precinct elects its chair in 2027.', details: ['The county party has not published its list online.']};
+    if (!d) return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: 'Precinct chair status not published', tone: 'unknown', explain: 'A precinct chair leads the local Republican Party in one voting precinct. Every precinct elects its chair in 2027.', details: ['The county party has not published its list online.']};
     const v = Object.values(d.precincts || {}), open = v.filter(x => x === 'open').length, filled = v.filter(x => x === 'filled').length;
     return {county, eyebrow: 'Precinct Chairs', title: county + ' County', status: open + ' of ' + v.length + ' precinct chair seats open', tone: open ? 'open' : 'filled', explain: 'A precinct chair leads the local Republican Party in one voting precinct. Open = no chair listed. Filled = one is listed, but every seat is up for election in 2027.',
       details: [src].filter(Boolean)};
