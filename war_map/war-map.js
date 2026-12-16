@@ -1658,9 +1658,9 @@ async function choose(r) {
   searchInput.value = r.name;
   status('');
   if (r.magicKey) return geocode(r.name, r.magicKey);
-  if (r.type === 'County') return selectCounty(r.county);
-  if (r.type === 'Precinct') return selectPrecinct(r.county, r.id);
-  if (r.type === 'District') { state.layer = r.kind; state.county = null; await refresh(); return selectDistrict(r.kind, r.d); }
+  if (r.type === 'County') { await selectCounty(r.county); return revealMap(); }
+  if (r.type === 'Precinct') { await selectPrecinct(r.county, r.id); return revealMap(); }
+  if (r.type === 'District') { state.layer = r.kind; state.county = null; await refresh(); await selectDistrict(r.kind, r.d); return revealMap(); }
 }
 function clearMarker() { marker?.remove(); marker = null; }
 async function geocode(text, magicKey) {
@@ -1683,20 +1683,60 @@ async function geocode(text, magicKey) {
     clearMarker();
     marker = new maplibregl.Marker({element: h('div', {class: 'marker'})}).setLngLat(point).addTo(map);
     const street = ['Subaddress', 'PointAddress', 'StreetAddress'].includes(best.attributes.Addr_type);
-    if (!street) { map.flyTo({center: point, zoom: Math.max(map.getZoom(), 11.5), padding: padding()}); status('Showing ' + best.address + '. Enter a street address to find your precinct and districts.'); return; }
+    if (!street) { map.flyTo({center: point, zoom: Math.max(map.getZoom(), 11.5), padding: padding()}); status('Showing ' + best.address + '. Enter a street address to find your precinct and districts.'); revealMap(); return; }
     const cands = counties.filter(f => inBox(point, f.bbox)).map(f => f.properties.county);
     const hits = (await Promise.all(cands.map(async c => (await county26(c)).features.filter(f => inBox(point, f.bbox) && inGeometry(point, f.geometry)).map(f => f.properties)))).flat();
     if (controller !== geocoding) return;
-    if (hits.length !== 1) { map.flyTo({center: point, zoom: 13, padding: padding()}); status('Matched ' + best.address + ', but no single 2026 precinct contains it.'); return; }
+    if (hits.length !== 1) { map.flyTo({center: point, zoom: 13, padding: padding()}); status('Matched ' + best.address + ', but no single 2026 precinct contains it.'); revealMap(); return; }
     if (state.layer !== 'results' && state.layer !== 'demographics' && state.layer !== 'chairs') state.layer = 'chairs';
     addressHit = {key: hits[0].county + '|' + hits[0].id, address: best.address};
     await selectPrecinct(hits[0].county, hits[0].id, {fly: false});
     map.flyTo({center: point, zoom: Math.max(map.getZoom(), 13.5), padding: padding()});
     status(best.address + (best.attributes.Addr_type === 'StreetAddress' ? ' · position estimated along the street' : ''));
+    revealMap();
   } catch (e) {
     if (controller === geocoding) status(e.name === 'AbortError' ? 'Address lookup timed out. Try again.' : 'Address lookup is unavailable. Pick your county on the map.');
   } finally { clearTimeout(timer); }
 }
+/* ---------- Bring the map into view after a search (phones stack the search below the map) ---------- */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function stickyTopOffset() {
+  let off = 0;
+  for (const el of document.body.querySelectorAll('*')) {
+    const cs = getComputedStyle(el);
+    if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden') {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.top <= off + 1 && r.bottom > off && r.width >= innerWidth * 0.5 && r.height < innerHeight * 0.4) off = r.bottom;
+    }
+  }
+  return off;
+}
+/* Scroll so the top of the map sits just below any sticky header. Skips the scroll when the map is already mostly visible. */
+function showMap() {
+  const el = $('map'); if (!el) return;
+  const r = el.getBoundingClientRect(), off = stickyTopOffset(), vh = innerHeight;
+  const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, off));
+  const mostly = visible >= 0.6 * Math.min(r.height, vh - off);
+  if (mostly && r.top >= off - 2) return; /* mostly visible and its top isn't cut off */
+  const top = Math.max(0, scrollY + r.top - off - 8);
+  if (Math.abs(top - scrollY) < 2) return;
+  window.scrollTo({top, behavior: reduceMotion.matches ? 'auto' : 'smooth'});
+}
+let revealTimers = [], revealWatch = null;
+function revealMap() {
+  if (document.activeElement === searchInput) searchInput.blur(); /* close the phone keyboard */
+  revealTimers.forEach(clearTimeout); revealWatch?.disconnect();
+  requestAnimationFrame(() => requestAnimationFrame(showMap));
+  /* Panel content can load in after the search (county precinct lists), which moves the page; re-check for a moment. */
+  revealTimers = [250, 700, 1400].map(ms => setTimeout(showMap, ms));
+  revealWatch = new ResizeObserver(() => showMap());
+  revealWatch.observe(document.body);
+  revealTimers.push(setTimeout(() => { revealWatch?.disconnect(); revealWatch = null; }, 1800));
+  const stop = () => { revealTimers.forEach(clearTimeout); revealWatch?.disconnect(); revealWatch = null; };
+  addEventListener('touchstart', stop, {once: true, passive: true});
+  addEventListener('wheel', stop, {once: true, passive: true});
+}
+
 function wireSearch() {
   searchInput.addEventListener('focus', () => { placeIndex().catch(() => {}); });
   searchInput.addEventListener('input', suggest);
