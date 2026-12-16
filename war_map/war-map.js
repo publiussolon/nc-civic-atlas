@@ -805,7 +805,7 @@ function datesPanel(g, d, x0, y0, w, S, draw) {
    Precinct: kicker, precinct name, "<County> County, North Carolina", red rule, explanation, key dates, art with the precinct in gold.
    Chair status appears only as a small neutral line where the county party has published it (committee/chairs.json); it is never a headline.
    Dates come from cardDates() (data/nc-conventions-2027.json): known dates, reported dates marked "(reported)", unknown dates TBD with the Plan window. */
-const NC_EXPLAIN = 'In North Carolina, the first party seats are filled at a precinct meeting: precinct Committee: Chair, Vice Chair and Secretary, elected on a two-year cycle in odd-numbered years.';
+const NC_EXPLAIN = 'In North Carolina, precinct officer seats are the entry point for leadership in the Republican Party. They are filled at the precinct meeting, where the Precinct Committee (Chair, Vice Chair, and Secretary) is elected on a two-year cycle in odd-numbered years.';
 const ELIGIBILITY_ROW = {label: 'Eligibility cutoff', value: 'Jan 31, 2027', note: 'Registered Republican in the precinct by Jan 31, or by the meeting if you moved in or turned 18 since Jan 1.'};
 function card1Dates(county) {
   const d = cardDates(county), c = convFor(county), ev = c?.events || [], rep = c?.status === 'reported';
@@ -906,7 +906,7 @@ async function drawShareCard(info, W, H, tag) {
     g.fillStyle = '#f07a80'; y += cf2 * 1.1; g.fillText(cl, pad, y);
   }
   g.font = SANS(600, 27); g.fillStyle = '#eef2f8'; y += 16;
-  for (const line of wrapAll(g, NC_EXPLAIN, tw).slice(0, 4)) { y += 38; g.fillText(line, pad, y); }
+  for (const line of wrapAll(g, NC_EXPLAIN, tw).slice(0, 6)) { y += 38; g.fillText(line, pad, y); }
   y += 6;
   const st = card1Status(info);
   if (st) {
