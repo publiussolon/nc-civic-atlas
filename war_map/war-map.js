@@ -806,7 +806,7 @@ function datesPanel(g, d, x0, y0, w, S, draw) {
    Chair status appears only as a small neutral line where the county party has published it (committee/chairs.json); it is never a headline.
    Dates come from cardDates() (data/nc-conventions-2027.json): known dates, reported dates marked "(reported)", unknown dates TBD with the Plan window. */
 const NC_EXPLAIN = 'In North Carolina, the first party seats are filled at a precinct meeting: precinct Committee: Chair, Vice Chair and Secretary, elected at the Annual Precinct Meeting held in odd-numbered years.';
-const ELIGIBILITY_ROW = {label: 'Eligibility cutoff', value: 'Jan 31, 2027', note: 'Registered Republican in the precinct on the previous Jan 31, or registered there by the meeting if newly eligible since Jan 1 by moving into the precinct or turning 18.'};
+const ELIGIBILITY_ROW = {label: 'Eligibility cutoff', value: 'Jan 31, 2027', note: 'Registered Republican in the precinct by Jan 31, or by the meeting if you moved in or turned 18 since Jan 1.'};
 function card1Dates(county) {
   const d = cardDates(county), c = convFor(county), ev = c?.events || [], rep = c?.status === 'reported';
   const tt = e => cardTimeText(e, c);
