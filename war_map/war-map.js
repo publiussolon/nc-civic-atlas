@@ -849,6 +849,15 @@ function card1Art(g, info, [x0, y0, x1, y1]) {
   const path = geom => { g.beginPath(); for (const poly of polygonsOf(geom)) for (const ring of poly) ring.forEach((pt, i) => { const [x, y] = P(pt); i ? g.lineTo(x, y) : g.moveTo(x, y); }); };
   const drawn = [ox - m, oy - m, ox + sw * s + m, oy + shh * s + m];
   path(cf.geometry); g.fillStyle = '#33445f'; g.fill('evenodd');
+  // county cards for counties with a published precinct chair list: open/filled precinct fills as on the eae66d1 card
+  // (filled CHAIR_FILLED, open '#8592a8', not listed '#2a3a55'); unpublished counties stay slate; precinct cards unchanged
+  if (!info.id && c && chairData(info.county)) {
+    for (const f of c.features) {
+      const st = chairStatus(info.county, f.properties.id);
+      path(f.geometry); g.fillStyle = st === 'filled' ? CHAIR_FILLED : st === 'open' ? '#8592a8' : '#2a3a55'; g.fill('evenodd');
+      g.strokeStyle = '#0a1424'; g.lineWidth = 1; g.stroke();
+    }
+  }
   if (picked) { path(picked.geometry); g.fillStyle = '#ffd166'; g.fill('evenodd'); }
   if (c) { g.strokeStyle = 'rgba(231,237,246,.55)'; g.lineWidth = .9; for (const f of c.features) { path(f.geometry); g.stroke(); } }
   path(cf.geometry); g.strokeStyle = '#eef2f8'; g.lineWidth = 2.5; g.stroke();
