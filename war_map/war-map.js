@@ -800,68 +800,168 @@ function datesPanel(g, d, x0, y0, w, S, draw) {
   }
   return height;
 }
+/* ---------- Card 1 of 2: county or precinct info, in the national War Map's card 1 layout ----------
+   County: kicker, "<County> County", red rule, precinct count (2026 NCSBE precinct lines), explanation, key dates, outline art.
+   Precinct: kicker, precinct name, "<County> County, North Carolina", red rule, explanation, key dates, art with the precinct in gold.
+   Chair status appears only as a small neutral line where the county party has published it (committee/chairs.json); it is never a headline.
+   Dates come from cardDates() (data/nc-conventions-2027.json): known dates, reported dates marked "(reported)", unknown dates TBD with the Plan window. */
+const NC_EXPLAIN = 'In North Carolina, the first party seats are filled at a precinct meeting or caucus: precinct Committee: Chair, Vice Chair and Secretary, elected at the Annual Precinct Meeting.';
+const ELIGIBILITY_ROW = {label: 'Eligibility cutoff', value: 'Jan 31, 2027', note: 'Registered Republican in the precinct on the previous Jan 31, or newly eligible since Jan 1 by moving in or turning 18.'};
+function card1Dates(county) {
+  const d = cardDates(county), c = convFor(county), ev = c?.events || [], rep = c?.status === 'reported';
+  const tt = e => cardTimeText(e, c);
+  const rows = d.rows.map((r, i) => {
+    // a sourced start time, as on card 2 (only with a time_source, and never for a reported date)
+    const e = /^Precinct meeting/.test(r.label) ? ev.find(isPrecinctEv) : /convention/i.test(r.label) ? (ev.find(x => isConvEv(x) && !isPrecinctEv(x)) || ev.find(isConvEv)) : null;
+    const note = r.tbd ? r.note : [e && tt(e), r.note].filter(Boolean).join('; ') || null;
+    return {...r, note, value: r.value + (r.reported && !r.tbd ? ' (reported)' : '')};
+  });
+  // national order: precinct meeting, eligibility cutoff, county convention (a combined precinct + convention row comes first)
+  const pi = rows.findIndex(r => /^Precinct/.test(r.label));
+  rows.splice(pi >= 0 ? pi + 1 : 0, 0, ELIGIBILITY_ROW);
+  const foot = ['Confirm with your county party.'];
+  if (rows.some(r => r.reported && !r.tbd)) foot.push('Reported = not yet confirmed.');
+  if (rows.some(r => r.tbd)) foot.push('Windows: 2026 NCGOP Plan \u00a73-301, \u00a78-101.');
+  return {rows, foot: foot.join(' ')};
+}
+/* small neutral status line, only where the county party published precinct chair status */
+function card1Status(info) {
+  const d = chairData(info.county);
+  if (!d) return null;
+  const src = ' (' + info.county + ' County GOP website, retrieved ' + niceDate(d.retrieved) + ')';
+  if (!info.id) {
+    const v = Object.values(d.precincts || {}), open = v.filter(x => x === 'open').length;
+    return 'Precinct chairs: ' + open + ' of ' + v.length + ' seats listed open' + src;
+  }
+  const st = chairStatus(info.county, info.id);
+  return (st === 'filled' ? 'Precinct chair seat: listed as filled' : st === 'open' ? 'Precinct chair seat: listed as open' : 'Not on the county party\u2019s precinct chair list') + src;
+}
+/* national-style county art: slate county, light precinct lines, picked precinct gold with a gold outline (ring if tiny) */
+function card1Art(g, info, [x0, y0, x1, y1]) {
+  const cf = countyByName.get(info.county); if (!cf) return false;
+  const c = loaded26.get(info.county), picked = info.id && c ? c.byId.get(info.id) : null;
+  const m = picked ? 28 : 3;
+  x0 += m; y0 += m; x1 -= m; y1 -= m;
+  if (x1 - x0 < 20 || y1 - y0 < 20) return false;
+  const b = cf.bbox, k = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), sw = (b[2] - b[0]) * k, shh = b[3] - b[1];
+  const s = Math.min((x1 - x0) / sw, (y1 - y0) / shh), ox = x0 + ((x1 - x0) - sw * s) / 2, oy = y0 + ((y1 - y0) - shh * s) / 2;
+  const P = ([lon, lat]) => [ox + (lon - b[0]) * k * s, oy + (b[3] - lat) * s];
+  const path = geom => { g.beginPath(); for (const poly of polygonsOf(geom)) for (const ring of poly) ring.forEach((pt, i) => { const [x, y] = P(pt); i ? g.lineTo(x, y) : g.moveTo(x, y); }); };
+  const drawn = [ox - m, oy - m, ox + sw * s + m, oy + shh * s + m];
+  path(cf.geometry); g.fillStyle = '#33445f'; g.fill('evenodd');
+  if (picked) { path(picked.geometry); g.fillStyle = '#ffd166'; g.fill('evenodd'); }
+  if (c) { g.strokeStyle = 'rgba(231,237,246,.55)'; g.lineWidth = .9; for (const f of c.features) { path(f.geometry); g.stroke(); } }
+  path(cf.geometry); g.strokeStyle = '#eef2f8'; g.lineWidth = 2.5; g.stroke();
+  if (picked) {
+    path(picked.geometry); g.strokeStyle = '#ffd166'; g.lineWidth = 3; g.stroke();
+    const [ax, ay] = P([picked.bbox[0], picked.bbox[3]]), [bx, by] = P([picked.bbox[2], picked.bbox[1]]);
+    if (Math.max(bx - ax, by - ay) < 26) {
+      const cx = (ax + bx) / 2, cy = (ay + by) / 2;
+      g.beginPath(); g.arc(cx, cy, 24, 0, 2 * Math.PI); g.lineWidth = 3; g.stroke();
+      drawn[0] = Math.min(drawn[0], cx - 26); drawn[1] = Math.min(drawn[1], cy - 26); drawn[2] = Math.max(drawn[2], cx + 26); drawn[3] = Math.max(drawn[3], cy + 26);
+    }
+  }
+  g.canvas.__art = drawn.map(Math.round);
+  return true;
+}
 async function drawShareCard(info, W, H, tag) {
   await fontsReady();
   try { await county26(info.county); } catch (e) { /* outline only */ }
   const badge = await badgeImage();
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const g = cv.getContext('2d'), portrait = H > W, pad = portrait ? 80 : 64;
+  const g = cv.getContext('2d'), pad = 80, tw = W - 2 * pad, prec = !!info.id;
   const spacing = v => { if ('letterSpacing' in g) g.letterSpacing = v; };
   const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#13223b'); bg.addColorStop(1, '#0a1424');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   g.fillStyle = '#c8323b'; g.fillRect(0, 0, W, 10);
   g.textBaseline = 'alphabetic';
-  // wordmark
+  // wordmark (NC branding unchanged)
   let tx = pad;
   if (badge) { g.drawImage(badge, pad, pad - 18, 64, 64); tx = pad + 80; }
-  g.fillStyle = '#eef2f8'; g.font = '800 22px Manrope, system-ui, sans-serif'; spacing('3px');
+  g.fillStyle = '#eef2f8'; g.font = SANS(800, 22); spacing('3px');
   g.fillText('YOUNG PATRIOTS OF NORTH CAROLINA', tx, pad + 8);
-  g.fillStyle = '#f07a80'; g.font = '800 18px Manrope, system-ui, sans-serif'; spacing('4px');
+  g.fillStyle = '#f07a80'; g.font = SANS(800, 18); spacing('4px');
   g.fillText('WAR MAP', tx, pad + 38);
   spacing('0px');
-  const fy = H - (portrait ? 80 : 52), ruleY = fy - (portrait ? 56 : 44), limit = ruleY - 14;
-  const dates = cardDates(info.county);
-  // text column
-  const tw = portrait ? W - 2 * pad : 620;
-  let y = portrait ? pad + 140 : pad + 110;
-  g.fillStyle = '#f07a80'; g.font = '800 20px Manrope, system-ui, sans-serif'; spacing('3px');
-  g.fillText(info.eyebrow.toUpperCase(), pad, y); spacing('0px');
-  y += portrait ? 22 : 16;
-  let fs = fitFont(g, info.title, tw, portrait ? 96 : 72, 40, 2);
+  const fy = H - 80, ruleY = fy - 56, limit = ruleY - 14;
+  let y = pad + 140;
+  // kicker
+  const eb = prec ? 'PRECINCT LEADERSHIP \u00b7 ' + info.county.toUpperCase() + ' COUNTY, NORTH CAROLINA' : 'PRECINCT LEADERSHIP \u00b7 NORTH CAROLINA';
+  let ebs = 20; g.font = SANS(800, ebs); spacing(Math.round(ebs / 6) + 'px');
+  while (g.measureText(eb).width > tw && ebs > 11) { ebs--; g.font = SANS(800, ebs); spacing(Math.round(ebs / 6) + 'px'); }
+  g.fillStyle = '#f07a80'; g.fillText(eb, pad, y); spacing('0px');
+  y += 22;
+  // title
+  const fs = fitFont(g, info.title, tw, 96, 40, 2);
   g.fillStyle = '#ffffff';
-  for (const line of wrapText(g, info.title, tw, 2)) { y += fs * 1.02; g.fillText(line, pad, y); }
-  if (info.sub) { y += portrait ? 44 : 36; g.fillStyle = '#a4b2c8'; g.font = '600 ' + (portrait ? 30 : 26) + 'px Manrope, system-ui, sans-serif'; g.fillText(info.sub, pad, y); }
-  y += portrait ? 30 : 22;
-  g.fillStyle = '#c8323b'; g.fillRect(pad, y, 56, 4);
-  y += 8;
-  fs = fitFont(g, info.status, tw, portrait ? 58 : 46, 30, portrait ? 3 : 2);
-  g.fillStyle = info.tone === 'open' ? '#f07a80' : info.tone === 'filled' ? '#e8c35a' : '#eef2f8';
-  for (const line of wrapText(g, info.status, tw, portrait ? 3 : 2)) { y += fs * 1.1; g.fillText(line, pad, y); }
-  if (info.explain) { const ef = '600 ' + (portrait ? 27 : 19) + 'px Manrope, system-ui, sans-serif'; g.font = ef; g.fillStyle = '#eef2f8'; y += portrait ? 16 : 10; for (const line of wrapText(g, info.explain, tw, 5)) { y += portrait ? 38 : 27; g.fillText(line, pad, y); } y += portrait ? 6 : 2; }
-  g.font = '600 ' + (portrait ? 24 : 18) + 'px Manrope, system-ui, sans-serif'; g.fillStyle = '#a4b2c8';
-  y += portrait ? 10 : 6;
-  for (const d of info.details) for (const line of wrapText(g, d, tw, 2)) { if (y + (portrait ? 38 : 30) > limit) break; y += portrait ? 34 : 26; g.fillText(line, pad, y); }
-  if (portrait) {
-    // dates panel full width under the text, county shape in the space left
-    const S = 1.35, pw = W - 2 * pad, ph = datesPanel(g, dates, pad, 0, pw, S, false);
-    const py = Math.min(y + 36, limit - 10 - ph - 150);
-    datesPanel(g, dates, pad, py, pw, S, true);
-    drawShape(g, info, [pad + 40, py + ph + 30, W - pad - 40, limit - 6]);
-  } else {
-    // right column: smaller shape on top, dates panel under it
-    const x0 = 724, pw = W - 56 - x0, ph = datesPanel(g, dates, x0, 0, pw, 1, false);
-    const py = limit - ph;
-    datesPanel(g, dates, x0, py, pw, 1, true);
-    drawShape(g, info, [x0 + 20, 70, W - 76, py - 18]);
+  for (const line of wrapAll(g, info.title, tw).slice(0, 2)) { y += fs * 1.04; g.fillText(line, pad, y); }
+  if (prec) { y += 44; g.fillStyle = '#a4b2c8'; g.font = SANS(600, 30); g.fillText(info.county + ' County, North Carolina', pad, y); }
+  y += prec ? 28 : 30;
+  g.fillStyle = '#c8323b'; g.fillRect(pad, y, 56, 4); y += 8;
+  // precinct count (county card)
+  const n = loaded26.get(info.county)?.features.length || 0;
+  if (!prec && n) {
+    const cl = n + ' precinct' + (n === 1 ? '' : 's');
+    const cf2 = fitFont(g, cl, tw, 58, 34, 1);
+    g.fillStyle = '#f07a80'; y += cf2 * 1.1; g.fillText(cl, pad, y);
   }
+  g.font = SANS(600, 27); g.fillStyle = '#eef2f8'; y += 16;
+  for (const line of wrapAll(g, NC_EXPLAIN, tw).slice(0, 4)) { y += 38; g.fillText(line, pad, y); }
+  y += 6;
+  const st = card1Status(info);
+  if (st) {
+    let ss = 22; g.font = SANS(600, ss);
+    while (g.measureText(st).width > tw && ss > 15) { ss--; g.font = SANS(600, ss); }
+    y += 30; g.fillStyle = '#a4b2c8'; g.fillText(st, pad, y); y += 4;
+  }
+  // KEY DATES box, styled like the national card
+  const d = card1Dates(info.county), rows = d.rows;
+  const panel = (S, draw, y0, noteMax = 2) => {
+    const P = 24 * S, iw = tw - 2 * P, L = 15 * S, V = 34 * S, N = 20 * S, NL = 26 * S, F = 16 * S;
+    let yy = y0 + P; const ops = [];
+    ops.push(() => { g.font = SANS(800, 16 * S); spacing(Math.round(16 * S / 6) + 'px'); g.fillStyle = '#f07a80'; g.fillText('KEY DATES', pad + P, y0 + P + 16 * S); spacing('0px'); });
+    yy += 16 * S + 2 * S;
+    for (const r of rows) {
+      g.font = SANS(600, N); const nl = r.note ? wrapAll(g, r.note, iw) : [];
+      const note = nl.length > noteMax ? nl.slice(0, noteMax).map((l, i) => i === noteMax - 1 ? l.replace(/[\s,;:]*\S*$/, '') + '\u2026' : l) : nl;
+      const top = yy, lb = top + 18 * S + L, vb = lb + V * 1.1;
+      ops.push(() => { g.font = SANS(800, L); spacing('2px'); g.fillStyle = '#a4b2c8'; g.fillText(r.label.toUpperCase(), pad + P, lb); spacing('0px');
+        g.font = SERIF(V); g.fillStyle = '#ffffff'; g.fillText(r.value, pad + P, vb);
+        g.font = SANS(600, N); g.fillStyle = '#c3cede'; note.forEach((l, i) => g.fillText(l, pad + P, vb + (i + 1) * NL)); });
+      yy = vb + note.length * NL + 4 * S;
+    }
+    g.font = SANS(600, F); const fl = wrapAll(g, d.foot, iw);
+    const ft = yy + 10 * S;
+    ops.push(() => { g.font = SANS(600, F); g.fillStyle = '#8fa0b8'; fl.forEach((l, i) => g.fillText(l, pad + P, ft + (i + 1) * F * 1.35)); });
+    yy = ft + fl.length * F * 1.35 + P;
+    const hh = yy - y0;
+    if (draw) {
+      g.fillStyle = '#101d33'; g.strokeStyle = '#2a3a55'; g.lineWidth = 2;
+      g.beginPath(); g.roundRect ? g.roundRect(pad, y0, tw, hh, 14) : g.rect(pad, y0, tw, hh); g.fill(); g.stroke();
+      ops.forEach(f => f());
+    }
+    return hh;
+  };
+  y += 30;
+  // the art is always drawn and stays at least 18px above the footer rule; the dates box gives up room first
+  const artBottom = ruleY - 18, ART_MIN = 180, GAP = 24;
+  const room = (S, nm) => artBottom - (y + panel(S, false, y, nm) + GAP);
+  const steps = [];
+  for (const nm of [2, 1]) for (let sc = 1.15; sc >= 0.7 - 1e-9; sc -= 0.05) steps.push([Math.round(sc * 100) / 100, nm]);
+  const [S, noteMax] = steps.find(([sc, nm]) => room(sc, nm) >= ART_MIN) || steps.slice().sort((p, q) => room(q[0], q[1]) - room(p[0], p[1]))[0];
+  const ph = panel(S, true, y, noteMax);
+  cv.__art = null;
+  if (artBottom - (y + ph + GAP) >= 60) card1Art(g, info, [pad + 40, y + ph + GAP, W - pad - 40, artBottom]);
+  cv.__panelBottom = Math.round(y + ph); cv.__ruleY = ruleY;
   // footer
   g.fillStyle = '#2a3a55'; g.fillRect(pad, ruleY, W - 2 * pad, 2);
-  g.fillStyle = '#ffffff'; g.font = '800 ' + (portrait ? 32 : 26) + 'px Manrope, system-ui, sans-serif';
+  g.fillStyle = '#ffffff'; g.font = SANS(800, 32);
   g.fillText(SHARE_SITE, pad, fy);
   g.fillStyle = '#f07a80'; g.textAlign = 'right'; g.fillText(SHARE_X, W - pad, fy); g.textAlign = 'left';
-  if (tag) drawPageTag(g, W, tag, portrait);
+  if (tag) drawPageTag(g, W, tag, true);
   return cv;
 }
+
 const SANS = (wt, s) => wt + ' ' + Math.round(s) + 'px Manrope, system-ui, sans-serif', SERIF = s => '400 ' + Math.round(s) + 'px "DM Serif Display", Georgia, serif';
 function drawPageTag(g, W, text, portrait) {
   const pad = portrait ? 80 : 64;
