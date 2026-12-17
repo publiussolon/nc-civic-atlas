@@ -297,3 +297,8 @@ table.votes { width: 100%; border-collapse: collapse; margin-top: 12px; font-siz
 .ypnc-gop, .help-fill a { color: #e8c35a; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .help-fill { font-size: .84rem; }
 
+
+/* District panel: area encompassed (counties and precincts in the selected district) */
+.area h3 small { display: block; margin: 4px 0 0; }
+.area-rows .num.area-tag { font: 800 .68rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #d6deea; align-self: center; }
+.area-rows .num.area-tag.part { color: var(--accent-soft); }

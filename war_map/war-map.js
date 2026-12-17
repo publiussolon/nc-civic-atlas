@@ -160,6 +160,8 @@ const loadManifest = once(() => json('manifest.json'));
 const loadContests = once(() => json('results2026/contests.json'));
 const loadDemoSummary = once(() => json('demographics/summary.json'));
 const loadMembers = once(() => json('districts/members.json'));
+const loadAreas = once(() => json('districts/areas.json').catch(() => null));
+let areas = null;
 const loadIndex = once(() => json('data2026/precinct-index.json'));
 const geo26 = c => cached('g26' + c, () => json('data2026/' + slug(c) + '.json'));
 const res26 = c => cached('r26' + c, () => manifest.results2026 ? json('results2026/' + slug(c) + '.json') : Promise.resolve({precincts: {}}));
@@ -338,6 +340,36 @@ const demoLevel = (level, key) => demo?.levels?.[level]?.[String(key)] || null;
 
 /* ---------- Map ---------- */
 function padding() { return desktop.matches ? {top: 80, bottom: 80, left: 410, right: 70} : {top: 24, bottom: 24, left: 24, right: 24}; }
+/* Padding for framing a selected district so its whole outline stays inside the visible map, clear of the
+   panel and tabs (desktop), the zoom controls, the attribution, and the legend. */
+function districtPadding() {
+  const mr = map.getContainer().getBoundingClientRect();
+  const pad = {top: 30, bottom: 30, left: 30, right: 30};
+  const over = r => r.width > 1 && r.height > 1 && r.right > mr.left && r.left < mr.right && r.bottom > mr.top && r.top < mr.bottom;
+  const els = [];
+  if (desktop.matches) els.push([document.querySelector('.panel'), 'left'], [document.querySelector('.tabs'), 'top'], [document.querySelector('.legend'), 'bottom']);
+  document.querySelectorAll('#map .maplibregl-ctrl-bottom-right > *, #map .maplibregl-ctrl-bottom-left > *, #map .maplibregl-ctrl-top-right > *, #map .maplibregl-ctrl-top-left > *').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (el.classList.contains('maplibregl-ctrl-attrib')) { els.push([el, 'bottom']); return; }
+    els.push([el, r.left + r.width / 2 > mr.left + mr.width / 2 ? 'right' : 'left']);
+  });
+  for (const [el, side] of els) {
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (!over(r) || getComputedStyle(el).visibility === 'hidden') continue;
+    if (side === 'left') pad.left = Math.max(pad.left, r.right - mr.left + 22);
+    if (side === 'right') pad.right = Math.max(pad.right, mr.right - r.left + 18);
+    if (side === 'top') pad.top = Math.max(pad.top, r.bottom - mr.top + 18);
+    if (side === 'bottom') pad.bottom = Math.max(pad.bottom, mr.bottom - r.top + 18);
+  }
+  // controls stacked on the right also sit low on phones; keep the bottom clear of the lowest control group
+  const fit1 = (a, b, size) => { if (pad[a] + pad[b] > size - 60) { const k = (size - 60) / (pad[a] + pad[b]); pad[a] *= k; pad[b] *= k; } };
+  fit1('left', 'right', mr.width); fit1('top', 'bottom', mr.height);
+  return pad;
+}
+function fitDistrict(box) {
+  map.fitBounds([[box[0], box[1]], [box[2], box[3]]], {padding: districtPadding(), maxZoom: 12.5, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900});
+}
 function fit(box, maxZoom = 12.5) {
   map.fitBounds([[box[0], box[1]], [box[2], box[3]]], {padding: padding(), maxZoom, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900});
 }
@@ -374,17 +406,21 @@ function addLayers() {
   }}, before);
   map.addLayer({id: 'precinct-picked', type: 'line', source: 'precincts', filter: ['==', ['get', 'key'], ''], paint: {'line-color': '#ffd166', 'line-width': 3}}, before);
   map.addLayer({id: 'precincts-hover', type: 'line', source: 'precincts', paint: {'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': hover(.95, 0)}}, before);
+  // while a district is selected on a chamber tab, the other districts are dimmed so the selected district's whole area stands out
+  const dimmed = ['boolean', ['feature-state', 'dim'], false];
+  const dop = base => ['case', dimmed, ['*', .32, base], base];
   map.addLayer({id: 'districts-fill', type: 'fill', source: 'districts', paint: {'fill-color': ['coalesce', ['get', 'fill'], NONE],
-    'fill-opacity': ['interpolate', ['linear'], ['zoom'], PRECINCT_ZOOM - .6, hover(.85, ['coalesce', ['get', 'op'], .58]), PRECINCT_ZOOM + .2, hover(.5, ['coalesce', ['get', 'op2'], .58])]}}, before);
+    'fill-opacity': ['interpolate', ['linear'], ['zoom'], PRECINCT_ZOOM - .6, hover(.85, dop(['coalesce', ['get', 'op'], .58])), PRECINCT_ZOOM + .2, hover(.5, dop(['coalesce', ['get', 'op2'], .58]))]}}, before);
   // district outlines: on the NC House / NC Senate / U.S. House tabs, a light line over a dark casing; elsewhere (2026 results) the original line
   const chamber = ['==', ['coalesce', ['get', 'chamber'], 0], 1];
   const dsel = ['boolean', ['feature-state', 'selected'], false];
   map.addLayer({id: 'districts-casing', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
-    'line-color': '#050b14', 'line-opacity': ['case', chamber, .85, 0],
+    'line-color': '#050b14', 'line-opacity': ['case', chamber, ['case', dimmed, .35, .85], 0],
     'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.6, 9, 3.6, 12, 5]
   }}, before);
   map.addLayer({id: 'districts-line', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
     'line-color': ['case', chamber, '#eef3fa', ['coalesce', ['get', 'line'], '#0a1424']],
+    'line-opacity': ['case', ['all', chamber, dimmed], .45, 1],
     'line-width': ['interpolate', ['linear'], ['zoom'], 6, ['case', chamber, 1.1, .7], 9, ['case', chamber, 1.6, 1.5], 11, ['case', chamber, 2.2, 2], 13, ['case', chamber, 2.6, 2]]
   }}, before);
   map.addLayer({id: 'districts-hover', type: 'line', source: 'districts', layout: {'line-join': 'round', 'line-cap': 'round'}, paint: {
@@ -1227,9 +1263,24 @@ function goHome() {
   map.fitBounds(NC_BOUNDS, {padding: padding(), duration: 700});
   refresh();
 }
-let selectedDistrict = null;
-function clearSelectedDistrict() { if (selectedDistrict != null) map.setFeatureState({source: 'districts', id: selectedDistrict}, {selected: false}); selectedDistrict = null; }
-function markDistrict(d) { clearSelectedDistrict(); if (d != null && CHAMBERS[state.layer]) { selectedDistrict = Number(d); map.setFeatureState({source: 'districts', id: selectedDistrict}, {selected: true}); } }
+let selectedDistrict = null, dimmedDistricts = [];
+function clearDimmedDistricts() { for (const id of dimmedDistricts) map.setFeatureState({source: 'districts', id}, {dim: false}); dimmedDistricts = []; }
+function clearSelectedDistrict() {
+  if (selectedDistrict != null) map.setFeatureState({source: 'districts', id: selectedDistrict}, {selected: false});
+  selectedDistrict = null;
+  clearDimmedDistricts();
+}
+function markDistrict(d) {
+  clearSelectedDistrict();
+  if (d == null || !CHAMBERS[state.layer]) return;
+  selectedDistrict = Number(d);
+  map.setFeatureState({source: 'districts', id: selectedDistrict}, {selected: true});
+  for (let id = 1; id <= CHAMBERS[state.layer].seats; id++) {
+    if (id === selectedDistrict) continue;
+    map.setFeatureState({source: 'districts', id}, {dim: true});
+    dimmedDistricts.push(id);
+  }
+}
 let selectedCounty = null;
 function clearSelectedCounty() { if (selectedCounty) map.setFeatureState({source: 'counties', id: selectedCounty}, {selected: false}); selectedCounty = null; }
 function markCounty(name) { clearSelectedCounty(); if (name) { selectedCounty = name; map.setFeatureState({source: 'counties', id: name}, {selected: true}); } }
@@ -1679,7 +1730,8 @@ async function selectDistrict(kind, d, {fly = true} = {}) {
   if (token !== renderToken) return;
   const f = g.features.find(x => String(x.properties.district) === String(d));
   if (!f) return renderHome();
-  if (fly) fit(f.bbox, 11);
+  if (fly && CHAMBERS[state.layer]) fitDistrict(f.bbox); else if (fly) fit(f.bbox, 11);
+  if (!desktop.matches && CHAMBERS[state.layer]) revealMap();
   const c = contests?.districts?.[kind]?.[d];
   const ch = CHAMBERS[kind];
   const back = () => { state.district = null; clearSelectedDistrict(); syncUrl(); renderHome(); };
@@ -1693,7 +1745,37 @@ async function selectDistrict(kind, d, {fly = true} = {}) {
     !contests ? h('p', {class: 'note', text: 'TODO: 2026 results for this district are added in the next build step.'}) : null,
     c?.sitting_member ? h('p', {class: 'note', text: 'Sitting 2025–2026 member: ' + c.sitting_member + (c.sitting_party ? ' (' + c.sitting_party + ')' : '') + (kind === 'congress' ? '. District 1 and 3 boundaries changed under S.L. 2025-95, so the sitting member may have represented different territory.' : '.')}) : null,
     demo ? demoBlock(demoLevel(kind, d), 'district') : null,
+    CHAMBERS[state.layer] ? areaBlock(kind, d) : null,
     h('p', {class: 'note', text: 'District lines are simplified for display. Confirm with the N.C. General Assembly district finder near a boundary.'}));
+}
+
+/* Area encompassed: counties and 2026 precincts in the district, from districts/areas.json (built from data2026 precinct districts). */
+function areaBlock(kind, d) {
+  const rows = areas?.levels?.[kind]?.[String(d)];
+  if (!rows || !rows.length) return null;
+  const whole = rows.filter(r => r[1] === r[3]);
+  const part = rows.filter(r => r[1] !== r[3]);
+  const precincts = rows.reduce((n, r) => n + r[1], 0), split = rows.reduce((n, r) => n + r[2], 0);
+  const counties = rows.length;
+  const summary = counties + (counties === 1 ? ' county' : ' counties') + ' · ' + (whole.length ? whole.length + ' whole' : '') + (whole.length && part.length ? ', ' : '') + (part.length ? part.length + ' in part' : '')
+    + ' · ' + precincts + ' precinct' + (precincts === 1 ? '' : 's') + ' wholly inside' + (split ? ' · ' + split + ' split precinct' + (split === 1 ? '' : 's') : '');
+  const item = ([county, w, p, total]) => {
+    const isWhole = w === total;
+    let detail;
+    if (isWhole) detail = 'Whole county · ' + total + ' precinct' + (total === 1 ? '' : 's');
+    else if (w && p) detail = 'Part of county · ' + w + ' of ' + total + ' precincts, plus ' + p + ' split';
+    else if (w) detail = 'Part of county · ' + w + ' of ' + total + ' precincts';
+    else detail = 'Part of county · ' + p + ' split precinct' + (p === 1 ? '' : 's') + ' of ' + total;
+    return h('li', {}, h('button', {type: 'button', onclick: () => openCountyFromDistrict(county)},
+      h('strong', {text: county + ' County'}), h('span', {class: 'num area-tag' + (isWhole ? '' : ' part'), text: isWhole ? 'Whole' : 'Part'}), h('small', {text: detail})));
+  };
+  return h('div', {class: 'section area'}, h('h3', {}, 'Area encompassed', h('small', {text: summary})),
+    h('ul', {class: 'rows area-rows'}, [...whole, ...part].map(item)),
+    h('p', {class: 'note', text: 'Counties and precincts from the NCSBE 2026 precinct map, matched to the district lines by area. A split precinct lies partly inside the district. Select a county to open it.'}));
+}
+function openCountyFromDistrict(county) {
+  state.layer = 'chairs'; state.district = null; state.county = county; state.precinct = null;
+  refresh(true);
 }
 
 /* ---------- Search ---------- */
@@ -1902,6 +1984,7 @@ async function start() {
   meta = m; contests = c; demo = d;
   try { chairs = await json('committee/chairs.json'); } catch (e) { console.warn(e); }
   try { conv = await json('../data/nc-conventions-2027.json'); } catch (e) { console.warn(e); }
+  areas = await loadAreas();
   if (demo) { demo.voter_fields.forEach((k, i) => { VF[k] = i; }); demo.census_fields.forEach((k, i) => { CF[k] = i; }); }
   counties = geo.features;
   for (const f of counties) {
