@@ -2,7 +2,7 @@
   "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
   "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
   "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
-  "_verified_through": "2026-12-05",
+  "_verified_through": "2026-12-16",
   "national": {
     "name": "Young Patriots of America",
     "x_handle": "YPsOfAmerica",
@@ -499,6 +499,62 @@
       "status": "active",
       "verified": "2026-12-05",
       "note": "Official list from the Young Patriots chapter sheet, pulled 2026-12-05."
+    },
+    {
+      "state": "TX",
+      "name": "Young Patriots of Dallas",
+      "scope": "local",
+      "city": "Dallas",
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "region": "Southwest",
+      "x_handle": "YPsofDallas",
+      "url": "https://x.com/YPsofDallas",
+      "status": "active",
+      "verified": "2026-12-16",
+      "note": "Added at the project owner's request, 2026-12-16; X account found by exact display-name search on X, 2026-12-16. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Dallas city, Texas."
+    },
+    {
+      "state": "GA",
+      "name": "Young Patriots of Atlanta",
+      "scope": "local",
+      "city": "Atlanta",
+      "lat": 33.7629,
+      "lng": -84.4227,
+      "region": "South",
+      "x_handle": "YPsOfATL",
+      "url": "https://x.com/YPsOfATL",
+      "status": "active",
+      "verified": "2026-12-16",
+      "note": "Added at the project owner's request, 2026-12-16; X account found by exact display-name search on X, 2026-12-16. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Atlanta city, Georgia."
+    },
+    {
+      "state": "KS",
+      "name": "Young Patriots of Kansas City",
+      "scope": "local",
+      "city": "Kansas City",
+      "lat": 39.1225,
+      "lng": -94.7418,
+      "region": "Midwest",
+      "x_handle": "YPsofKansasCity",
+      "url": "https://x.com/YPsofKansasCity",
+      "status": "active",
+      "verified": "2026-12-16",
+      "note": "Added at the project owner's request, 2026-12-16; X account found by exact display-name search on X, 2026-12-16. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Kansas City, Kansas (confirmed by the project owner 2026-12-16)."
+    },
+    {
+      "state": "FL",
+      "name": "Young Patriots of Polk County",
+      "scope": "local",
+      "city": "Polk County",
+      "lat": 27.9537,
+      "lng": -81.6935,
+      "region": "South",
+      "x_handle": "YPPolkCountyFL",
+      "url": "https://x.com/YPPolkCountyFL",
+      "status": "active",
+      "verified": "2026-12-16",
+      "note": "Added at the project owner's request, 2026-12-16; X account found by exact display-name search on X, 2026-12-16. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Polk County, Florida."
     }
   ]
 }

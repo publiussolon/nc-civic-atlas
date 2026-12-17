@@ -33,8 +33,9 @@ shown on the map until the project owner says to add it.
    not guess which states belong to a regional chapter.
 4. Do **not** add the affiliate account (`YPOAZ_HeadOfSec`) unless the owner
    asks for it. Do **not** add Texas or Utah chapter accounts unless they
-   appear as official state or city chapters on the sheet (those states are
-   already in the Southwest region coloring).
+   appear as official state or city chapters on the sheet or the project
+   owner adds them (those states are already in the Southwest region
+   coloring). The owner added Young Patriots of Dallas on 2026-12-16.
 5. For a new city chapter, look up the city's published center in a gazetteer
    such as Nominatim (OpenStreetMap) or the U.S. Census, and store that as
    `lat` / `lng`. For an area that is not a single city (for example Hampton
@@ -66,7 +67,7 @@ no active chapter, so in the default chapter coloring it stays neutral.
 | --- | --- | --- |
 | `state` | yes | Two-letter postal code, e.g. `NC`. Shades that state and lists the chapter on its info card. |
 | `name` | yes | Display name, e.g. `Young Patriots of North Carolina`. |
-| `scope` | no | `state` (default) or `local`. A statewide chapter is listed on the state's card only — do not invent a map pin for it. A local chapter should set `city`, `lat`, and `lng`. |
+| `scope` | no | `state` (default) or `local` (a city or county chapter, e.g. Polk County, Florida). A statewide chapter is listed on the state's card only — do not invent a map pin for it. A local chapter should set `city`, `lat`, and `lng`. |
 | `city` | no | City or area for local chapters, shown on the card and used as the pin label. |
 | `lat`, `lng` | no | Decimal degrees for a local chapter's pin. Required for `scope: local`. Leave these off for statewide chapters. |
 | `region` | no | One of the six sheet regions. Used for later grouping; the region toggle itself reads the `regions` array. |
