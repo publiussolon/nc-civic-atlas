@@ -431,3 +431,7 @@ body{background:#f4f7f9;color:#17324a}
   .alert-ticker-item{white-space:normal;padding-right:0}
   .alert-ticker-item[aria-hidden="true"]{display:none}
 }
+
+/* Win Your Precinct (preview 20261216-wyp2): 'Bring others' sub-part inside mission card 2 */
+.hp-card .card-sub{margin-top:.9rem;padding-top:.8rem;border-top:1px solid #e4d3b3}
+.hp-card .card-sub h4{font-family:Georgia,serif;font-size:1.05rem;line-height:1.25;margin:0 0 .35rem;color:#8a5a1e}
