@@ -2,7 +2,7 @@
   "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
   "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
   "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
-  "_verified_through": "2026-12-16",
+  "_verified_through": "2026-12-19",
   "national": {
     "name": "Young Patriots of America",
     "x_handle": "YPsOfAmerica",
@@ -555,6 +555,119 @@
       "status": "active",
       "verified": "2026-12-16",
       "note": "Added at the project owner's request, 2026-12-16; X account found by exact display-name search on X, 2026-12-16. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Polk County, Florida."
+    },
+    {
+      "state": "KS",
+      "name": "Young Patriots of Kansas",
+      "scope": "state",
+      "region": "Midwest",
+      "x_handle": "YoungPatriotsKS",
+      "url": "https://x.com/YoungPatriotsKS",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19."
+    },
+    {
+      "state": "NE",
+      "name": "Young Patriots of Nebraska",
+      "scope": "state",
+      "region": "Midwest",
+      "x_handle": "NebraskaYP",
+      "url": "https://x.com/NebraskaYP",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Location on X: Nebraska, USA."
+    },
+    {
+      "state": "PA",
+      "name": "Young Patriots of Pennsylvania",
+      "scope": "state",
+      "region": "Northeast",
+      "x_handle": "YPsOfPenn",
+      "url": "https://x.com/YPsOfPenn",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19."
+    },
+    {
+      "state": "KS",
+      "name": "Young Patriots of Western Kansas",
+      "scope": "local",
+      "city": "Western Kansas",
+      "region": "Midwest",
+      "x_handle": "YPsofWesternKS",
+      "url": "https://x.com/YPsofWesternKS",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Area chapter; no published center, so it is listed on the Kansas card without a pin."
+    },
+    {
+      "state": "OH",
+      "name": "Young Patriots of Northeast Ohio",
+      "scope": "local",
+      "city": "Northeast Ohio",
+      "region": "North",
+      "x_handle": "YPsOfNEOhio",
+      "url": "https://x.com/YPsOfNEOhio",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Area chapter; no published center, so it is listed on the Ohio card without a pin."
+    },
+    {
+      "state": "VA",
+      "name": "Young Patriots of Southern Shenandoah",
+      "scope": "local",
+      "city": "Southern Shenandoah",
+      "lat": 37.399,
+      "lng": -79.1955,
+      "region": "South",
+      "x_handle": "YPsofSouthShen",
+      "url": "https://x.com/YPsofSouthShen",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Area chapter; its X posts name Lynchburg, Virginia and the surrounding counties, with no county list. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Lynchburg city, Virginia."
+    },
+    {
+      "state": "OH",
+      "name": "Young Patriots of Columbus",
+      "scope": "local",
+      "city": "Columbus",
+      "lat": 39.9839,
+      "lng": -82.9849,
+      "region": "North",
+      "x_handle": "YPsOfCbus",
+      "url": "https://x.com/YPsOfCbus",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Columbus city, Ohio."
+    },
+    {
+      "state": "KS",
+      "name": "Young Patriots of Wichita",
+      "scope": "local",
+      "city": "Wichita",
+      "lat": 37.6906,
+      "lng": -97.3458,
+      "region": "Midwest",
+      "x_handle": "YPsofWichita",
+      "url": "https://x.com/YPsofWichita",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Bio: YP Chapter of Wichita Kansas. Location on X: Wichita, KS. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Wichita city, Kansas."
+    },
+    {
+      "state": "WA",
+      "name": "Young Patriots of Vashon Island",
+      "scope": "local",
+      "city": "Vashon Island",
+      "lat": 47.4112,
+      "lng": -122.4551,
+      "region": "West",
+      "x_handle": "YPsOfVashon",
+      "url": "https://x.com/YPsOfVashon",
+      "status": "active",
+      "verified": "2026-12-19",
+      "note": "Added from the 49-account Young Patriots follower list at the project owner's request, 2026-12-19; X profile checked 2026-12-19. Its post says it is the Young Patriots of Vashon Island, WA. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Vashon CDP, Washington."
     }
   ]
 }
