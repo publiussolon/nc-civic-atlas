@@ -2,7 +2,7 @@
   "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
   "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
   "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
-  "_verified_through": "2026-12-19",
+  "_verified_through": "2026-12-20",
   "national": {
     "name": "Young Patriots of America",
     "x_handle": "YPsOfAmerica",
@@ -682,6 +682,20 @@
       "status": "active",
       "verified": "2026-12-19",
       "note": "Added from the 49-account Young Patriots follower list and kept at the project owner's direction, 2026-12-19 (the owner noted the account may be suspended). Handle as printed on that list; X returned 'user not found' for @YPsOfCobb on 2026-12-19. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Cobb County, Georgia."
+    },
+    {
+      "state": "NC",
+      "name": "Young Patriots of Raleigh",
+      "scope": "local",
+      "city": "Raleigh",
+      "lat": 35.83187,
+      "lng": -78.64104,
+      "region": "South",
+      "x_handle": "YPsofRaleigh",
+      "url": "https://x.com/YPsofRaleigh",
+      "status": "active",
+      "verified": "2026-12-20",
+      "note": "Added at the project owner's request, 2026-12-20 (https://x.com/ypsofraleigh); X profile checked 2026-12-20. Display name: Young Patriots of Raleigh. Location on X: Raleigh, NC. The NC state chapter @YPsOfNCarolina posted 'Raleigh has entered the fight' welcoming it on 2026-12-20. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Raleigh city, North Carolina."
     }
   ]
 }
