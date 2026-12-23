@@ -2,7 +2,7 @@
   "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
   "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
   "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
-  "_verified_through": "2026-12-20",
+  "_verified_through": "2026-12-23",
   "national": {
     "name": "Young Patriots of America",
     "x_handle": "YPsOfAmerica",
@@ -696,6 +696,20 @@
       "status": "active",
       "verified": "2026-12-20",
       "note": "Added at the project owner's request, 2026-12-20 (https://x.com/ypsofraleigh); X profile checked 2026-12-20. Display name: Young Patriots of Raleigh. Location on X: Raleigh, NC. The NC state chapter @YPsOfNCarolina posted 'Raleigh has entered the fight' welcoming it on 2026-12-20. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Raleigh city, North Carolina."
+    },
+    {
+      "state": "NC",
+      "name": "Young Patriots of Youngsville",
+      "scope": "local",
+      "city": "Youngsville",
+      "lat": 36.03507,
+      "lng": -78.48165,
+      "region": "South",
+      "x_handle": "YPsYoungsville",
+      "url": "https://x.com/YPsYoungsville",
+      "status": "active",
+      "verified": "2026-12-23",
+      "note": "Added at the project owner's request, 2026-12-23 (https://x.com/ypsyoungsville); X profile checked 2026-12-23. Display name: Young Patriots of Youngsville. Location on X: Youngsville, NC. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Youngsville town, North Carolina."
     }
   ]
 }
