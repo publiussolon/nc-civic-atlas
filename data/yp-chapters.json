@@ -2,7 +2,7 @@
   "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
   "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
   "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
-  "_verified_through": "2026-12-23",
+  "_verified_through": "2026-12-24",
   "national": {
     "name": "Young Patriots of America",
     "x_handle": "YPsOfAmerica",
@@ -710,6 +710,20 @@
       "status": "active",
       "verified": "2026-12-23",
       "note": "Added at the project owner's request, 2026-12-23 (https://x.com/ypsyoungsville); X profile checked 2026-12-23. Display name: Young Patriots of Youngsville. Location on X: Youngsville, NC. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Youngsville town, North Carolina."
+    },
+    {
+      "state": "NC",
+      "name": "Young Patriots of Franklin County NC",
+      "scope": "local",
+      "city": "Franklin County",
+      "lat": 36.08825,
+      "lng": -78.28308,
+      "region": "South",
+      "x_handle": "YPsofFranklinCo",
+      "url": "https://x.com/YPsofFranklinCo",
+      "status": "active",
+      "verified": "2026-12-24",
+      "note": "Added at the project owner's request, 2026-12-24 (https://x.com/ypsoffranklinco); X profile checked 2026-12-24. Display name: Young Patriots of Franklin County NC. Location on X: Franklin County, NC. County chapter. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Franklin County, North Carolina."
     }
   ]
 }
