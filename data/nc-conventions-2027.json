@@ -1,7 +1,7 @@
 {
   "_comment": "2027 county conventions and precinct elections shown on the home page, between the hero and Our Mission. Only list dates a source has stated. Do not invent dates, times, or locations.",
   "as_of": "2026-12-16",
-  "locations_note": "A venue appears on the share cards only when the event has a location_source (an official county party page or newsletter). Likewise a time appears only when the event has a time_source. Venues and times without one, such as Wake, Onslow and Buncombe, are reported or unverified and are not shown on the cards. Locations checked December 14, 2026.",
+  "locations_note": "A venue appears on the share cards only when the event has a location_source (an official county party page or newsletter). Likewise a time appears only when the event has a time_source. Venues and times without one, such as Wake's precinct meetings, Onslow and Buncombe, are reported or unverified and are not shown on the cards. Locations checked December 14, 2026.",
   "as_of_label": "December 16, 2026",
   "title": "2027 County Conventions & Precinct Elections",
   "kicker": "2027 calendar",
@@ -167,7 +167,10 @@
           "date": "2027-03-30",
           "date_label": "Tuesday, March 30, 2027",
           "time": "7:00 p.m.",
+          "time_source": "https://www.wakegop.org/",
           "location": "Expo Center, Raleigh.",
+          "location_source": "https://www.wakegop.org/",
+          "retrieved": "2026-12-30",
           "detail": "Confirmed by Wake GOP homepage “Save the Date” and “Upcoming Events”."
         }
       ],
