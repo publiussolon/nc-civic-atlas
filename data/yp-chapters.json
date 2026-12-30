@@ -2,7 +2,7 @@
   "_comment": "Young Patriots chapters shown on the home page map. The Google Sheet is the source list. See data/README.md for how to sync and for field rules.",
   "_source": "Official Young Patriots chapter list from Google Sheet 1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY, pulled 2026-12-05.",
   "_source_url": "https://docs.google.com/spreadsheets/d/1KHShAVTIGarC1jagdO4fbpyamAJj0YP0c-r_by6qJJY/",
-  "_verified_through": "2026-12-24",
+  "_verified_through": "2026-12-30",
   "national": {
     "name": "Young Patriots of America",
     "x_handle": "YPsOfAmerica",
@@ -724,6 +724,20 @@
       "status": "active",
       "verified": "2026-12-24",
       "note": "Added at the project owner's request, 2026-12-24 (https://x.com/ypsoffranklinco); X profile checked 2026-12-24. Display name: Young Patriots of Franklin County NC. Location on X: Franklin County, NC. County chapter. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Franklin County, North Carolina."
+    },
+    {
+      "state": "NC",
+      "name": "Young Patriots of Wake County",
+      "scope": "local",
+      "city": "Wake County",
+      "lat": 35.78985,
+      "lng": -78.65062,
+      "region": "South",
+      "x_handle": "YPsofWakeCounty",
+      "url": "https://x.com/YPsofWakeCounty",
+      "status": "active",
+      "verified": "2026-12-30",
+      "note": "Added at the project owner's request, 2026-12-30 (https://x.com/ypsofwakecounty); X profile checked 2026-12-30. Display name: Young Patriots of Wake County. Location on X: North Carolina, USA. County chapter. Pin at the U.S. Census Bureau 2024 Gazetteer internal point for Wake County, North Carolina."
     }
   ]
 }
